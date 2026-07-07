@@ -1,0 +1,49 @@
+# Multi-stage Dockerfile for development
+FROM node:22-alpine AS base
+
+# Install pnpm
+RUN npm install -g pnpm@10.12.4
+
+# Set working directory
+WORKDIR /app
+
+# Copy package.json files
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY nest-cli.json tsconfig.json ./
+
+# Copy shared libraries package.json files
+COPY libs/common/package.json ./libs/common/
+COPY libs/microservices/package.json ./libs/microservices/
+
+# Copy services package.json files
+COPY apps/api-gateway/package.json ./apps/api-gateway/
+COPY apps/auth-service/package.json ./apps/auth-service/
+COPY apps/user-service/package.json ./apps/user-service/
+
+# Copy frontend package.json files
+COPY front/package.json ./front/
+
+# Install dependencies (no frozen lockfile in dev mode)
+RUN pnpm install
+
+# Development stage
+FROM base AS development
+
+# Install nodemon for hot reloading using npm
+RUN npm install -g nodemon
+
+# Copy source code
+COPY . .
+
+# Build shared libraries
+RUN pnpm run build:common || echo "Common lib build completed"
+RUN pnpm run build:microservices || echo "Microservices lib build completed"
+
+# Generate Prisma client for Linux (this will run in the Docker container)
+RUN cd apps/user-service && npx prisma generate
+
+# Expose port (will be overridden by docker-compose)
+EXPOSE 3000
+
+# Default command (will be overridden by docker-compose)
+CMD ["pnpm", "run", "start:dev"]

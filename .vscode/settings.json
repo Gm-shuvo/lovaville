@@ -1,0 +1,125 @@
+{
+  "editor.formatOnSave": false,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+
+  "eslint.enable": true,
+  "eslint.validate": ["typescript", "javascript"],
+  "eslint.workingDirectories": [
+    "./apps/api-gateway",
+    "./apps/auth-service",
+    "./apps/user-service",
+    "./apps/social-service",
+    "./apps/upload-service",
+    "./apps/socket-service",
+    "./apps/notification-service",
+    "./libs/common",
+    "./libs/microservices"
+  ],
+
+
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.rulers": [140],
+  "editor.wordWrap": "bounded",
+  "editor.wordWrapColumn": 140,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "todo-tree.highlights.enabled": true,
+  // "files.exclude": {
+  //   "**/node_modules": true,
+  //   "**/dist": true,
+  //   "**/build": true,
+  //   "**/.git": true,
+  //   "**/.DS_Store": true,
+  //   "**/Thumbs.db": true,
+  //   "**/*.tsbuildinfo": true
+  // },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "pnpm-lock.yaml": true
+  },
+
+  // "explorer.fileNesting.enabled": true,
+  // "explorer.fileNesting.patterns": {
+  //   "*.ts": "${capture}.spec.ts, ${capture}.test.ts",
+  //   "*.module.ts": "${capture}.controller.ts, ${capture}.service.ts, ${capture}.dto.ts",
+  //   "package.json": "package-lock.json, pnpm-lock.yaml, yarn.lock, .npmrc"
+  // },
+
+  "git.autofetch": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": false,
+    "editor.wordWrap": "on"
+  },
+
+  "emmet.includeLanguages": {
+    "typescript": "html"
+  },
+
+  "typescript.preferences.includePackageJsonAutoImports": "on",
+  "path-intellisense.mappings": {
+    "@app": "${workspaceFolder}/libs",
+    "@app/common": "${workspaceFolder}/libs/common/src",
+    "@app/microservices": "${workspaceFolder}/libs/microservices/src"
+  },
+  "sqltools.connections": [
+    {
+      "previewLimit": 50,
+      "server": "localhost",
+      "driver": "PostgreSQL",
+      "connectString": "postgresql://postgres:postgres@localhost:5432/user_service",
+      "name": "users"
+    },
+    {
+      "previewLimit": 50,
+      "server": "localhost",
+      "driver": "PostgreSQL",
+      "name": "auth",
+      "connectString": "postgresql://postgres:postgres@localhost:5432/auth"
+    }
+  ]
+}

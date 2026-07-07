@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "outDir": "../../dist/apps/user-service"
+  },
+  "include": ["src/**/*", "test/**/*", "../auth-service/src/refresh-tokens", "../../libs/common/src/dto/user/create-user.dto.ts"],
+  "exclude": ["node_modules", "dist", "src/generated"]
+}

@@ -1,0 +1,2411 @@
+{
+  "auth": {
+    "branding": {
+      "title": "Lovaville",
+      "subtitle": "Du désir, du fun, en toute sécurité.",
+      "mobileSubtitle": "Ton espace libertin sécurisé"
+    },
+    "features": {
+      "security": {
+        "title": "Technologie anti abus",
+        "description": "by moderering"
+      },
+      "freedom": {
+        "title": "Secrets & protection des photos",
+        "description": "Dating, exploration, libertinage : fais ce qui te plaît"
+      },
+      "respect": {
+        "title": "Respect & Consentement",
+        "description": "Zéro tolérance : harcèlement, racisme et faux profils bannis"
+      }
+    },
+    "tabs": {
+      "login": "Connexion",
+      "register": "Inscription"
+    },
+    "headers": {
+      "welcomeBack": "Bienvenue",
+      "getStarted": "Commencer",
+      "loginSubtitle": "Connectez-vous à votre compte pour continuer votre aventure",
+      "registerSubtitle": "Créez votre compte pour commencer à explorer"
+    },
+    "login": {
+      "email": "Email",
+      "emailPlaceholder": "Entrez votre email",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Entrez votre mot de passe",
+      "forgotPassword": "Mot de passe oublié ?",
+      "rememberMe": "Se souvenir de moi",
+      "submit": "Se connecter",
+      "signingIn": "Connexion en cours..."
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "description": "Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "email": "Email",
+      "emailPlaceholder": "Entrez votre email",
+      "submit": "Envoyer le lien",
+      "sending": "Envoi en cours...",
+      "successMessage": "Si cette adresse e-mail existe dans notre système, vous recevrez un lien de réinitialisation.",
+      "backToLogin": "Retour à la connexion",
+      "error": "Une erreur s'est produite lors de l'envoi de l'email"
+    },
+    "resetPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "description": "Entrez votre nouveau mot de passe ci-dessous.",
+      "newPassword": "Nouveau mot de passe",
+      "newPasswordPlaceholder": "Entrez votre nouveau mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Confirmez votre nouveau mot de passe",
+      "submit": "Réinitialiser",
+      "resetting": "Réinitialisation en cours...",
+      "error": "Une erreur s'est produite lors de la réinitialisation"
+    },
+    "register": {
+      "personalInfo": "Informations personnelles",
+      "securityInfo": "Informations de sécurité",
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Entrez votre nom complet",
+      "fullNameDescription": "Votre nom complet ne sera pas visible pour les autres utilisateurs mais aide à prévenir l'usurpation d'identité",
+      "nickname": "Pseudo / Nom d'utilisateur",
+      "nicknamePlaceholder": "Entrez votre pseudo",
+      "nicknameDescription": "C'est le nom qui sera affiché sur l'application",
+      "email": "Email",
+      "emailPlaceholder": "Entrez votre email",
+      "dateOfBirth": "Date de naissance",
+      "dateOfBirthLabel": "Date de naissance * (18+ seulement)",
+      "phoneNumber": "Numéro de téléphone",
+      "phoneNumberOptional": "(optionnel)",
+      "phoneNumberPlaceholder": "+33 6 12 34 56 78",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Créez un mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Confirmez votre mot de passe",
+      "termsPrefix": "J'accepte les",
+      "termsService": "Conditions d'utilisation",
+      "termsAnd": "et la",
+      "privacyPolicy": "Politique de confidentialité",
+      "submit": "Créer un compte",
+      "submitting": "Création du compte...",
+      "passwordStrength": "Force du mot de passe :",
+      "passwordMeetsRequirements": "Le mot de passe répond à tous les critères",
+      "strength": {
+        "weak": "Faible",
+        "fair": "Moyen",
+        "good": "Bon",
+        "strong": "Fort"
+      }
+    },
+    "footer": {
+      "terms": "Conditions d'utilisation",
+      "privacy": "Politique de confidentialité",
+      "cookies": "Politique des cookies",
+      "manageCookies": "Gérer mes cookies",
+      "createdBy": "Créé et modéré par",
+      "copyright": "© {year} Lovaville. Tous droits réservés"
+    }
+  },
+  "common": {
+    "search": "Rechercher des personnes...",
+    "searching": "Recherche en cours...",
+    "noResults": "Aucun utilisateur trouvé",
+    "searchAll": "Voir tous les résultats",
+    "seeAllResults": "Voir tous les résultats pour \"{query}\"",
+    "loading": "Chargement...",
+    "initializing": "Initialisation...",
+    "redirecting": "Redirection...",
+    "error": "Une erreur s'est produite",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "profile": "Profil",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "settings": "Paramètres"
+  },
+  "profileSetup": {
+    "header": {
+      "title": "Complétez votre profil",
+      "logoutTooltip": "Se déconnecter et continuer plus tard",
+      "welcomeMessage": "Bienvenue sur Lovaville, {nickname} ! Configurons votre profil pour vous aider à rencontrer des personnes extraordinaires."
+    },
+    "progress": {
+      "step": "Étape {current} sur {total}",
+      "complete": "{percent}% complété"
+    },
+    "errors": {
+      "createFailed": "Échec de la création du profil. Veuillez réessayer."
+    },
+    "navigation": {
+      "previous": "Précédent",
+      "nextStep": "Étape suivante",
+      "completeProfile": "Terminer le profil",
+      "creatingProfile": "Création du profil..."
+    },
+    "step1": {
+      "title": "Parlez-nous de vous",
+      "description": "Partagez un peu de vous-même pour aider les autres à vous connaître.",
+      "bio": {
+        "label": "Votre bio",
+        "placeholder": "Parlez de vous... Qu'est-ce que vous aimez ? Quels sont vos centres d'intérêt ? Qu'est-ce qui vous rend unique ?",
+        "description": "Partagez vos intérêts, loisirs ou ce que vous recherchez sur Lovaville. Minimum 10 caractères."
+      }
+    },
+    "step2": {
+      "title": "Localisation et Photos",
+      "description": "Ajoutez votre localisation et photos de profil pour personnaliser votre profil.",
+      "location": {
+        "label": "Localisation",
+        "placeholder": "Recherchez votre ville...",
+        "description": "Cela aide à vous connecter avec des personnes à proximité et des voyageurs dans votre région.",
+        "noResults": "Aucune ville trouvée. Essayez une autre recherche.",
+        "searching": "Recherche de villes..."
+      },
+      "profilePhoto": {
+        "label": "Photo de profil",
+        "urlPlaceholder": "Ou collez l'URL de l'image (optionnel)",
+        "description": "Téléchargez ou fournissez une URL pour votre photo de profil"
+      },
+      "coverBanner": {
+        "label": "Bannière de couverture",
+        "description": "Choisissez une bannière dans notre collection"
+      }
+    },
+    "step3": {
+      "title": "Votre identité",
+      "description": "Aidez les autres à comprendre qui vous êtes et qui vous attire.",
+      "genderIdentity": {
+        "label": "Identité de genre",
+        "placeholder": "Sélectionnez votre identité de genre",
+        "description": "Comment vous identifiez-vous en termes de genre ?",
+        "options": {
+          "man": "Homme",
+          "woman": "Femme",
+          "transMan": "Homme trans",
+          "transWoman": "Femme trans",
+          "nonBinary": "Non-binaire",
+          "genderfluid": "Genre fluide",
+          "agender": "Agenre",
+          "genderqueer": "Genderqueer",
+          "trav": "Trav (Travesti masculin)"
+        }
+      },
+      "sexualOrientation": {
+        "label": "Orientation sexuelle",
+        "placeholder": "Sélectionnez votre orientation sexuelle",
+        "description": "Qui vous attire ?",
+        "options": {
+          "straight": "Hétérosexuel(le)",
+          "gay": "Gay",
+          "lesbian": "Lesbienne",
+          "bisexual": "Bisexuel(le)",
+          "pansexual": "Pansexuel(le)",
+          "queer": "Queer",
+          "demisexual": "Demisexuel(le)",
+          "asexual": "Asexuel(le)"
+        }
+      },
+      "relationshipStatus": {
+        "label": "Statut relationnel",
+        "placeholder": "Sélectionnez votre statut relationnel",
+        "description": "Quel est votre statut relationnel actuel ?",
+        "options": {
+          "single": "Célibataire",
+          "coupleMarried": "En couple / Marié(e)",
+          "openRelationship": "Relation ouverte",
+          "polyamorous": "Polyamoureux(se)"
+        }
+      }
+    },
+    "step4": {
+      "title": "Ce que vous recherchez",
+      "description": "Faites savoir aux autres quel type de connexions vous recherchez. Vous pouvez sélectionner plusieurs options.",
+      "lookingFor": {
+        "label": "Que recherchez-vous ?",
+        "description": "Sélectionnez tout ce qui s'applique pour aider les autres à comprendre vos intentions.",
+        "options": {
+          "dontKnow": "🤷 Je ne sais pas - j'explore",
+          "loverLongTerm": "💕 Un(e) amoureux(se) / Relation à long terme",
+          "exploring": "🔍 Explorer les options",
+          "oneNight": "🌙 Plan d'un soir (ONS)",
+          "swingers": "🔄 Échangisme",
+          "adventure": "🏔️ Partenaires d'aventure",
+          "hobby": "🎨 Partenaires d'activités / Loisirs",
+          "casualDating": "☕ Casual Dating",
+          "friends": "👫 Amis",
+          "friendsBenefits": "😉 Amis avec avantages",
+          "kinky": "🔗 Jeux coquins / BDSM",
+          "networking": "🤝 Réseautage",
+          "openRelationship": "💕 Relation ouverte",
+          "polyamorous": "💖 Connexions polyamoureuses",
+          "socialEvents": "🎉 Événements sociaux",
+          "travel": "✈️ Compagnons de voyage",
+          "preferNotSay": "🤐 Préfère ne pas dire"
+        }
+      },
+      "libido": {
+        "label": "Niveau de libido",
+        "placeholder": "Sélectionnez votre niveau de libido",
+        "description": "Cela aide à vous associer avec des personnes ayant des niveaux d'énergie similaires.",
+        "options": {
+          "asexual": {
+            "title": "Asexuel – Humain",
+            "description": "\"Ce n'est pas mon truc.\""
+          },
+          "veryLow": {
+            "title": "Libido très faible – Panda",
+            "description": "\"Une fois tous les trente-six du mois.\""
+          },
+          "low": {
+            "title": "Libido faible – Paresseux",
+            "description": "\"Lentement et rarement.\""
+          },
+          "mild": {
+            "title": "Libido modérée – Chouette effraie",
+            "description": "\"Monogame et saisonnier.\""
+          },
+          "moderate": {
+            "title": "Libido modérée – Chèvre",
+            "description": "\"Saisonnier mais actif.\""
+          },
+          "high": {
+            "title": "Libido élevée – Cerf de Virginie",
+            "description": "\"À fond pendant la saison.\""
+          },
+          "veryHigh": {
+            "title": "Libido très élevée – Dauphin à gros nez",
+            "description": "\"TOUT LE TEMPS\""
+          },
+          "deathDrive": {
+            "title": "Libido pulsion de mort – Antéchine",
+            "description": "\"Partir en beauté — littéralement.\""
+          }
+        }
+      }
+    },
+    "step5": {
+      "title": "Paramètres de confidentialité",
+      "description": "Choisissez comment vous souhaitez interagir avec la communauté Lovaville.",
+      "allowMessagesFrom": {
+        "label": "Qui peut vous envoyer des messages",
+        "placeholder": "Sélectionnez...",
+        "searchPlaceholder": "Rechercher...",
+        "noResults": "Aucun résultat.",
+        "options": {
+          "everyone": {
+            "title": "Tout le monde",
+            "description": "Tous les utilisateurs"
+          },
+          "men": {
+            "title": "Hommes",
+            "description": "Hommes cisgenres"
+          },
+          "women": {
+            "title": "Femmes",
+            "description": "Femmes cisgenres"
+          },
+          "transMen": {
+            "title": "Hommes trans",
+            "description": "Personnes transgenres hommes"
+          },
+          "transWomen": {
+            "title": "Femmes trans",
+            "description": "Personnes transgenres femmes"
+          },
+          "nonBinary": {
+            "title": "Non-binaires",
+            "description": "Personnes non-binaires"
+          },
+          "genderfluid": {
+            "title": "Genre fluide",
+            "description": "Personnes de genre fluide"
+          },
+          "agender": {
+            "title": "Agenres",
+            "description": "Personnes agenres"
+          },
+          "genderqueer": {
+            "title": "Genderqueer",
+            "description": "Personnes genderqueer"
+          },
+          "trav": {
+            "title": "Trav/Travestis",
+            "description": "Travestis masculins"
+          },
+          "none": {
+            "title": "Personne",
+            "description": "Bloquer tous les messages"
+          }
+        }
+      },
+      "additionalPrivacy": {
+        "label": "Options de confidentialité supplémentaires",
+        "showLocation": {
+          "label": "Afficher la localisation",
+          "description": "Afficher votre localisation sur votre profil"
+        },
+        "showAge": {
+          "label": "Afficher l'âge",
+          "description": "Afficher votre âge sur votre profil"
+        },
+        "searchable": {
+          "label": "Profil recherchable",
+          "description": "Permettre aux autres de vous trouver dans les résultats de recherche"
+        },
+        "showOnlineStatus": {
+          "label": "Afficher le statut en ligne",
+          "description": "Laisser les autres voir quand vous êtes en ligne"
+        }
+      },
+      "profileDisplay": {
+        "label": "Affichage des informations du profil",
+        "description": "Choisissez quelles informations personnelles afficher sur votre profil",
+        "showGenderIdentity": {
+          "label": "Afficher l'identité de genre",
+          "description": "Afficher votre identité de genre sur votre profil"
+        },
+        "showSexualOrientation": {
+          "label": "Afficher l'orientation sexuelle",
+          "description": "Afficher votre orientation sexuelle sur votre profil"
+        },
+        "showRelationshipStatus": {
+          "label": "Afficher le statut relationnel",
+          "description": "Afficher votre statut relationnel sur votre profil"
+        },
+        "showLookingFor": {
+          "label": "Afficher ce que vous recherchez",
+          "description": "Afficher vos objectifs relationnels et centres d'intérêt"
+        },
+        "showLibidoLevel": {
+          "label": "Afficher le niveau de libido",
+          "description": "Afficher votre niveau de libido"
+        }
+      }
+    }
+  },
+  "emailVerificationBanner": {
+    "title": "Vérifiez votre email",
+    "message": "Un email de vérification a été envoyé à {email}. Cliquez sur le lien pour activer votre compte.",
+    "resendSuccess": "✓ Email renvoyé avec succès ! Vérifiez votre boîte de réception.",
+    "resend": "Renvoyer",
+    "sending": "Envoi en cours..."
+  },
+  "accountBlocked": {
+    "title": "Accès au compte restreint",
+    "description": "Votre compte a été restreint et vous ne pouvez pas accéder à la plateforme pour le moment.",
+    "status": {
+      "title": "Statut du compte : Restreint",
+      "message": "Votre compte a été bloqué, suspendu ou supprimé. Cela peut être dû à :",
+      "reasons": {
+        "guidelines": "Violation des règles de la communauté",
+        "suspicious": "Activité suspecte sur le compte",
+        "verification": "Échec de la vérification d'identité",
+        "admin": "Décision administrative"
+      }
+    },
+    "nextSteps": {
+      "title": "Que pouvez-vous faire ?",
+      "contactSupport": {
+        "title": "Contacter le support",
+        "description": "Si vous pensez qu'il s'agit d'une erreur, veuillez contacter notre équipe d'assistance."
+      }
+    },
+    "actions": {
+      "contactSupport": "Contacter le support",
+      "backToLogin": "Retour à la connexion"
+    },
+    "support": {
+      "email": "Email du support : contact@moderering.com"
+    }
+  },
+  "unauthorized": {
+    "title": "Accès refusé",
+    "description": "Vous n'avez pas la permission d'accéder à cette ressource",
+    "attemptedAccess": "Vous avez tenté d'accéder à {from}",
+    "authenticated": {
+      "yourAccount": "Votre compte :",
+      "yourRoles": "Vos rôles :",
+      "noRoles": "Aucun rôle attribué",
+      "requiredRoles": "Rôles requis :"
+    },
+    "notAuthenticated": {
+      "message": "Vous devez être connecté pour accéder à cette ressource."
+    },
+    "actions": {
+      "goBack": "Retour",
+      "goToDashboard": "Aller au tableau de bord",
+      "switchAccount": "Changer de compte",
+      "signIn": "Se connecter",
+      "goHome": "Aller à l'accueil"
+    },
+    "redirect": "Redirection automatique dans 10 secondes...",
+    "help": {
+      "title": "💡 Besoin d'aide ?",
+      "message": "Si vous pensez que vous devriez avoir accès à cette ressource, veuillez :",
+      "steps": {
+        "contactAdmin": "Contacter votre administrateur système",
+        "checkPermissions": "Vérifier si votre compte dispose des permissions correctes",
+        "tryAgain": "Essayer de rafraîchir la page ou de vous reconnecter"
+      }
+    },
+    "loading": "Chargement..."
+  },
+  "cookieConsent": {
+    "compact": {
+      "message": "Nous utilisons des cookies pour améliorer votre expérience. Les cookies essentiels sont nécessaires au fonctionnement du site.",
+      "accept": "Accepter",
+      "reject": "Refuser",
+      "options": "Options"
+    },
+    "detailed": {
+      "title": "Gestion des cookies",
+      "subtitle": "Nous respectons votre vie privée",
+      "closeLabel": "Tout refuser et fermer",
+      "categories": {
+        "essential": {
+          "title": "Cookies essentiels",
+          "badge": "Toujours actifs",
+          "description": "Nécessaires au fonctionnement du site (authentification, sécurité, sessions). Ces cookies ne peuvent pas être désactivés.",
+          "toggleLabel": "Cookies essentiels (toujours actifs)"
+        },
+        "analytics": {
+          "title": "Cookies analytiques",
+          "description": "Nous permettent de mesurer l'audience et d'améliorer nos services via Google Analytics. Aucune donnée personnelle n'est partagée.",
+          "toggleLabel": "Activer/désactiver les cookies analytiques"
+        },
+        "marketing": {
+          "title": "Cookies marketing",
+          "description": "Utilisés pour la publicité ciblée et le suivi des conversions. Actuellement non utilisés sur ce site.",
+          "toggleLabel": "Activer/désactiver les cookies marketing"
+        }
+      },
+      "actions": {
+        "savePreferences": "Enregistrer mes choix",
+        "back": "Retour"
+      },
+      "footer": {
+        "moreInfo": "Pour plus d'informations, consultez notre",
+        "cookiePolicy": "politique de cookies",
+        "and": "et notre",
+        "privacyPolicy": "politique de confidentialité"
+      }
+    }
+  },
+  "cookiePreferences": {
+    "metadata": {
+      "title": "Préférences de cookies",
+      "description": "Gérez vos préférences de cookies et de confidentialité sur Lovaville. Contrôlez les cookies essentiels, analytiques et marketing selon vos besoins."
+    },
+    "backToHome": "Retour à l'accueil",
+    "title": "Préférences de cookies",
+    "subtitle": "Gérez vos préférences de cookies et de confidentialité",
+    "successAlert": "Vos préférences ont été enregistrées avec succès !",
+    "infoNoPreferences": "Aucune préférence enregistrée",
+    "infoLastModified": "Dernière modification : {date}",
+    "infoPreferencesReset": "Préférences réinitialisées",
+    "categories": {
+      "essential": {
+        "title": "Cookies essentiels",
+        "badge": "Toujours actifs",
+        "description": "Ces cookies sont strictement nécessaires pour le fonctionnement du site. Ils permettent l'authentification, la sécurité et la gestion des sessions.",
+        "toggleLabel": "Cookies essentiels (toujours actifs)",
+        "cookies": {
+          "refreshToken": "refreshToken - Token d'authentification sécurisé (HTTP-only)",
+          "authStore": "auth-store - État de la session utilisateur",
+          "stripe": "__stripe_mid, __stripe_sid - Prévention de la fraude Stripe (paiements sécurisés)",
+          "duration": "Durée - Session ou jusqu'à 2 ans"
+        }
+      },
+      "analytics": {
+        "title": "Cookies analytiques",
+        "description": "Ces cookies nous aident à comprendre comment vous utilisez notre site pour améliorer votre expérience. Nous utilisons Google Analytics avec anonymisation des adresses IP.",
+        "toggleLabel": "Activer/désactiver les cookies analytiques",
+        "cookies": {
+          "ga": "_ga - Identifiant unique Google Analytics",
+          "gid": "_gid - Identifiant de session Google Analytics",
+          "gat": "_gat - Limitation du taux de requêtes",
+          "duration": "Durée - Jusqu'à 2 ans (_ga), 24 heures (_gid)",
+          "ipAnonymization": "Anonymisation IP - Activée par défaut (RGPD)"
+        }
+      },
+      "marketing": {
+        "title": "Cookies marketing",
+        "description": "Ces cookies sont utilisés pour afficher des publicités ciblées et mesurer l'efficacité de nos campagnes. Actuellement, nous n'utilisons pas de cookies marketing.",
+        "toggleLabel": "Activer/désactiver les cookies marketing",
+        "noCookies": "Aucun cookie marketing n'est actuellement utilisé sur ce site."
+      }
+    },
+    "actions": {
+      "savePreferences": "Enregistrer mes préférences",
+      "acceptAll": "Tout accepter",
+      "rejectAll": "Tout refuser",
+      "reset": "Réinitialiser toutes les préférences"
+    },
+    "confirmReset": "Êtes-vous sûr de vouloir réinitialiser toutes vos préférences ?",
+    "footer": {
+      "moreInfo": "Pour plus d'informations, consultez notre",
+      "cookiePolicy": "politique de cookies",
+      "and": "et notre",
+      "privacyPolicy": "politique de confidentialité"
+    }
+  },
+  "feed": {
+    "title": "Votre fil d'actualité",
+    "refresh": "Actualiser",
+    "tabs": {
+      "global": "Global",
+      "connections": "Connexions"
+    },
+    "error": {
+      "title": "Impossible de charger le fil",
+      "message": "Une erreur s'est produite lors du chargement de votre fil. Veuillez réessayer.",
+      "tryAgain": "Réessayer"
+    },
+    "empty": {
+      "global": {
+        "title": "Découvrez du contenu incroyable",
+        "message": "Votre fil global vous attend ! Les publications publiques de la communauté apparaîtront ici. Commencez par créer votre première publication ou connectez-vous avec des personnes intéressantes."
+      },
+      "connections": {
+        "title": "Connectez-vous avec les personnes qui vous tiennent à cœur",
+        "message": "Votre fil de connexions est vide. Commencez à vous connecter avec des lovariños, votre famille ou des personnes intéressantes pour voir leurs publications apparaître ici."
+      }
+    },
+    "actions": {
+      "loadMore": "Charger plus de publications",
+      "findPeople": "Trouver des personnes",
+      "createPost": "Créer une publication"
+    }
+  },
+  "postComposer": {
+    "placeholder": "Qu'avez-vous en tête ?",
+    "visibility": {
+      "global": {
+        "label": "Global",
+        "description": "Tout le monde peut voir cette publication"
+      },
+      "connections": {
+        "label": "Connexions",
+        "description": "Seules vos connexions peuvent voir ceci"
+      },
+      "public": {
+        "label": "Public",
+        "description": "Tout le monde peut voir cette publication"
+      },
+      "followers": {
+        "label": "Abonnés",
+        "description": "Seuls vos abonnés peuvent voir ceci"
+      },
+      "friends": {
+        "label": "Lovariños",
+        "description": "Seuls vos lovariños peuvent voir ceci"
+      },
+      "private": {
+        "label": "Moi uniquement",
+        "description": "Vous seul pouvez voir cette publication"
+      }
+    },
+    "preview": "Aperçu",
+    "media": {
+      "uploading": "Téléchargement des médias...",
+      "unsupportedFile": "Le fichier \"{fileName}\" n'est pas pris en charge. Veuillez utiliser des images JPEG, PNG, GIF, WebP ou des vidéos MP4, MPEG, QuickTime, WebM.",
+      "fileTooLarge": "Le fichier \"{fileName}\" est trop volumineux. {type} doit être inférieur à {limit}.",
+      "images": "Les images",
+      "videos": "Les vidéos"
+    },
+    "tagPeoplePlaceholder": "Identifier des personnes dans cette publication...",
+    "characterCount": {
+      "current": "{count}/8000",
+      "remaining": "{count} restant"
+    },
+    "buttons": {
+      "photo": "Photo",
+      "tag": "Identifier",
+      "travel": "Voyage",
+      "comingSoon": "Bientôt disponible",
+      "post": "Publier",
+      "posting": "Publication",
+      "uploading": "Téléchargement",
+      "cancel": "Annuler"
+    },
+    "toast": {
+      "submitted": {
+        "title": "Publication soumise",
+        "description": "Votre publication est en attente d'approbation par l'administrateur avant d'être visible."
+      },
+      "limitReached": {
+        "title": "Limite quotidienne de publications atteinte"
+      },
+      "reviewFailed": {
+        "title": "Échec de la révision de la publication",
+        "description": "Votre publication n'a pas pu être examinée pour le moment. Veuillez réessayer avec un contenu différent.",
+        "guidelines": "Directives"
+      },
+      "createFailed": {
+        "title": "Échec de la création de la publication",
+        "description": "Un problème technique s'est produit. Veuillez réessayer."
+      }
+    }
+  },
+  "postCard": {
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette publication ?",
+    "edited": "modifié",
+    "time": {
+      "justNow": "À l'instant",
+      "minutes": "{count}m",
+      "hours": "{count}h",
+      "days": "{count}j"
+    },
+    "visibility": {
+      "public": "public",
+      "followers": "abonnés",
+      "friends": "lovariños",
+      "private": "moi uniquement"
+    },
+    "actions": {
+      "deletePost": "Supprimer la publication",
+      "copyLink": "Copier le lien"
+    },
+    "share": {
+      "reshared": "A repartagé une publication",
+      "quoted": "A cité une publication",
+      "originalBy": "Publication originale par",
+      "unavailable": "Cette publication n'est plus disponible",
+      "unknown": "Inconnu"
+    },
+    "engagement": {
+      "comments": "Commentaires",
+      "shares": "Partages"
+    },
+    "reactions": {
+      "liked": "J'aime",
+      "like": "J'aime",
+      "love": "j'adore",
+      "haha": "haha",
+      "wow": "wow",
+      "sad": "triste",
+      "angry": "en colère"
+    },
+    "buttons": {
+      "comment": "Commenter",
+      "share": "Partager"
+    }
+  },
+  "commentSection": {
+    "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce commentaire ?",
+    "time": {
+      "justNow": "À l'instant",
+      "minutes": "{count}m",
+      "hours": "{count}h",
+      "days": "{count}j"
+    },
+    "actions": {
+      "delete": "Supprimer",
+      "liked": "J'aime",
+      "like": "J'aime",
+      "reply": "Répondre",
+      "view": "Voir",
+      "hide": "Masquer",
+      "loadingReplies": "Chargement des réponses..."
+    },
+    "replies": {
+      "single": "réponse",
+      "multiple": "réponses",
+      "viewCount": "{action} {count} {unit}",
+      "replyingTo": "Réponse au commentaire"
+    },
+    "input": {
+      "placeholder": "Partagez vos pensées...",
+      "placeholderReply": "Écrivez une réponse réfléchie...",
+      "characterCount": "{count}/5000",
+      "hint": "Appuyez sur Entrée pour publier, Maj+Entrée pour une nouvelle ligne"
+    },
+    "empty": "Aucun commentaire pour le moment. Soyez le premier à commenter !"
+  },
+  "shareDialog": {
+    "title": "Partager la publication",
+    "reshare": {
+      "title": "Repartager",
+      "description": "Partagez cette publication avec vos abonnés"
+    },
+    "quote": {
+      "title": "Citer la publication",
+      "description": "Ajoutez vos pensées à cette publication",
+      "placeholder": "Qu'en pensez-vous ?",
+      "characterCount": "{count}/5000",
+      "button": "Citer la publication",
+      "posting": "Publication..."
+    },
+    "copyLink": {
+      "title": "Copier le lien",
+      "description": "Copier le lien vers cette publication"
+    },
+    "cancel": "Annuler"
+  },
+  "tagApprovalBanner": {
+    "title": "Approbation d'identification requise",
+    "message": "Vous avez été identifié dans cette publication. Approuvez-vous cette identification ?",
+    "approve": "Approuver l'identification",
+    "decline": "Refuser l'identification"
+  },
+  "messaging": {
+    "header": {
+      "title": "Messages",
+      "newConversation": "Nouvelle conversation",
+      "viewAll": "Tout voir",
+      "viewAllConversations": "Voir toutes les conversations"
+    },
+    "search": {
+      "placeholder": "Rechercher des conversations...",
+      "userPlaceholder": "Rechercher des utilisateurs...",
+      "groupPlaceholder": "Rechercher des utilisateurs à ajouter...",
+      "hint": "Tapez au moins 2 caractères pour rechercher"
+    },
+    "empty": {
+      "noConversations": "Aucune conversation pour le moment",
+      "noConversationsSearch": "Aucune conversation trouvée",
+      "startConversation": "Démarrer une conversation",
+      "startMessaging": "Commencer à envoyer des messages",
+      "startMessagingDesc": "Commencez à envoyer des messages avec des amis et des groupes",
+      "selectConversation": "Sélectionner une conversation",
+      "selectConversationDesc": "Choisissez une conversation dans la barre latérale pour commencer à envoyer des messages",
+      "noMessages": "Aucun message pour le moment",
+      "noMessagesDesc": "Commencez la conversation avec un message ci-dessous",
+      "startConversationWith": "Commencer la conversation",
+      "sendMessageTo": "Envoyez un message à {name} pour commencer",
+      "noUsersFound": "Aucun utilisateur trouvé",
+      "noLastMessage": "Aucun message pour le moment"
+    },
+    "conversation": {
+      "unnamedGroup": "Groupe sans nom",
+      "members": "{count} membres",
+      "member": "{count} membre",
+      "directConversation": "Conversation directe",
+      "directMessage": "Message direct",
+      "fallbackUser": "Utilisateur {id}...",
+      "fallbackConversation": "Conversation {id}...",
+      "unknownUser": "Utilisateur inconnu",
+      "unknown": "Inconnu"
+    },
+    "time": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "justNow": "À l'instant",
+      "minutesAgo": "il y a {count}m",
+      "hoursAgo": "il y a {count}h",
+      "daysAgo": "il y a {count}j",
+      "lastSeen": "Vu pour la dernière fois {time}",
+      "at": "à {time}"
+    },
+    "status": {
+      "typing": "en train d'écrire...",
+      "typingIndicator": "En train d'écrire",
+      "active": "Actif",
+      "activeNow": "Actif maintenant",
+      "idle": "Inactif",
+      "away": "Absent",
+      "offline": "Hors ligne",
+      "unknown": "Inconnu"
+    },
+    "composer": {
+      "placeholder": "Tapez un message...",
+      "placeholderTo": "Message à {name}...",
+      "attachFile": "Joindre un fichier",
+      "attachImage": "Joindre une image",
+      "attachVideo": "Joindre une vidéo",
+      "addEmoji": "Ajouter un emoji",
+      "sendMessage": "Envoyer le message"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "download": "Télécharger",
+      "moreOptions": "Plus d'options",
+      "cancel": "Annuler",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement...",
+      "noChanges": "Aucune modification",
+      "loadMore": "Charger les messages plus anciens",
+      "loading": "Chargement...",
+      "loadingMore": "Chargement de plus de messages...",
+      "loadingOlder": "Chargement des messages plus anciens...",
+      "scrollToLoad": "Faites défiler vers le haut pour charger plus de messages"
+    },
+    "message": {
+      "edited": "(modifié)",
+      "audioNotSupported": "Votre navigateur ne prend pas en charge l'élément audio."
+    },
+    "newConversation": {
+      "title": "Nouvelle conversation",
+      "description": "Démarrez un nouveau message direct ou créez un chat de groupe",
+      "directTab": "Message direct",
+      "directTabShort": "Direct",
+      "groupTab": "Chat de groupe",
+      "groupTabShort": "Groupe",
+      "groupName": "Nom du groupe",
+      "groupDescription": "Description du groupe (optionnel)",
+      "selected": "Sélectionné ({count})",
+      "createGroup": "Créer un groupe ({count} membres)",
+      "createGroupSingle": "Créer un groupe (1 membre)"
+    },
+    "editMessage": {
+      "title": "Modifier le message",
+      "placeholder": "Modifiez votre message...",
+      "hint": "Appuyez sur Entrée pour enregistrer, Échap pour annuler"
+    },
+    "emoji": {
+      "search": "Rechercher des emojis...",
+      "close": "Fermer le sélecteur d'emoji",
+      "recentlyUsed": "Récemment utilisés",
+      "smileys": "Smileys et personnes",
+      "animals": "Animaux et nature",
+      "food": "Nourriture et boissons",
+      "activities": "Activités",
+      "objects": "Objets",
+      "symbols": "Symboles",
+      "flags": "Drapeaux"
+    },
+    "media": {
+      "uploading": "Téléchargement...",
+      "bytes": "Octets",
+      "kb": "Ko",
+      "mb": "Mo",
+      "gb": "Go"
+    },
+    "button": {
+      "message": "Message"
+    },
+    "errors": {
+      "friendshipRequired": "Vous devez être amis pour envoyer des messages",
+      "cannotSendToSelf": "Vous ne pouvez pas vous envoyer de message à vous-même",
+      "userDoesNotAcceptMessages": "Cet utilisateur n'accepte pas les messages",
+      "userProfileNotFound": "Profil utilisateur introuvable",
+      "genderIdentityRestriction": "Cet utilisateur n'accepte que les messages de certaines identités de genre",
+      "incompleteProfile": "Impossible de vérifier l'identité de genre. Veuillez compléter votre profil.",
+      "permissionVerificationFailed": "Impossible de vérifier les permissions de messagerie",
+      "createConversationFailed": "Échec de la création de la conversation",
+      "dailyLimitReached": "Limite quotidienne atteinte (5 messages/jour). Vérifiez votre identité pour envoyer des messages illimités !",
+      "sendMessageFailed": "Échec de l'envoi du message",
+      "editMessageFailed": "Échec de la modification du message",
+      "deleteMessageFailed": "Échec de la suppression du message",
+      "reactToMessageFailed": "Échec de l'ajout de la réaction",
+      "removeReactionFailed": "Échec de la suppression de la réaction",
+      "addMembersFailed": "Échec de l'ajout des membres",
+      "removeMemberFailed": "Échec de la suppression du membre",
+      "leaveConversationFailed": "Échec de la sortie de la conversation"
+    }
+  },
+  "requireEmailVerified": {
+    "title": "Vérifiez votre email",
+    "description": "Vous devez vérifier votre adresse email avant de continuer",
+    "emailSentTo": "Un email de vérification a été envoyé à :",
+    "instructions": "Cliquez sur le lien dans l'email pour activer votre compte. Le lien expire dans 15 minutes.",
+    "resendSuccess": "✓ Email renvoyé avec succès ! Vérifiez votre boîte de réception.",
+    "errorEmailNotFound": "Email non trouvé. Veuillez vous reconnecter.",
+    "actions": {
+      "resendEmail": "Renvoyer l'email de vérification",
+      "sending": "Envoi en cours...",
+      "backToDashboard": "Retour au tableau de bord"
+    },
+    "helpText": "Vous ne trouvez pas l'email ? Vérifiez votre dossier spam ou contactez le support."
+  },
+  "profile": {
+    "header": {
+      "viewFullSize": "Voir en taille réelle",
+      "changeCoverPhoto": "Changer la photo de couverture",
+      "clickToAddCover": "Cliquez pour ajouter une photo de couverture",
+      "noCoverPhoto": "Aucune photo de couverture",
+      "addPhoto": "Ajouter une photo",
+      "yearsOld": "{age} ans",
+      "message": "Message",
+      "sendWink": "Wink",
+      "winkSent": "Wink envoyé"
+    },
+    "about": {
+      "title": "À propos",
+      "pendingApproval": "En attente d'approbation",
+      "hiddenUntilVerified": "Cachée jusqu'à vérification"
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "publicProfile": "Profil public",
+      "privateProfile": "Profil privé",
+      "privateDescription": "Le profil de cet utilisateur est privé. Vous devez être amis pour voir son contenu.",
+      "discoverableInSearch": "Visible dans les recherches",
+      "hiddenFromSearch": "Masqué des recherches"
+    },
+    "identity": {
+      "title": "Identité",
+      "genderIdentity": "Identité de genre",
+      "sexualOrientation": "Orientation sexuelle",
+      "gender": "Genre",
+      "libidoLevel": "Niveau de libido"
+    },
+    "lookingFor": {
+      "title": "Recherche"
+    },
+    "relationshipStatus": {
+      "with": "avec"
+    },
+    "verification": {
+      "verifiedTooltip": "Identité vérifiée",
+      "unverifiedTooltip": "Identité non vérifiée",
+      "verified": {
+        "title": "Identité Vérifiée",
+        "description": "Votre identité a été vérifiée avec succès",
+        "message": "Vous avez obtenu le badge bleu vérifié et les avantages de vérification d'identité."
+      },
+      "unverified": {
+        "title": "Vérification d'Identité",
+        "subtitle": "Obtenez le badge bleu vérifié",
+        "benefits": {
+          "title": "Avantages de la vérification :",
+          "badge": "Badge bleu vérifié sur votre profil",
+          "safety": "Renforcer la confiance dans la communauté",
+          "unlimited": "Messages illimités (aucune restriction quotidienne)"
+        },
+        "process": {
+          "title": "Comment ça marche ?",
+          "step1": "Scannez votre pièce d'identité (carte d'identité, passeport ou permis)",
+          "step2": "Prenez un selfie pour vérifier l'authenticité",
+          "step3": "La vérification de l'âge (18+) est automatiquement effectuée",
+          "step4": "Recevez votre badge vérifié en quelques secondes"
+        },
+        "button": {
+          "start": "Vérifier mon identité",
+          "loading": "Redirection..."
+        },
+        "securityNote": "Sécurisé par Stripe Identity. Vos documents ne sont jamais partagés.",
+        "deadline": {
+          "weekReminder": "Vous avez une semaine pour vous faire vérifier",
+          "normal": "À vérifier sous 7 jours",
+          "daysLeft": "{days} jours restants",
+          "warning": "⚠️ Plus que {days} jours",
+          "critical": "🚨 Dernier jour !",
+          "expired": "🚨 Vérification urgente"
+        }
+      },
+      "errorStarting": "Impossible de démarrer la vérification. Veuillez réessayer.",
+      "processing": {
+        "message": "Votre vérification est en cours de traitement. Vous recevrez une confirmation sous peu."
+      },
+      "result": {
+        "loading": {
+          "title": "Vérification en cours...",
+          "message": "Nous vérifions votre identité. Cela ne prendra qu'un instant."
+        },
+        "success": {
+          "title": "Vérification Réussie !",
+          "subtitle": "Votre identité a été vérifiée",
+          "benefits": {
+            "title": "Vous avez maintenant accès à :",
+            "badge": "Badge bleu vérifié sur votre profil",
+            "trust": "Confiance accrue des autres membres",
+            "unlimited": "Messages illimités sans restrictions"
+          },
+          "profileButton": "Voir mon profil"
+        },
+        "processing": {
+          "title": "Vérification en cours",
+          "subtitle": "Informations supplémentaires requises",
+          "message": "Votre vérification est en cours de traitement. Nous vous informerons une fois terminée.",
+          "profileButton": "Retour au profil"
+        },
+        "failed": {
+          "title": "Vérification Échouée",
+          "subtitle": "Nous n'avons pas pu vérifier votre identité",
+          "message": "La vérification n'a pas pu être complétée. Veuillez réessayer avec un document valide.",
+          "help": "Assurez-vous que votre document est lisible et que votre selfie correspond à votre photo d'identité.",
+          "tryAgainButton": "Réessayer la vérification"
+        },
+        "error": {
+          "title": "Erreur de Vérification",
+          "subtitle": "Une erreur s'est produite",
+          "message": "Nous n'avons pas pu charger l'état de votre vérification. Veuillez réessayer.",
+          "backButton": "Retour",
+          "profileButton": "Voir le profil"
+        }
+      }
+    },
+    "tabs": {
+      "posts": "Publications",
+      "photos": "Photos",
+      "connections": "Connexions",
+      "safety": "Témoignage",
+      "events": "Événements"
+    },
+    "posts": {
+      "title": "Publications",
+      "privatePosts": "Publications privées",
+      "privateDescription": "Les publications de cet utilisateur sont privées. Vous devez être lovariños pour voir son contenu.",
+      "failedToLoad": "Échec du chargement des publications",
+      "failedDescription": "Une erreur s'est produite lors du chargement des publications. Veuillez réessayer.",
+      "tryAgain": "Réessayer",
+      "noPosts": "Aucune publication pour le moment",
+      "youHaventPosted": "Vous n'avez encore rien publié",
+      "shareFirstPost": "Partagez votre première publication pour commencer !",
+      "userHasNoPosts": "Cet utilisateur n'a encore rien partagé.",
+      "seeMorePosts": "Voir plus de publications",
+      "seenAllPosts": "Vous avez vu toutes les publications",
+      "postCount": "{count} publication",
+      "postCount_other": "{count} publications",
+      "loadingPosts": "Chargement des publications..."
+    },
+    "photos": {
+      "title": "Photos",
+      "publicAlbum": "Album public ({count})",
+      "privateAlbum": "Album privé ({count})",
+      "noPhotos": "Aucune photo pour le moment",
+      "uploadFirstPhoto": "Téléchargez votre première photo pour commencer !",
+      "userHasNoPhotos": "Cet utilisateur n'a aucune photo pour le moment.",
+      "uploadToPublic": "Télécharger dans l'album public",
+      "uploadToPrivate": "Télécharger dans l'album privé",
+      "uploading": "Téléchargement...",
+      "loadingPhotos": "Chargement des photos...",
+      "failedToLoad": "Échec du chargement des photos",
+      "failedDescription": "Une erreur s'est produite lors du chargement des photos.",
+      "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette photo ?",
+      "deleteSuccess": "Photo supprimée avec succès",
+      "deleteFailed": "Échec de la suppression de la photo",
+      "uploadSuccess": "Photo téléchargée avec succès",
+      "uploadFailed": "Échec du téléchargement de la photo",
+      "invalidFile": "Veuillez sélectionner un fichier image",
+      "fileTooLarge": "La taille de l'image doit être inférieure à 5 Mo",
+      "photoCount": "{count} photo",
+      "photoCount_other": "{count} photos",
+      "privateAlbumTitle": "Album privé",
+      "requestAccess": "Demander l'accès pour voir les photos privées",
+      "requestPending": "Votre demande d'accès est en attente",
+      "requesting": "Demande en cours...",
+      "requestPendingButton": "Demande en attente...",
+      "accessRequested": "Demande d'accès envoyée",
+      "accessRequestFailed": "Échec de l'envoi de la demande",
+      "accessExpiresIn": "Votre accès à cet album privé expire dans {time}"
+    },
+    "friends": {
+      "title": "Amis",
+      "loadingFriends": "Chargement des amis...",
+      "failedToLoad": "Échec du chargement des amis",
+      "failedDescription": "Une erreur s'est produite lors du chargement de la liste d'amis.",
+      "noFriends": "Aucun ami pour le moment",
+      "noFriendsToShow": "Aucun ami à afficher",
+      "startConnecting": "Commencez à vous connecter avec des personnes !",
+      "userHasNoFriends": "Cet utilisateur n'a pas encore d'amis.",
+      "friendCount": "{count} ami",
+      "friendCount_other": "{count} amis"
+    },
+    "safety": {
+      "title": "Témoignage et Évaluations",
+      "loadingRatings": "Chargement des évaluations...",
+      "failedToLoad": "Échec du chargement des évaluations",
+      "failedDescription": "Une erreur s'est produite lors du chargement des évaluations.",
+      "noRatings": "Aucune évaluation pour le moment",
+      "youHaveNoRatings": "Vous n'avez aucune évaluation pour le moment",
+      "beFirstToRate": "Soyez le premier à évaluer cet utilisateur",
+      "rateUser": "Évaluer cet utilisateur",
+      "commentOptional": "Commentaire (optionnel)",
+      "commentPlaceholder": "Partagez votre expérience avec cet utilisateur...",
+      "submitRating": "Soumettre l'évaluation",
+      "submitting": "Envoi en cours...",
+      "alreadyRated": "Vous avez déjà évalué cet utilisateur",
+      "reportProfile": "Signaler le profil",
+      "alreadyReported": "Déjà signalé",
+      "reviews": "Avis",
+      "ratingCount": "{count} évaluation",
+      "ratingCount_other": "{count} évaluations",
+      "selectRating": "Veuillez sélectionner une note",
+      "ratingSuccess": "Évaluation soumise avec succès",
+      "ratingFailed": "Échec de la soumission de l'évaluation"
+    },
+    "relationships": {
+      "addLovarino": "Ajouter en Lovarino",
+      "requestSent": "Demande envoyée",
+      "lovarinos": "Lovariños",
+      "follow": "Suivre",
+      "following": "Suivi",
+      "youFollowEachOther": "Vous vous suivez mutuellement",
+      "followsYou": "Vous suit",
+      "youFollow": "Vous suivez {name}",
+      "noMutualFollowing": "Aucun suivi mutuel",
+      "lovarinosSince": "Lovariños depuis le {date}",
+      "followingSince": "Suivi depuis le {date}"
+    },
+    "completion": {
+      "createProfile": "Créer votre profil",
+      "completeProfile": "Complétez votre profil",
+      "profileComplete": "Votre profil est complété à {percent}%",
+      "getStarted": "Commencez par configurer votre profil",
+      "complete": "{percent}% complété",
+      "collapse": "Réduire",
+      "edit": "Modifier",
+      "basicInformation": "Informations de base",
+      "bio": "Bio",
+      "bioPlaceholder": "Parlez de vous aux autres...",
+      "characters": "{count}/500 caractères",
+      "location": "Localisation",
+      "locationPlaceholder": "Recherchez votre ville...",
+      "noResults": "Aucune ville trouvée. Essayez une autre recherche.",
+      "searching": "Recherche de villes...",
+      "profilePicture": "Photo de profil",
+      "clickToUpload": "Cliquez pour télécharger ou glissez-déposez",
+      "coverBanner": "Bannière de couverture",
+      "identity": "Identité",
+      "genderIdentity": "Identité de genre",
+      "genderIdentityPlaceholder": "Sélectionnez l'identité de genre",
+      "sexualOrientation": "Orientation sexuelle",
+      "orientationPlaceholder": "Sélectionnez l'orientation",
+      "relationshipStatus": "Statut relationnel",
+      "statusPlaceholder": "Sélectionnez le statut",
+      "libidoLevel": "Niveau de libido",
+      "libidoPlaceholder": "Sélectionnez le niveau",
+      "saving": "Enregistrement...",
+      "updateProfile": "Mettre à jour le profil",
+      "cancel": "Annuler",
+      "addBio": "Ajouter une bio",
+      "addLocation": "Ajouter une localisation",
+      "addIdentity": "Ajouter une identité",
+      "addPhotos": "Ajouter des photos",
+      "set": "Défini",
+      "added": "Ajouté",
+      "editProfile": "Modifier le profil",
+      "advancedSettings": "Paramètres avancés",
+      "completeToConnect": "Complétez votre profil pour vous connecter avec plus de personnes !",
+      "createToConnect": "Créez votre profil pour commencer à vous connecter !"
+    },
+    "photoUpload": {
+      "profilePhoto": "Photo de profil",
+      "coverPhoto": "Photo de couverture",
+      "chooseBanner": "Choisissez une bannière dans notre collection",
+      "uploadImage": "Téléchargez une image comme photo de profil. Taille maximale : 10 Mo.",
+      "currentPhoto": "Photo {type} actuelle :",
+      "newPreview": "Aperçu de la nouvelle photo de profil :",
+      "selectDifferent": "Cliquez pour sélectionner une image différente",
+      "dropHere": "Déposez votre image ici",
+      "dropOrClick": "Déposez une image ici ou cliquez pour parcourir",
+      "supportedFormats": "Formats pris en charge : JPG, PNG, GIF, WebP (max 10 Mo)",
+      "uploading": "Téléchargement...",
+      "preparingUpload": "Préparation du téléchargement...",
+      "cancel": "Annuler",
+      "select": "Sélectionner",
+      "upload": "Télécharger",
+      "invalidFile": "Veuillez sélectionner un fichier image valide (JPEG, PNG, GIF ou WebP)",
+      "fileTooLarge": "La taille du fichier doit être inférieure à 10 Mo",
+      "typeNotSupported": "Type de fichier non pris en charge. Veuillez utiliser des images JPEG, PNG, GIF ou WebP.",
+      "fileTooBig": "Le fichier est trop volumineux. Veuillez utiliser une image de moins de 10 Mo.",
+      "uploadFailed": "Échec du téléchargement. Veuillez réessayer."
+    },
+    "bannerSelector": {
+      "chooseBanner": "Choisissez une bannière dans notre collection"
+    },
+    "reportModal": {
+      "title": "Signaler le profil",
+      "description": "Signaler {name} pour violation des règles de la communauté",
+      "reasonLabel": "Raison du signalement",
+      "reasonPlaceholder": "Veuillez décrire pourquoi vous signalez ce profil (minimum 10 caractères)...",
+      "characters": "{count}/1000 caractères",
+      "warningText": "Votre signalement sera examiné par notre équipe de modération. Les faux signalements peuvent entraîner des mesures contre votre compte.",
+      "cancel": "Annuler",
+      "submit": "Soumettre le signalement",
+      "submitting": "Envoi en cours...",
+      "minCharacters": "Veuillez fournir une raison (minimum 10 caractères)",
+      "success": "Signalement soumis avec succès",
+      "failed": "Échec de la soumission du signalement"
+    },
+    "albumAccess": {
+      "accessRequests": "Demandes d'accès",
+      "grantedAccess": "Accès accordé",
+      "loadingRequests": "Chargement des demandes...",
+      "noPendingRequests": "Aucune demande en attente",
+      "noGrantedAccess": "Aucun accès accordé",
+      "accessRequestFrom": "Demande d'accès de",
+      "selectDuration": "Sélectionner la durée d'accès",
+      "chooseDuration": "Choisissez combien de temps cet utilisateur peut accéder à votre album privé",
+      "duration24h": "24 heures",
+      "duration48h": "48 heures",
+      "duration1w": "1 semaine",
+      "duration1m": "1 mois",
+      "durationPermanent": "Permanent",
+      "durationHOURS_24": "24 heures",
+      "durationHOURS_48": "48 heures",
+      "durationWEEK_1": "1 semaine",
+      "durationMONTH_1": "1 mois",
+      "durationPERMANENT": "Permanent",
+      "cancel": "Annuler",
+      "grantAccess": "Accorder l'accès",
+      "granting": "Octroi en cours...",
+      "revokeConfirm": "Êtes-vous sûr de vouloir révoquer l'accès ?",
+      "revokeSuccess": "Accès révoqué",
+      "revokeFailed": "Échec de la révocation de l'accès",
+      "grantedOn": "Accordé le {date}",
+      "durationLabel": "Durée : {duration}",
+      "expiresIn": "Expire dans {time}",
+      "expired": "Expiré",
+      "never": "Jamais",
+      "grantSuccess": "Accès accordé",
+      "grantFailed": "Échec de l'octroi de l'accès",
+      "rejectSuccess": "Accès refusé",
+      "rejectFailed": "Échec du refus de la demande"
+    },
+    "events": {
+      "title": "Événements",
+      "comingSoon": "Bientôt disponible"
+    },
+    "timeRemaining": {
+      "days": "{days} jour",
+      "days_other": "{days} jours",
+      "hours": "{hours} heure",
+      "hours_other": "{hours} heures",
+      "minutes": "{minutes} minute",
+      "minutes_other": "{minutes} minutes",
+      "daysAndHours": "{days}j {hours}h",
+      "expired": "Expiré"
+    }
+  },
+  "verifyEmail": {
+    "metadata": {
+      "title": "Vérification d'email",
+      "description": "Vérifiez votre adresse email pour activer votre compte Lovaville."
+    },
+    "title": "Vérification d'email",
+    "states": {
+      "verifying": {
+        "description": "Vérification en cours...",
+        "message": "Vérification de votre adresse email..."
+      },
+      "success": {
+        "description": "Email vérifié avec succès",
+        "title": "Email vérifié avec succès !",
+        "message": "Redirection vers la configuration du profil..."
+      },
+      "error": {
+        "description": "Échec de la vérification",
+        "title": "Échec de la vérification",
+        "tokenMissing": "Token de vérification manquant"
+      },
+      "expired": {
+        "description": "Token expiré",
+        "title": "Token expiré",
+        "message": "Votre lien de vérification a expiré (15 min). Demandez un nouveau lien.",
+        "resendSuccess": "✓ Email renvoyé avec succès ! Vérifiez votre boîte de réception.",
+        "resendError": "Email non trouvé. Veuillez vous reconnecter."
+      }
+    },
+    "actions": {
+      "resendEmail": "Renvoyer l'email de vérification",
+      "sending": "Envoi en cours...",
+      "backToLogin": "Retour à la connexion"
+    }
+  },
+  "pendingApproval": {
+    "metadata": {
+      "title": "Approbation en attente | Circle of Friends",
+      "description": "Votre compte est en attente d'approbation. Planifiez votre appel de vérification d'identité pour compléter le processus d'inscription."
+    },
+    "mainCard": {
+      "title": "Compte en attente d'approbation",
+      "description": "Votre inscription est terminée ! Maintenant, nous devons vérifier votre identité."
+    },
+    "userInfo": {
+      "registeredEmail": "Email enregistré"
+    },
+    "progress": {
+      "title": "Progression de l'inscription",
+      "steps": {
+        "accountCreated": {
+          "title": "Compte créé",
+          "description": "Votre compte a été créé avec succès"
+        },
+        "profileComplete": {
+          "title": "Configuration du profil terminée",
+          "description": "Les informations de votre profil ont été enregistrées"
+        },
+        "identityVerification": {
+          "title": "Vérification d'identité",
+          "description": "Planifiez un appel avec notre équipe d'administration"
+        },
+        "adminApproval": {
+          "title": "Approbation de l'administrateur",
+          "description": "En attente de l'approbation de votre compte par l'administrateur"
+        }
+      }
+    },
+    "nextSteps": {
+      "title": "Prochaines étapes",
+      "step1": "Planifiez un appel de vérification d'identité en utilisant le bouton ci-dessous",
+      "step2": "Assistez à l'appel programmé avec notre équipe d'administration",
+      "step3": "Attendez l'approbation de l'administrateur (généralement sous 24 heures)",
+      "step4": "Vous recevrez un email une fois votre compte approuvé"
+    },
+    "actions": {
+      "requestValidation": "Demander la validation maintenant",
+      "scheduleCall": "Planifier l'appel de vérification d'identité",
+      "backToLogin": "Retour à la connexion"
+    },
+    "contact": {
+      "needHelp": "Besoin d'aide ou des questions ?",
+      "contactUs": "Contactez-nous à :"
+    },
+    "whyVerify": {
+      "title": "Pourquoi vérifions-nous les identités ?",
+      "description": "Pour maintenir une communauté sûre et de confiance, nous vérifions l'identité de tous les nouveaux membres. Cela nous aide à garantir que notre plateforme reste sécurisée et que tous les membres sont de vraies personnes engagées à créer des connexions significatives."
+    },
+    "checkingStatus": "Vérification du statut du compte..."
+  },
+  "friends": {
+    "title": "Lovariños",
+    "subtitle": "Gérez vos connexions lovariños",
+    "findLovarinos": "Trouver des Lovariños",
+    "stats": {
+      "lovarinos": "Lovariños",
+      "followers": "Followers",
+      "following": "Suivis"
+    },
+    "tabs": {
+      "lovarinos": "Lovariños",
+      "requests": "Demandes",
+      "sent": "Envoyées"
+    },
+    "search": {
+      "placeholder": "Rechercher des lovariños...",
+      "noResults": "Aucun lovarino trouvé",
+      "tryDifferent": "Essayez un autre terme de recherche"
+    },
+    "list": {
+      "title": "Lovariños",
+      "count": "{count}",
+      "failedToLoad": "Échec du chargement des lovariños",
+      "lovarinosSince": "Lovariños depuis le {date}"
+    },
+    "empty": {
+      "noLovarinos": "Aucun lovarino pour le moment",
+      "startConnecting": "Commencez par envoyer des demandes de lovarino aux personnes que vous connaissez !",
+      "noRequests": "Aucune demande de lovarino",
+      "requestsDescription": "Lorsque quelqu'un vous envoie une demande de lovarino, elle apparaîtra ici",
+      "noSentRequests": "Aucune demande envoyée",
+      "sentDescription": "Les demandes de lovarino que vous envoyez apparaîtront ici"
+    },
+    "requests": {
+      "title": "Demandes de Lovarino",
+      "sentTitle": "Demandes envoyées",
+      "count": "({count})",
+      "from": "Envoyé",
+      "to": "Envoyé à",
+      "date": "{date}"
+    },
+    "actions": {
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "cancel": "Annuler",
+      "message": "Message à {name}",
+      "moreOptions": "Plus d'options",
+      "removeFriend": "Retirer Lovarino",
+      "confirmRemove": "Êtes-vous sûr de vouloir retirer {name} de vos lovariños ?"
+    },
+    "status": {
+      "pending": "En attente",
+      "accepted": "Accepté",
+      "declined": "Refusé"
+    },
+    "sendRequest": {
+      "title": "Envoyer une demande de Lovarino",
+      "description": "Envoyez une demande de lovarino à {name}. Vous pouvez inclure un message optionnel.",
+      "messageLabel": "Message (optionnel)",
+      "messagePlaceholder": "Bonjour {name} ! J'aimerais me connecter avec vous.",
+      "cancel": "Annuler",
+      "send": "Envoyer la demande",
+      "sending": "Envoi en cours..."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "live": "En direct",
+    "markAllRead": "Tout marquer comme lu",
+    "viewAll": "Voir toutes les notifications",
+    "loading": "Chargement des notifications...",
+    "time": {
+      "justNow": "à l'instant",
+      "minutesAgo": "il y a {count}m",
+      "hoursAgo": "il y a {count}h",
+      "daysAgo": "il y a {count}j",
+      "weeksAgo": "il y a {count}sem",
+      "monthsAgo": "il y a {count}mois",
+      "yearsAgo": "il y a {count}an"
+    },
+    "actions": {
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "delete": "Supprimer",
+      "markRead": "Marquer comme lu",
+      "markAsRead": "Marquer comme lu",
+      "markAsUnread": "Marquer comme non lu",
+      "view": "Voir",
+      "tryAgain": "Réessayer",
+      "loadMore": "Charger plus",
+      "moreOptions": "Plus d'options"
+    },
+    "navigation": {
+      "viewRequests": "Voir les demandes",
+      "viewLovarinos": "Voir les Lovariños",
+      "viewFollowers": "Voir les abonnés",
+      "viewProfile": "Voir le profil",
+      "viewAnnouncements": "Voir les annonces",
+      "securitySettings": "Paramètres de sécurité"
+    },
+    "types": {
+      "friendRequestReceived": "Demandes Lovarino",
+      "friendRequestAccepted": "Lovarino accepté",
+      "friendRequestDeclined": "Lovarino refusé",
+      "newFollower": "Nouveaux abonnés",
+      "profileViewed": "Vues du profil",
+      "winkReceived": "Clin d'œil reçu",
+      "systemAnnouncement": "Système",
+      "securityAlert": "Sécurité",
+      "postLiked": "Publication aimée",
+      "postCommented": "Publication commentée",
+      "postShared": "Publication partagée",
+      "postQuoted": "Publication citée",
+      "commentLiked": "Commentaire aimé",
+      "userTagged": "Identifié",
+      "userMentioned": "Mentionné",
+      "postApproved": "Publication approuvée",
+      "postRejected": "Publication rejetée",
+      "postVisible": "Publication visible",
+      "bioPending": "Bio en attente",
+      "bioApproved": "Bio approuvée",
+      "bioRejected": "Bio rejetée",
+      "reportApproved": "Signalement approuvé",
+      "reportRejected": "Signalement rejeté",
+      "albumAccessRequested": "Accès album demandé",
+      "albumAccessGranted": "Accès album accordé",
+      "albumAccessRejected": "Accès album refusé",
+      "albumAccessRevoked": "Accès album révoqué",
+      "adminReply": "Réponse admin",
+      "supportStatusChanged": "Statut support changé",
+      "newSupportRequest": "Nouvelle demande support",
+      "identityVerified": "Identité vérifiée",
+      "identityRejected": "Identité rejetée",
+      "identityRequiresInput": "Documents peu clairs",
+      "identityCanceled": "Vérification annulée",
+      "allTypes": "Tous les types"
+    },
+    "messages": {
+      "friendRequestReceived": "{name} vous a envoyé une demande Lovarino",
+      "friendRequestReceivedGeneric": "Vous avez reçu une demande Lovarino",
+      "friendRequestAccepted": "{name} a accepté votre demande Lovarino",
+      "friendRequestAcceptedGeneric": "Votre demande Lovarino a été acceptée",
+      "friendRequestDeclined": "{name} a refusé votre demande Lovarino",
+      "friendRequestDeclinedGeneric": "Votre demande Lovarino a été refusée",
+      "newFollower": "{name} a commencé à vous suivre",
+      "newFollowerGeneric": "Vous avez un nouvel abonné",
+      "profileViewed": "{name} a consulté votre profil",
+      "profileViewedGeneric": "Quelqu'un a consulté votre profil",
+      "winkReceived": "{name} vous a envoyé un clin d'œil",
+      "winkReceivedGeneric": "Vous avez reçu un clin d'œil",
+      "systemAnnouncement": "Annonce système",
+      "systemAnnouncementGeneric": "Nouvelle annonce système",
+      "securityAlert": "Alerte de sécurité : {type}",
+      "securityAlertGeneric": "Alerte de sécurité sur votre compte",
+      "postLiked": "{name} a aimé votre publication",
+      "postLikedGeneric": "Quelqu'un a aimé votre publication",
+      "postCommented": "{name} a commenté votre publication",
+      "postCommentedGeneric": "Quelqu'un a commenté votre publication",
+      "postShared": "{name} a partagé votre publication",
+      "postSharedGeneric": "Quelqu'un a partagé votre publication",
+      "postQuoted": "{name} a cité votre publication",
+      "postQuotedGeneric": "Quelqu'un a cité votre publication",
+      "commentLiked": "{name} a aimé votre commentaire",
+      "commentLikedGeneric": "Quelqu'un a aimé votre commentaire",
+      "userTagged": "{name} vous a identifié dans une publication",
+      "userTaggedGeneric": "Vous avez été identifié dans une publication",
+      "userMentioned": "{name} vous a mentionné dans une publication",
+      "userMentionedGeneric": "Vous avez été mentionné dans une publication",
+      "postApproved": "Votre publication a été approuvée",
+      "postRejected": "Votre publication a été rejetée : {reason}",
+      "postRejectedGeneric": "Votre publication a été rejetée",
+      "postVisible": "Votre publication est maintenant visible",
+      "bioPending": "Votre bio est en attente de validation",
+      "bioApproved": "Votre bio a été approuvée",
+      "bioRejected": "Votre bio a été rejetée : {reason}",
+      "bioRejectedGeneric": "Votre bio a été rejetée",
+      "reportApproved": "Votre signalement a été approuvé",
+      "reportRejected": "Votre signalement a été rejeté",
+      "albumAccessRequested": "{name} a demandé l'accès à votre album",
+      "albumAccessRequestedGeneric": "Quelqu'un a demandé l'accès à votre album",
+      "albumAccessGranted": "{name} vous a accordé l'accès à son album",
+      "albumAccessGrantedGeneric": "L'accès à un album vous a été accordé",
+      "albumAccessRejected": "{name} a refusé votre demande d'accès à l'album",
+      "albumAccessRejectedGeneric": "Votre demande d'accès à l'album a été refusée",
+      "albumAccessRevoked": "{name} a révoqué votre accès à l'album",
+      "albumAccessRevokedGeneric": "Votre accès à l'album a été révoqué",
+      "adminReply": "{name} a répondu à votre message",
+      "adminReplyGeneric": "L'administrateur a répondu à votre message",
+      "supportStatusChanged": "Le statut de votre ticket de support a changé : {status}",
+      "supportStatusChangedGeneric": "Le statut de votre ticket de support a changé",
+      "newSupportRequest": "Nouvelle demande de support reçue",
+      "identityVerified": "Votre identité a été vérifiée avec succès ! Vous pouvez maintenant accéder à toutes les fonctionnalités.",
+      "identityRejected": "Votre vérification d'identité a été rejetée car vous devez avoir au moins 18 ans pour utiliser cette plateforme.",
+      "identityRequiresInput": "Vos documents de vérification d'identité ne sont pas clairs. Veuillez soumettre de nouvelles photos plus claires pour compléter votre vérification.",
+      "identityCanceled": "Votre vérification d'identité a été annulée. Veuillez réessayer quand vous serez prêt."
+    },
+    "empty": {
+      "title": "Aucune notification",
+      "noUnread": "Vous êtes à jour ! Aucune notification non lue.",
+      "noNotifications": "Vous n'avez encore aucune notification."
+    },
+    "filters": {
+      "unreadOnly": "Non lus uniquement",
+      "selected": "{count} sélectionné(s)"
+    },
+    "errors": {
+      "loadFailed": "Échec du chargement des notifications : {error}",
+      "createFailed": "Échec de la création de la notification",
+      "sendFailed": "Échec de l'envoi de la notification à l'utilisateur",
+      "markReadFailed": "Échec du marquage comme lu",
+      "markUnreadFailed": "Échec du marquage comme non lu",
+      "markAllReadFailed": "Échec du marquage de toutes les notifications comme lues",
+      "deleteFailed": "Échec de la suppression de la notification",
+      "bulkDeleteFailed": "Échec de la suppression des notifications",
+      "bulkUpdateFailed": "Échec de la mise à jour des notifications"
+    },
+    "success": {
+      "created": "Notification créée avec succès",
+      "sent": "Notification envoyée à l'utilisateur avec succès",
+      "markedRead": "{count} notifications marquées comme lues",
+      "deleted": "Notification supprimée avec succès"
+    },
+    "toast": {
+      "view": "Voir"
+    },
+    "unread": {
+      "singular": "non lu",
+      "plural": "non lus"
+    }
+  },
+  "errors": {
+    "error": {
+      "title": "Erreur",
+      "message": "Une erreur s'est produite"
+    },
+    "notFound": {
+      "title": "404",
+      "message": "Page non trouvée"
+    }
+  },
+  "upload": {
+    "validation": {
+      "invalidImageType": "Veuillez sélectionner un fichier image valide (JPEG, PNG, GIF ou WebP)",
+      "fileSizeTooLarge": "La taille du fichier doit être inférieure à {size} Mo",
+      "typeNotSupported": "Type de fichier non pris en charge. Veuillez utiliser des images JPEG, PNG, GIF ou WebP",
+      "fileTooBig": "Le fichier est trop volumineux. Veuillez utiliser une image de moins de {size} Mo",
+      "uploadFailed": "Échec du téléchargement. Veuillez réessayer"
+    },
+    "instructions": {
+      "dropImageHere": "Déposez l'image ici",
+      "dragDropOrClick": "Glissez-déposez une image ou cliquez pour parcourir",
+      "dropCoverOrClick": "Déposez l'image de couverture ou cliquez pour parcourir",
+      "formatInfo": "JPEG, PNG, GIF, WebP jusqu'à {size} Mo"
+    },
+    "progress": {
+      "uploading": "Téléchargement...",
+      "uploadedSuccessfully": "Image téléchargée avec succès"
+    },
+    "labels": {
+      "profilePicture": "Photo de profil",
+      "coverPicture": "Photo de couverture",
+      "profile": "Profil",
+      "cover": "Couverture",
+      "uploaded": "Téléchargée"
+    }
+  },
+  "media": {
+    "fileSize": {
+      "bytes": "Octets",
+      "kb": "Ko",
+      "mb": "Mo",
+      "gb": "Go"
+    },
+    "types": {
+      "audioFile": "Fichier audio",
+      "document": "Document",
+      "postImage": "Image de la publication"
+    },
+    "errors": {
+      "imageUnavailable": "Image non disponible",
+      "unsupportedMediaType": "Type de média non pris en charge",
+      "browserNotSupport": "Votre navigateur ne prend pas en charge la balise audio"
+    },
+    "actions": {
+      "openDocument": "Ouvrir le document"
+    },
+    "accessibility": {
+      "closeImage": "Fermer l'image"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Gérez votre compte et vos préférences",
+    "backToProfile": "Retour au profil",
+    "saveChanges": "Enregistrer les modifications",
+    "saving": "Enregistrement...",
+    "tabs": {
+      "profile": "Profil",
+      "identity": "Identité",
+      "privacy": "Confidentialité",
+      "subscription": "Abonnement",
+      "notifications": "Notifications",
+      "appearance": "Apparence"
+    },
+    "profile": {
+      "title": "Informations de base",
+      "description": "Mettez à jour vos informations personnelles et détails du profil",
+      "bio": {
+        "label": "Bio",
+        "placeholder": "Parlez-nous de vous...",
+        "charactersCount": "{count}/500 caractères",
+        "pendingApproval": "En attente d'approbation"
+      },
+      "location": {
+        "label": "Localisation",
+        "placeholder": "Entrez votre localisation"
+      },
+      "profilePicture": {
+        "title": "Photo de profil",
+        "label": "Photo de profil",
+        "clickToUpload": "Cliquez pour télécharger ou glissez-déposez"
+      },
+      "coverBanner": {
+        "title": "Bannière de couverture"
+      }
+    },
+    "identity": {
+      "title": "Identité et préférences",
+      "description": "Partagez votre identité et ce que vous recherchez",
+      "genderIdentity": {
+        "label": "Identité de genre",
+        "placeholder": "Sélectionnez votre identité de genre",
+        "options": {
+          "man": "Homme",
+          "woman": "Femme",
+          "transMan": "Homme trans",
+          "transWoman": "Femme trans",
+          "nonBinary": "Non-binaire",
+          "genderfluid": "Genre fluide",
+          "agender": "Agenre",
+          "genderqueer": "Genderqueer",
+          "travMale": "Trav (Travesti masculin)"
+        }
+      },
+      "sexualOrientation": {
+        "label": "Orientation sexuelle",
+        "placeholder": "Sélectionnez votre orientation",
+        "options": {
+          "straight": "Hétérosexuel(le)",
+          "gay": "Gay",
+          "lesbian": "Lesbienne",
+          "bisexual": "Bisexuel(le)",
+          "pansexual": "Pansexuel(le)",
+          "queer": "Queer",
+          "demisexual": "Demisexuel(le)",
+          "asexual": "Asexuel(le)"
+        }
+      },
+      "relationshipStatus": {
+        "label": "Statut relationnel",
+        "placeholder": "Sélectionnez votre statut",
+        "options": {
+          "single": "💙 Célibataire",
+          "coupleMarried": "💍 En couple / Marié(e)",
+          "openRelationship": "💕 Relation ouverte",
+          "polyamorous": "💖 Polyamoureux(se)"
+        }
+      },
+      "libidoLevel": {
+        "label": "Niveau de libido",
+        "placeholder": "Sélectionnez votre niveau",
+        "options": {
+          "asexual": "🚫 Asexuel(le)",
+          "veryLowPanda": "🐼 Très faible (Panda)",
+          "lowSloth": "🦥 Faible (Paresseux)",
+          "mildBarnOwl": "🦉 Modérée (Chouette effraie)",
+          "moderateGoat": "🐐 Modérée (Chèvre)",
+          "highDeer": "🦌 Élevée (Cerf)",
+          "veryHighDolphin": "🐬 Très élevée (Dauphin)",
+          "deathDrive": "🐭 Pulsion de mort (Antéchine)"
+        }
+      },
+      "lookingFor": {
+        "label": "Que recherchez-vous ?",
+        "options": {
+          "dontKnow": "🤷 Je ne sais pas - j'explore",
+          "loverLongTerm": "💕 Relation à long terme",
+          "exploring": "🔍 Explorer les options",
+          "oneNight": "🌙 Plan d'un soir (ONS)",
+          "swingers": "🔄 Échangisme",
+          "casualDating": "☕ Casual dating",
+          "friends": "👫 Amis",
+          "friendsBenefits": "😉 Amis avec avantages",
+          "travel": "✈️ Compagnons de voyage",
+          "preferNotSay": "🤐 Préfère ne pas dire"
+        }
+      }
+    },
+    "privacy": {
+      "title": "Paramètres de confidentialité",
+      "description": "Contrôlez qui peut voir vos informations et vous contacter",
+      "informationVisibility": {
+        "title": "Visibilité des informations",
+        "showLocation": "Afficher la localisation",
+        "showAge": "Afficher l'âge",
+        "showGenderIdentity": "Afficher l'identité de genre",
+        "showSexualOrientation": "Afficher l'orientation sexuelle",
+        "showRelationshipStatus": "Afficher le statut relationnel",
+        "showLookingFor": "Afficher ce que vous recherchez",
+        "showLibidoLevel": "Afficher le niveau de libido"
+      },
+      "communication": {
+        "title": "Paramètres de communication",
+        "allowMessagesFrom": {
+          "label": "Autoriser les messages de",
+          "description": "Qui peut vous envoyer des messages",
+          "options": {
+            "everyone": "Tout le monde",
+            "man": "Hommes",
+            "woman": "Femmes",
+            "transMan": "Hommes trans",
+            "transWoman": "Femmes trans",
+            "nonBinary": "Non-binaires",
+            "genderfluid": "Genre fluide",
+            "agender": "Agenres",
+            "genderqueer": "Genderqueer",
+            "travMale": "Trav/Travestis",
+            "none": "Personne"
+          }
+        }
+      },
+      "discoverability": {
+        "title": "Visibilité",
+        "searchable": {
+          "label": "Profil recherchable",
+          "description": "Permettre aux autres de vous trouver dans les recherches"
+        },
+        "showOnlineStatus": {
+          "label": "Afficher le statut en ligne",
+          "description": "Laisser les autres voir quand vous êtes en ligne"
+        }
+      }
+    },
+    "appearance": {
+      "title": "Apparence",
+      "description": "Personnalisez l'apparence de l'application",
+      "theme": {
+        "label": "Thème",
+        "light": "Clair",
+        "dark": "Sombre",
+        "system": "Système",
+        "currentTheme": "Thème {theme} actuellement utilisé",
+        "systemMatches": "S'adapte automatiquement aux paramètres de votre appareil"
+      }
+    },
+    "dangerZone": {
+      "title": "Zone dangereuse",
+      "description": "Actions irréversibles qui affecteront définitivement votre compte",
+      "deleteAccount": {
+        "label": "Supprimer le compte",
+        "description": "Supprimer définitivement votre compte et toutes les données associées"
+      }
+    },
+    "deleteAccount": {
+      "title": "Supprimer le compte définitivement ?",
+      "description": "Cette action est irréversible. Cela supprimera définitivement votre compte et toutes vos données de nos serveurs.",
+      "button": "Supprimer le compte",
+      "password": {
+        "label": "Confirmez votre mot de passe",
+        "placeholder": "Entrez votre mot de passe",
+        "minLength": "Le mot de passe doit contenir au moins 6 caractères"
+      },
+      "reason": {
+        "label": "Raison (optionnel)",
+        "placeholder": "Pourquoi partez-vous ?"
+      },
+      "cancel": "Annuler",
+      "confirm": "Supprimer mon compte définitivement",
+      "deleting": "Suppression...",
+      "successMessage": "Votre compte a été définitivement supprimé",
+      "errorMessage": "Échec de la suppression du compte"
+    },
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Gérez votre abonnement et vos informations de paiement",
+      "status": {
+        "label": "Statut",
+        "active": "✅ Actif",
+        "inactive": "⚠️ Inactif"
+      },
+      "currentPlan": "Plan actuel",
+      "price": "Prix",
+      "renewalDate": "Date de renouvellement",
+      "popular": "Populaire",
+      "warning": {
+        "title": "Abonnement requis",
+        "message": "Vous devez souscrire à un abonnement pour accéder à toutes les fonctionnalités de l'application."
+      },
+      "manageSubscription": "Gérer mon abonnement",
+      "subscribe": "Souscrire à un abonnement",
+      "loading": "Chargement...",
+      "manageDescription": "Modifiez votre plan, mettez à jour votre moyen de paiement ou annulez votre abonnement",
+      "subscribeDescription": "Accédez au portail de paiement sécurisé Stripe",
+      "features": {
+        "title": "Fonctionnalités incluses",
+        "fullAccess": "Accès complet à toutes les fonctionnalités",
+        "unlimitedMessaging": "Messagerie illimitée",
+        "groupCreation": "Création de groupes",
+        "prioritySupport": "Support prioritaire"
+      }
+    }
+  },
+  "search": {
+    "title": "Résultats de recherche",
+    "searching": "Recherche en cours...",
+    "resultsFound": "{count} résultats trouvés",
+    "for": "pour \"{query}\"",
+    "filters": "Filtres",
+    "searchButton": "Rechercher",
+    "placeholder": "Rechercher des personnes...",
+    "filtersPanel": {
+      "title": "Filtres de recherche",
+      "location": {
+        "label": "Localisation",
+        "placeholder": "Filtrer par localisation..."
+      },
+      "gender": {
+        "label": "Genre",
+        "any": "Tous les genres",
+        "male": "Homme",
+        "female": "Femme",
+        "nonBinary": "Non-binaire",
+        "other": "Autre"
+      },
+      "sortBy": {
+        "label": "Trier par",
+        "relevance": "Pertinence",
+        "alphabetical": "Nom (A-Z)",
+        "newest": "Nouveaux membres"
+      },
+      "clearFilters": "Effacer les filtres",
+      "resultsCount": "{count} résultats"
+    },
+    "empty": {
+      "title": "Commencez à rechercher des personnes",
+      "description": "Entrez au moins 2 caractères pour rechercher des utilisateurs sur Lovaville"
+    },
+    "error": {
+      "title": "Erreur de recherche",
+      "description": "Une erreur s'est produite lors de la recherche. Veuillez réessayer.",
+      "retry": "Réessayer la recherche"
+    },
+    "noResults": {
+      "title": "Aucun utilisateur trouvé",
+      "description": "Essayez d'ajuster vos termes de recherche ou vos filtres"
+    },
+    "user": {
+      "joined": "Inscrit le {date}",
+      "verified": "Vérifié"
+    },
+    "loadMore": "Charger plus de résultats",
+    "loading": "Chargement...",
+    "loadingPage": "Chargement de la page de recherche..."
+  },
+  "findFriends": {
+    "title": "Trouver des Lovariños",
+    "description": "Découvrez et connectez-vous avec des personnes qui correspondent à vos préférences",
+    "search": {
+      "namePlaceholder": "Rechercher par nom...",
+      "locationPlaceholder": "Rechercher par ville ou localisation..."
+    },
+    "filters": {
+      "gender": "Genre",
+      "genderOptions": {
+        "man": "Homme",
+        "woman": "Femme",
+        "transMale": "Homme trans",
+        "transFemale": "Femme trans",
+        "nonBinary": "Non-binaire",
+        "genderfluid": "Genre fluide",
+        "agender": "Agenre",
+        "genderqueer": "Genderqueer",
+        "travMale": "Trav (Travesti masculin)"
+      },
+      "relationship": "Statut relationnel",
+      "relationshipOptions": {
+        "single": "Célibataire",
+        "couple": "En couple / Marié(e)",
+        "open": "Relation ouverte",
+        "polyamorous": "Polyamoureux"
+      },
+      "ageRange": "Tranche d'âge : {min} - {max}",
+      "ageLabel": "{years} ans",
+      "verifiedOnly": "Afficher uniquement les profils vérifiés"
+    },
+    "results": {
+      "title": "Résultats de recherche",
+      "count": "{count} {count, plural, one {Résultat} other {Résultats}}",
+      "noResults": "Aucun résultat"
+    },
+    "loading": "Chargement...",
+    "error": {
+      "title": "Échec de la recherche d'utilisateurs",
+      "description": "Veuillez réessayer plus tard"
+    },
+    "empty": {
+      "noFilters": {
+        "title": "Commencez votre recherche",
+        "description": "Utilisez les filtres ci-dessus pour trouver des Lovariños qui correspondent à vos préférences"
+      },
+      "noResults": {
+        "title": "Aucun utilisateur trouvé",
+        "description": "Essayez d'ajuster vos filtres de recherche"
+      }
+    },
+    "unknown": "Inconnu"
+  },
+  "explore": {
+    "hashtags": {
+      "title": "Explorer les hashtags",
+      "description": "Découvrez les sujets et conversations en vogue",
+      "searchPlaceholder": "Rechercher des hashtags...",
+      "trendingNow": "Tendances actuelles",
+      "postCount": "{count} {count, plural, one {publication} other {publications}}",
+      "hot": "Populaire",
+      "noHashtagsFound": {
+        "title": "Aucun hashtag trouvé",
+        "description": "Aucun hashtag ne correspond à \"{term}\". Essayez un autre terme de recherche."
+      },
+      "noTrending": {
+        "title": "Aucun hashtag en tendance",
+        "description": "Il n'y a pas encore de hashtags en tendance. Commencez à créer des publications avec des hashtags !",
+        "cta": "Créer une publication"
+      },
+      "howItWorks": {
+        "title": "Comment fonctionnent les hashtags",
+        "create": {
+          "title": "Créer avec des hashtags",
+          "description": "Ajoutez des hashtags à vos publications en utilisant le format #hashtag pour catégoriser votre contenu."
+        },
+        "discover": {
+          "title": "Découvrir du contenu",
+          "description": "Cliquez sur n'importe quel hashtag pour explorer toutes les publications marquées avec ce sujet."
+        },
+        "trends": {
+          "title": "Trouver les tendances",
+          "description": "Voyez ce qui est en vogue et rejoignez les conversations qui se déroulent en ce moment."
+        },
+        "connect": {
+          "title": "Connecter les gens",
+          "description": "Les hashtags vous aident à vous connecter avec d'autres personnes qui partagent des intérêts similaires."
+        }
+      }
+    },
+    "hashtag": {
+      "title": "#{hashtag}",
+      "postCount": "{count} {count, plural, one {publication} other {publications}}",
+      "showingRecent": "(affichage récent)",
+      "about": "À propos de #{hashtag}",
+      "stats": {
+        "posts": "Publications",
+        "status": "Statut",
+        "active": "Actif",
+        "recent": "Récent"
+      },
+      "exploreMore": "Explorer plus",
+      "loadMore": "Charger plus de publications",
+      "error": {
+        "title": "Erreur de chargement des publications",
+        "description": "Nous n'avons pas pu charger les publications pour #{hashtag}. Veuillez réessayer plus tard.",
+        "retry": "Réessayer"
+      },
+      "empty": {
+        "title": "Aucune publication trouvée",
+        "description": "Il n'y a pas encore de publications avec #{hashtag}. Soyez le premier à en créer une !",
+        "cta": "Créer une publication"
+      }
+    }
+  },
+  "ui": {
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant",
+      "previousPage": "Aller à la page précédente",
+      "nextPage": "Aller à la page suivante",
+      "morePages": "Plus de pages"
+    },
+    "carousel": {
+      "previousSlide": "Diapositive précédente",
+      "nextSlide": "Diapositive suivante"
+    },
+    "breadcrumb": {
+      "navigation": "fil d'ariane",
+      "more": "Plus"
+    },
+    "loading": {
+      "label": "Chargement...",
+      "pleaseWait": "Chargement en cours, veuillez patienter..."
+    },
+    "sidebar": {
+      "title": "Barre latérale",
+      "description": "Affiche la barre latérale mobile.",
+      "toggle": "Basculer la barre latérale"
+    },
+    "dialog": {
+      "close": "Fermer"
+    },
+    "sheet": {
+      "close": "Fermer"
+    }
+  },
+  "legal": {
+    "backToHome": "Retour à l'accueil",
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "terms": {
+      "title": "Conditions Générales d'Utilisation",
+      "description": "Conditions Générales d'Utilisation du réseau social Lovaville. Règles, droits et obligations des utilisateurs de la plateforme.",
+      "keywords": "CGU, conditions générales, termes, règles, légal, Lovaville"
+    },
+    "privacy": {
+      "title": "Politique de Confidentialité",
+      "description": "Politique de confidentialité et protection des données personnelles de Lovaville. RGPD, droits des utilisateurs, traitement des données.",
+      "keywords": "confidentialité, privacy, RGPD, données personnelles, protection, Lovaville"
+    },
+    "cookies": {
+      "title": "Politique relative aux Cookies",
+      "description": "Politique relative aux cookies de Lovaville. Types de cookies utilisés, gestion des préférences, Google Analytics, conformité RGPD.",
+      "keywords": "cookies, politique cookies, Google Analytics, RGPD, consentement, Lovaville"
+    }
+  },
+  "social": {
+    "relationships": {
+      "addLovarino": "Ajouter Lovarino",
+      "requestSent": "Demande envoyée",
+      "lovarinos": "Lovariños",
+      "follow": "Suivre",
+      "unfollow": "Ne plus suivre",
+      "youFollowEachOther": "Vous vous suivez mutuellement",
+      "followsYou": "Vous suit",
+      "youFollow": "Vous suivez {userName}",
+      "lovarinosSince": "• Lovariños depuis le {date}"
+    },
+    "mentions": {
+      "searchingUsers": "Recherche d'utilisateurs...",
+      "unknownUser": "Utilisateur inconnu",
+      "noUsersFound": "Aucun utilisateur trouvé"
+    },
+    "richText": {
+      "seeMore": "Voir plus",
+      "seeLess": "Voir moins"
+    },
+    "reactions": {
+      "title": "Réactions ({count})",
+      "all": "Toutes ({count})",
+      "loading": "Chargement des réactions...",
+      "failed": "Échec du chargement des réactions",
+      "noReactions": "Aucune réaction pour le moment",
+      "you": "Vous",
+      "unknown": "Inconnu"
+    },
+    "moderation": {
+      "pending": "En attente de révision",
+      "pendingTooltip": "Contenu en attente de révision manuelle par un administrateur",
+      "underReview": "En cours de révision",
+      "reviewingTooltip": "Votre contenu est en cours de révision",
+      "rejected": "Rejeté par l'administrateur",
+      "rejectedTooltip": "Votre contenu a été rejeté et ne sera pas publié",
+      "flagged": "Signalé pour révision",
+      "flaggedTooltip": "Contenu signalé pour révision manuelle",
+      "approved": "Approuvé",
+      "approvedTooltip": "Votre contenu a été approuvé",
+      "failed": "Échec de la révision",
+      "failedTooltip": "La modération a échoué. Veuillez contacter le support",
+      "unknown": "Inconnu",
+      "unknownTooltip": "Statut inconnu"
+    },
+    "taggedUsers": {
+      "with": "avec",
+      "other": "autre",
+      "others": "autres",
+      "showMore": "+{count} {type}",
+      "showLess": "Voir moins",
+      "pending": "En attente",
+      "approved": "Consenti",
+      "rejected": "Rejeté"
+    },
+    "tagPicker": {
+      "placeholder": "Rechercher des personnes à taguer...",
+      "maxReached": "Maximum de {max} utilisateurs atteint",
+      "searching": "Recherche en cours...",
+      "noUsersFound": "Aucun utilisateur trouvé",
+      "remove": "Retirer {name}",
+      "counter": "{count} / {max} utilisateurs tagués",
+      "user": "Utilisateur"
+    }
+  },
+  "metadata": {
+    "login": {
+      "title": "Connexion",
+      "description": "Connectez-vous à Lovaville pour retrouver vos amis et partager vos moments de vie. Réseau social français pour adultes.",
+      "keywords": [
+        "connexion",
+        "login",
+        "se connecter",
+        "réseau social",
+        "Lovaville",
+        "France"
+      ]
+    }
+  },
+  "admin": {
+    "toast": {
+      "userStatusApproved": "Statut utilisateur approuvé avec succès",
+      "userStatusUpdated": "Statut utilisateur mis à jour avec succès",
+      "userApproved": "Utilisateur approuvé avec succès ! Il peut maintenant accéder à la plateforme.",
+      "userRejected": "Utilisateur rejeté et bloqué.",
+      "userBlocked": "Utilisateur bloqué avec succès",
+      "userUnblocked": "Utilisateur débloqué avec succès",
+      "userSuspended": "Utilisateur suspendu avec succès",
+      "userDeleted": "Compte utilisateur supprimé avec succès",
+      "emailVerified": "Email utilisateur vérifié avec succès",
+      "identityVerificationUpdated": "Statut de vérification d'identité mis à jour avec succès",
+      "identityVerificationFailed": "Échec de la mise à jour du statut de vérification d'identité",
+      "bulkActionSuccess": "{action} effectuée avec succès sur {count} utilisateurs",
+      "bulkActionPartial": "{action} terminée : {successful}/{total} réussies, {failed} échouées",
+      "postApprovedTitle": "Publication approuvée",
+      "postApprovedDesc": "La publication a été approuvée et est maintenant visible par les utilisateurs.",
+      "postRejectedTitle": "Publication rejetée",
+      "postRejectedDesc": "La publication a été rejetée et ne sera pas visible par les utilisateurs.",
+      "approvalFailedTitle": "Échec de l'approbation",
+      "approvalFailedDesc": "Impossible d'approuver la publication. Veuillez réessayer.",
+      "rejectionFailedTitle": "Échec du rejet",
+      "rejectionFailedDesc": "Impossible de rejeter la publication. Veuillez réessayer.",
+      "updateStatusFailed": "Échec de la mise à jour du statut utilisateur",
+      "approveFailed": "Échec de l'approbation utilisateur",
+      "rejectFailed": "Échec du rejet utilisateur",
+      "blockFailed": "Échec du blocage utilisateur",
+      "unblockFailed": "Échec du déblocage utilisateur",
+      "suspendFailed": "Échec de la suspension utilisateur",
+      "deleteFailed": "Échec de la suppression du compte utilisateur",
+      "verifyEmailFailed": "Échec de la vérification de l'email utilisateur",
+      "bulkActionFailed": "Échec de l'action groupée",
+      "searchFailed": "Échec de la recherche utilisateurs"
+    }
+  },
+  "rightSidebar": {
+    "activityStatus": {
+      "active": "Actif",
+      "idle": "Inactif",
+      "typing": "En train d'écrire",
+      "away": "Absent",
+      "unknown": "Inconnu"
+    },
+    "time": {
+      "justNow": "À l'instant",
+      "minutesAgo": "Il y a {minutes}m",
+      "hoursAgo": "Il y a {hours}h",
+      "daysAgo": "Il y a {days}j"
+    },
+    "socketStatus": {
+      "title": "État du Socket",
+      "connected": "Connecté",
+      "disconnected": "Déconnecté",
+      "friendsTracked": "{count} amis suivis"
+    },
+    "online": {
+      "title": "En ligne",
+      "liveBadge": "En direct",
+      "offline": "Hors ligne",
+      "lastSeen": "Vu {time}"
+    },
+    "friends": {
+      "messageTooltip": "Envoyer un message à {name}",
+      "seeAll": "Voir tous les amis ({count})",
+      "noFriendsTitle": "Aucun ami pour le moment",
+      "noFriendsDesc": "Commencez à vous connecter avec des gens !",
+      "unknownUser": "Inconnu"
+    }
+  },
+  "appSidebar": {
+    "navigation": {
+      "label": "Navigation",
+      "home": "Accueil",
+      "lovarinos": "Lovariños",
+      "findLovarinos": "Trouver des Lovariños",
+      "messages": "Messages",
+      "groups": "Groupes",
+      "travels": "Voyages",
+      "events": "Événements",
+      "news": "Actualités",
+      "liveSessions": "Sessions en direct",
+      "settings": "Paramètres"
+    },
+    "admin": {
+      "label": "Administration",
+      "dashboard": "Tableau de bord Admin",
+      "userManagement": "Gestion des utilisateurs",
+      "validations": "Validations en direct",
+      "bioApprovals": "Approbation des bios",
+      "pendingPosts": "Publications en attente",
+      "profileReports": "Signalements de profils",
+      "support": "Support"
+    },
+    "badges": {
+      "soon": "Bientôt"
+    },
+    "tooltips": {
+      "comingSoon": "{title} - Bientôt disponible"
+    },
+    "user": {
+      "unknownName": "Inconnu",
+      "avatarAlt": "Utilisateur",
+      "logoAlt": "Logo Lovaville"
+    },
+    "footer": {
+      "logout": "Déconnexion"
+    }
+  },
+  "notificationPreferences": {
+    "toast": {
+      "updateSuccess": "Préférences de notification mises à jour avec succès !",
+      "updateFailed": "Échec de la mise à jour des préférences de notification"
+    },
+    "types": {
+      "friendRequestReceived": "Demandes d'amis",
+      "friendRequestAccepted": "Demande d'ami acceptée",
+      "friendRequestDeclined": "Demande d'ami refusée",
+      "newFollower": "Nouveaux abonnés",
+      "profileViewed": "Vues du profil",
+      "systemAnnouncement": "Annonces système",
+      "securityAlert": "Alertes de sécurité",
+      "postLiked": "J'aime sur les publications",
+      "postCommented": "Commentaires sur les publications",
+      "postShared": "Partages de publications",
+      "postQuoted": "Citations de publications",
+      "commentLiked": "J'aime sur les commentaires",
+      "userTagged": "Mentions",
+      "userMentioned": "Identifications",
+      "postApproved": "Publication approuvée",
+      "postRejected": "Publication rejetée",
+      "postVisible": "Publication visible",
+      "bioPendingApproval": "Bio en attente d'approbation",
+      "bioApproved": "Bio approuvée",
+      "bioRejected": "Bio rejetée",
+      "profileReportApproved": "Signalement approuvé",
+      "profileReportRejected": "Signalement rejeté",
+      "privateAlbumAccessRequested": "Demande d'accès à l'album",
+      "privateAlbumAccessGranted": "Accès à l'album accordé",
+      "privateAlbumAccessRejected": "Accès à l'album refusé",
+      "privateAlbumAccessRevoked": "Accès à l'album révoqué",
+      "adminConversationNewMessage": "Réponse de l'admin",
+      "adminConversationStatusChanged": "Statut du support modifié",
+      "adminConversationCreated": "Nouvelle demande de support"
+    },
+    "descriptions": {
+      "friendRequestReceived": "Quand quelqu'un vous envoie une demande d'ami",
+      "friendRequestAccepted": "Quand quelqu'un accepte votre demande d'ami",
+      "friendRequestDeclined": "Quand quelqu'un refuse votre demande d'ami",
+      "newFollower": "Quand quelqu'un vous suit",
+      "profileViewed": "Quand quelqu'un consulte votre profil",
+      "systemAnnouncement": "Mises à jour et annonces système importantes",
+      "securityAlert": "Notifications liées à la sécurité",
+      "postLiked": "Quand quelqu'un aime vos publications",
+      "postCommented": "Quand quelqu'un commente vos publications",
+      "postShared": "Quand quelqu'un partage vos publications",
+      "postQuoted": "Quand quelqu'un cite vos publications",
+      "commentLiked": "Quand quelqu'un aime vos commentaires",
+      "userTagged": "Quand quelqu'un vous identifie dans une publication",
+      "userMentioned": "Quand quelqu'un vous mentionne",
+      "postApproved": "Quand votre publication est approuvée par la modération",
+      "postRejected": "Quand votre publication est rejetée par la modération",
+      "postVisible": "Quand votre publication devient visible",
+      "bioPendingApproval": "Quand votre modification de bio est en attente d'approbation",
+      "bioApproved": "Quand votre modification de bio est approuvée",
+      "bioRejected": "Quand votre modification de bio est rejetée",
+      "profileReportApproved": "Quand votre signalement de profil est approuvé",
+      "profileReportRejected": "Quand votre signalement de profil est rejeté",
+      "privateAlbumAccessRequested": "Quand quelqu'un demande l'accès à votre album privé",
+      "privateAlbumAccessGranted": "Quand vous obtenez l'accès à un album privé",
+      "privateAlbumAccessRejected": "Quand votre demande d'accès à un album privé est rejetée",
+      "privateAlbumAccessRevoked": "Quand votre accès à un album privé est révoqué",
+      "adminConversationNewMessage": "Quand un admin répond à votre conversation de support",
+      "adminConversationStatusChanged": "Quand le statut de votre conversation de support change",
+      "adminConversationCreated": "Quand une nouvelle demande de support est créée",
+      "default": "Préférence de notification"
+    },
+    "categories": {
+      "social": "Social",
+      "postsInteractions": "Publications et interactions",
+      "systemSecurity": "Système et sécurité",
+      "albums": "Albums",
+      "support": "Support"
+    }
+  },
+  "validation": {
+    "loading": "Chargement...",
+    "completed": {
+      "title": "Validation terminée !",
+      "description": "Votre profil a été validé avec succès. Vous pouvez maintenant accéder à toutes les fonctionnalités de la plateforme.",
+      "accessPlatform": "Accéder à la plateforme"
+    },
+    "inProgress": {
+      "title": "Validation prête !",
+      "alertDescription": "Un administrateur est prêt à vous valider. Cliquez sur le bouton ci-dessous pour rejoindre la session vidéo.",
+      "reminders": {
+        "title": "Rappel:",
+        "goodConnection": "Assurez-vous d'avoir une bonne connexion",
+        "allowAccess": "Autorisez l'accès à votre caméra et micro",
+        "haveId": "Ayez votre pièce d'identité à portée de main"
+      },
+      "joinButton": "Rejoindre la validation maintenant",
+      "cancelButton": "Annuler",
+      "cancelling": "Annulation..."
+    },
+    "waiting": {
+      "title": "File d'attente de validation",
+      "position": "Position: #{position}",
+      "inQueue": "dans la file d'attente",
+      "estimatedWait": "Temps d'attente estimé:",
+      "minutes": "{time} minutes",
+      "whileWaiting": {
+        "title": "Pendant que vous attendez:",
+        "checkCamera": "Assurez-vous que votre caméra fonctionne",
+        "findQuietPlace": "Trouvez un endroit calme et bien éclairé",
+        "prepareId": "Préparez votre pièce d'identité",
+        "duration": "La validation prend environ 5-10 minutes"
+      },
+      "cancelAndReturn": "Annuler et revenir plus tard"
+    },
+    "initial": {
+      "title": "Validation de profil",
+      "header": "Dernière étape avant d'accéder à la plateforme",
+      "description": "Une courte validation vidéo est requise pour activer votre compte. Cela prend généralement 5-10 minutes.",
+      "adminAvailableAlert": "Un administrateur est disponible maintenant pour valider votre profil",
+      "adminUnavailableAlert": "Aucun administrateur n'est disponible actuellement. Vous pouvez rejoindre la file d'attente et serez notifié dès qu'un administrateur sera disponible.",
+      "beforeStarting": {
+        "title": "Avant de commencer:",
+        "goodConnection": "Assurez-vous d'avoir une bonne connexion internet",
+        "allowAccess": "Autorisez l'accès à votre caméra et microphone",
+        "prepareId": "Préparez une pièce d'identité valide",
+        "findQuietPlace": "Trouvez un endroit calme et bien éclairé"
+      },
+      "startButton": "Démarrer la validation maintenant",
+      "connecting": "Connexion...",
+      "noAdminButton": "Aucun admin disponible",
+      "returnLater": "Je reviendrai plus tard"
+    },
+    "whereby": {
+      "liveValidation": "Validation en direct",
+      "exitButton": "Quitter"
+    }
+  }
+}

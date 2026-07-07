@@ -1,0 +1,192 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: cofp-postgres-dev
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+      - ./apps/user-service/prisma/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - cofp-network
+
+  # RabbitMQ (optional - for future use)
+  # rabbitmq:
+  #   image: rabbitmq:3-management-alpine
+  #   container_name: cofp-rabbitmq-dev
+  #   ports:
+  #     - "5672:5672"
+  #     - "15672:15672"
+  #   environment:
+  #     RABBITMQ_DEFAULT_USER: admin
+  #     RABBITMQ_DEFAULT_PASS: admin
+  #   volumes:
+  #     - rabbitmq_data_dev:/var/lib/rabbitmq
+  #   networks:
+  #     - cofp-network
+
+  # User Service
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: cofp-user-service-dev
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres
+      - PORT=3000
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+      - /app/apps/user-service/node_modules
+    command: pnpm run start:user
+    depends_on:
+      - postgres
+    networks:
+      - cofp-network
+    restart: unless-stopped
+
+  # Auth Service
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: cofp-auth-service-dev
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - JWT_REFRESH_SECRET=your-super-secret-refresh-key-change-in-production
+      - JWT_EXPIRES_IN=1h
+      - REFRESH_TOKEN_EXPIRES_IN=7d
+      - USER_SERVICE_HOST=user-service
+      - USER_SERVICE_PORT=3000
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+      - /app/apps/auth-service/node_modules
+    command: pnpm run start:auth
+    depends_on:
+      - user-service
+    networks:
+      - cofp-network
+    restart: unless-stopped
+
+  # Social Service
+  social-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: cofp-social-service-dev
+    ports:
+      - "3006:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres
+      - USER_SERVICE_HOST=user-service
+      - USER_SERVICE_PORT=3000
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+      - /app/apps/social-service/node_modules
+    command: pnpm run start:social
+    depends_on:
+      - postgres
+      - user-service
+    networks:
+      - cofp-network
+    restart: unless-stopped
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: cofp-api-gateway-dev
+    ports:
+      - "3003:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - AUTH_SERVICE_HOST=auth-service
+      - AUTH_SERVICE_PORT=3000
+      - USER_SERVICE_HOST=user-service
+      - USER_SERVICE_PORT=3000
+      - SOCIAL_SERVICE_HOST=social-service
+      - SOCIAL_SERVICE_PORT=3000
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+      - /app/apps/api-gateway/node_modules
+    command: pnpm run start:api
+    depends_on:
+      - auth-service
+      - user-service
+      - social-service
+    networks:
+      - cofp-network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: cofp-frontend-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - NEXT_PUBLIC_API_URL=http://localhost:3003
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+      - /app/front/node_modules
+      # Use named volumes for Next.js cache (better performance)
+      - nextjs_cache:/app/front/.next
+      - swc_cache:/app/front/.swc
+    command: pnpm run start:frontend
+    depends_on:
+      - api-gateway
+    networks:
+      - cofp-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data_dev:
+  rabbitmq_data_dev:
+  nextjs_cache:
+  swc_cache:
+
+networks:
+  cofp-network:
+    driver: bridge

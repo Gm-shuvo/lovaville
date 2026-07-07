@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "outDir": "../../dist/apps/api-gateway"
+  },
+  "include": [
+    "src/**/*",
+    "test/**/*",
+    "../../libs/common/src/dto/user/auth.dto.ts",
+    "../../libs/common/src/dto/user/create-user-request.dto.ts",
+    "../../libs/common/src/dto/user/update-user-request.dto.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

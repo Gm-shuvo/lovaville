@@ -1,0 +1,16 @@
+export const AUTH_PATTERNS = {
+  AUTH_LOGIN: { cmd: 'auth_login' },
+  AUTH_REGISTER: { cmd: 'auth_register' },
+  AUTH_VALIDATE_TOKEN: { cmd: 'auth_validate_token' },
+  AUTH_REFRESH_TOKEN: { cmd: 'auth_refresh_token' },
+  AUTH_LOGOUT: { cmd: 'auth_logout' },
+  AUTH_LOGOUT_ALL: { cmd: 'auth_logout_all' },
+  AUTH_EMERGENCY_REVOKE: { cmd: 'auth_emergency_revoke' },
+  AUTH_GET_USER_SESSIONS: { cmd: 'auth_get_user_sessions' },
+  AUTH_GET_SESSION_STATS: { cmd: 'auth_get_session_stats' },
+  AUTH_TERMINATE_SESSION: { cmd: 'auth_terminate_session' },
+  AUTH_GET_USER_PASSWORD: { cmd: 'auth_get_user_password' },
+  AUTH_CLEANUP_USER_DATA: { cmd: 'auth_cleanup_user_data' },
+  AUTH_FORGOT_PASSWORD: { cmd: 'auth_forgot_password' },
+  AUTH_RESET_PASSWORD: { cmd: 'auth_reset_password' },
+} as const;

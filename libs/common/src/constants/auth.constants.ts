@@ -1,0 +1,5 @@
+export const AUTH_CONSTANTS = {
+  JWT_EXPIRES_IN: '1h',
+  JWT_REFRESH_EXPIRES_IN: '7d',
+  BCRYPT_SALT_ROUNDS: 12,
+};

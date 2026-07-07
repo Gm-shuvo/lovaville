@@ -1,0 +1,95 @@
+name: Terraform
+
+# GitOps entry point for Terraform-managed infrastructure. The actual logic
+# lives in two reusable workflows — terraform-plan.yml and terraform-apply.yml
+# — so each job here is a thin `uses:` call and nothing is written twice. The
+# module list is the `modules` input default in those two files; extend it
+# there when a new module is added, no new jobs needed. `bootstrap` is
+# deliberately excluded — it creates the state bucket and is applied once, out
+# of band, never by CI.
+#
+# Kept separate from deploy.yml on purpose: infrastructure changes rarely and
+# must not ride the app build/SSH deploy (and vice versa).
+#
+#   PR touching terraform/**       -> `preview`: staging-only plan for every
+#                                      module, posted as one PR comment. No
+#                                      apply capability.
+#   Push to staging (i.e. merge)   -> `staging-deploy`: plan + apply per
+#                                      module, unattended. staging is
+#                                      unrestricted/ungated; merging the PR IS
+#                                      the approval.
+#   Push to main (i.e. merge)      -> `production-plan`: plan ONLY. Each plan
+#                                      lands in the run's step summary and the
+#                                      saved plan files are stored in the state
+#                                      bucket under plans/production/<sha>/.
+#                                      Nothing is applied. A human reviews the
+#                                      summary, then dispatches the "Terraform
+#                                      production apply" workflow
+#                                      (terraform-production-apply.yml), which
+#                                      applies those exact plan files. That
+#                                      manual dispatch IS the production
+#                                      approval — GitHub Environments'
+#                                      "Required reviewers" would be the
+#                                      native gate, but it's Enterprise-only
+#                                      on private repos.
+#
+# See docs/terraform.md for the CI flow and docs/terraform-runbook.md for the
+# one-time setup (state bucket bootstrap, environments, importing existing
+# sandbox objects).
+
+on:
+  pull_request:
+    paths:
+      - 'terraform/**'
+      - '.github/workflows/terraform.yml'
+      - '.github/workflows/terraform-plan.yml'
+      - '.github/workflows/terraform-apply.yml'
+  push:
+    branches: [main, staging]
+    paths:
+      - 'terraform/**'
+      - '.github/workflows/terraform.yml'
+      - '.github/workflows/terraform-plan.yml'
+      - '.github/workflows/terraform-apply.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+
+jobs:
+  # PR preview: always plans against staging, regardless of the PR's base
+  # branch. There's no production preview here — production is only ever
+  # planned after a real merge to main (see production-plan below).
+  preview:
+    if: github.event_name == 'pull_request'
+    name: Preview
+    uses: ./.github/workflows/terraform-plan.yml
+    with:
+      environment: staging
+      comment-pr: true
+    secrets: inherit
+
+  # Merging to staging is the approval: plan and apply run unattended, for
+  # every module, since staging has no boundary to preserve.
+  staging-deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    name: Deploy
+    uses: ./.github/workflows/terraform-apply.yml
+    with:
+      environment: staging
+    secrets: inherit
+
+  # Merging to main only PLANS — applying requires a human to dispatch
+  # terraform-production-apply.yml after reading this run's step summary.
+  production-plan:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    name: Production
+    uses: ./.github/workflows/terraform-plan.yml
+    with:
+      environment: production
+      upload-plan: true
+    secrets: inherit

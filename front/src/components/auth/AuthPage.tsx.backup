@@ -1,0 +1,105 @@
+'use client';
+
+import Loading from '@/components/ui/Loading';
+import { ShowIfNotAuthenticated } from '@/guards/ConditionalRender';
+import { LogCategory, createComponentLogger, logger } from '@/lib/logger';
+import { useAuthStore } from '@/store/authStore';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { AuthBrandHeader } from './AuthBrandHeader';
+import { AuthContainer } from './AuthContainer';
+import { AuthFooter } from './AuthFooter';
+
+// Component logger for the login page
+const componentLogger = createComponentLogger('AuthPage');
+
+function AuthPageContent() {
+  const [activeTab, setActiveTab] = useState('login');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { isInitialized, isAuthenticated } = useAuthStore();
+
+  // Log component mount
+  useEffect(() => {
+    componentLogger.mount({
+      searchParams: Object.fromEntries(searchParams.entries()),
+      initialTab: activeTab
+    });
+
+    return () => {
+      componentLogger.unmount();
+    };
+  }, [searchParams, activeTab]);
+
+  // Handle tab changes
+  const handleTabChange = (tab: string) => {
+    logger.debug(LogCategory.COMPONENT, 'AuthPage - Tab changed', {
+      from: activeTab,
+      to: tab
+    });
+    setActiveTab(tab);
+  };
+
+  // Handle redirect for authenticated users
+  useEffect(() => {
+    if (isInitialized && isAuthenticated) {
+      const redirectTo = searchParams.get('redirect') || '/';
+
+      logger.routerNavigation(
+        typeof window !== 'undefined' ? window.location.pathname : '/login',
+        redirectTo,
+        'authenticated user auto-redirect'
+      );
+
+      const timer = setTimeout(() => {
+        router.replace(redirectTo);
+      }, 100);
+
+      return () => {
+        clearTimeout(timer);
+      };
+    }
+  }, [isInitialized, isAuthenticated, router, searchParams]);
+
+  // Show loading while auth is initializing
+  if (!isInitialized) {
+    return <Loading description='Initializing...' fullscreen />;
+  }
+
+  // Show loading while redirecting authenticated users
+  if (isAuthenticated) {
+    return <Loading description='Redirecting...' fullscreen />;
+  }
+
+  return (
+    <ShowIfNotAuthenticated
+      fallback={<Loading description='Loading...' fullscreen />}
+    >
+      {/* Mobile-first full-screen container */}
+      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 flex flex-col">
+
+        {/* Brand header - responsive */}
+        <AuthBrandHeader activeTab={activeTab} />
+
+        {/* Main content area - grows to fill space on mobile */}
+        <div className="flex-1 flex flex-col justify-center px-4 py-6 sm:px-6 lg:px-8">
+          <AuthContainer
+            activeTab={activeTab}
+            onTabChange={handleTabChange}
+          />
+        </div>
+
+        {/* Footer - minimal and mobile-friendly */}
+        <AuthFooter />
+      </div>
+    </ShowIfNotAuthenticated>
+  );
+}
+
+export default function AuthPage() {
+  return (
+    <Suspense fallback={<Loading description='Loading...' fullscreen />}>
+      <AuthPageContent />
+    </Suspense>
+  );
+}

@@ -1,0 +1,517 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [main, staging]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    env:
+      APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+      API_BASE_URL: ${{ format('{0}/api', vars.APP_BASE_URL) }}
+      HEALTHCHECK_URL: ${{ format('{0}/health', vars.APP_BASE_URL) }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@10.12.4
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Setup Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: front/.next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml', 'front/package.json', 'front/next.config.ts', 'front/src/**/*', 'libs/**/*') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml', 'front/package.json', 'front/next.config.ts') }}-
+            ${{ runner.os }}-nextjs-
+
+      - name: Set deployment metadata
+        shell: bash
+        run: |
+          echo "DEPLOYMENT_VERSION=$(date +%Y%m%d_%H%M%S)-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Validate deployment environment configuration
+        shell: bash
+        run: |
+          if [ -z "${{ secrets.EC2_HOST }}" ] || [ -z "${{ secrets.EC2_USER }}" ] || [ -z "${{ secrets.EC2_SSH_KEY }}" ]; then
+            echo "❌ Selected GitHub Environment is missing one of: EC2_HOST, EC2_USER, EC2_SSH_KEY" >&2
+            exit 1
+          fi
+
+          if [ -z "${{ vars.APP_BASE_URL }}" ]; then
+            echo "❌ Selected GitHub Environment is missing APP_BASE_URL" >&2
+            exit 1
+          fi
+
+          case "${{ vars.APP_BASE_URL }}" in
+            */)
+              echo "❌ APP_BASE_URL must not end with a trailing slash" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared libraries
+        run: |
+          pnpm run build:common
+          pnpm run build:microservices
+
+      - name: Generate Prisma clients
+        run: pnpm run db:generate:all
+
+      - name: Run linting
+        run: pnpm run lint:check
+
+      - name: Build all backend services
+        run: |
+          pnpm run build:auth
+          pnpm run build:user
+          pnpm run build:social
+          pnpm run build:socket
+          pnpm run build:notification
+          pnpm run build:upload
+          pnpm run build:api
+
+      - name: Build and prepare frontend for production
+        run: |
+          echo "🏗️ Building frontend with workspace dependencies..."
+          cd front
+          # Set build-time environment variables for Next.js
+          export NEXT_PUBLIC_API_URL=${{ env.API_BASE_URL }}
+          export NEXT_PUBLIC_SOCKET_URL=${{ env.APP_BASE_URL }}
+          export NEXT_PUBLIC_APP_NAME="Circle of Friends Plus"
+          export NEXT_PUBLIC_APP_VERSION=1.0.0
+          export DEPLOYMENT_VERSION="${{ env.DEPLOYMENT_VERSION }}"
+          export NEXT_SERVER_ACTIONS_ENCRYPTION_KEY="${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}"
+          pnpm run build
+          # Standalone build will be created automatically in .next/standalone/
+          cd ..
+
+      - name: Install production dependencies for backend
+        run: |
+          echo "🔧 Installing production dependencies for backend..."
+          pnpm prune --prod
+
+      - name: Compress backend build artifacts
+        run: |
+          echo "📦 Creating backend build archive..."
+          echo "🔍 Verifying build artifacts exist..."
+          ls -la dist/
+          ls -la dist/libs/ 2>/dev/null || echo "No dist/libs directory found"
+          echo "📦 Creating archive..."
+          tar -czf backend-build.tar.gz \
+            dist/ \
+            node_modules/ \
+            package.json \
+            pnpm-lock.yaml \
+            pnpm-workspace.yaml \
+            nest-cli.json \
+            tsconfig.json \
+            ecosystem.config.js \
+            scripts/ \
+            nginx/ \
+            libs/*/package.json \
+            apps/*/prisma/ \
+            apps/*/src/generated/prisma/ \
+            apps/*/package.json
+
+      - name: Compress frontend build artifacts
+        run: |
+          echo "📦 Creating frontend build archive..."
+          cd front
+          echo "🔍 Verifying frontend build artifacts..."
+          ls -la .next/ || echo "No .next directory found"
+          ls -la .next/standalone/ || echo "No standalone build found"
+          echo "📦 Creating frontend archive with standalone build..."
+          tar -czf ../frontend-build.tar.gz \
+            .next/standalone/ \
+            .next/static/ \
+            public/
+          cd ..
+
+      - name: Copy backend build to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "backend-build.tar.gz"
+          target: "/tmp/"
+
+      - name: Copy frontend build to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "frontend-build.tar.gz"
+          target: "/tmp/"
+
+      - name: Copy Nginx configuration to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "nginx/circle-of-friends-plus.conf"
+          target: "/tmp/"
+          strip_components: 1
+
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -euo pipefail
+
+            DEPLOY_DIR="/var/www/circle-of-friends-plus"
+
+            echo "🚀 Starting deployment on EC2..."
+            echo "Current user: $(whoami)"
+            echo "Available space: $(df -h /var/www/ | tail -1)"
+
+            # Clean up previous build artifacts before checking available space
+            echo "🧹 Cleaning up previous build artifacts..."
+            sudo rm -rf "$DEPLOY_DIR/dist"
+            sudo rm -rf "$DEPLOY_DIR/front/.next"
+
+            # Check for minimum required space (2GB)
+            AVAIL_KB=$(df --output=avail -k /var/www | tail -1 | tr -d ' ')
+            if [ "$AVAIL_KB" -lt 2097152 ]; then
+              echo "❌ Insufficient disk space! Available: $((AVAIL_KB / 1024))MB, Required: 2048MB"
+              exit 1
+            fi
+
+            # Ensure deployment directories exist
+            sudo mkdir -p "$DEPLOY_DIR" "$DEPLOY_DIR/front"
+
+            echo "📂 Extracting backend build into $DEPLOY_DIR..."
+            sudo tar -xzf /tmp/backend-build.tar.gz -C "$DEPLOY_DIR"
+
+            echo "📂 Extracting frontend build into $DEPLOY_DIR/front..."
+            sudo tar -xzf /tmp/frontend-build.tar.gz -C "$DEPLOY_DIR/front"
+
+            sudo mkdir -p "$DEPLOY_DIR/apps/auth-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/user-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/social-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/socket-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/notification-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/upload-service"
+            sudo mkdir -p "$DEPLOY_DIR/apps/api-gateway"
+
+            # Create service-specific environment files with proper permissions
+            echo "🔧 Creating service-specific environment files..."
+
+            AUTH_DB_URL=$(echo "${{ secrets.AUTH_DATABASE_URL }}" | base64 -d)
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/auth-service/.env'" << EOF
+            NODE_ENV=production
+            PORT=3002
+            AUTH_SERVICE_PORT=3002
+            DATABASE_URL="$AUTH_DB_URL"
+            JWT_SECRET="${{ secrets.JWT_SECRET }}"
+            JWT_REFRESH_SECRET="${{ secrets.JWT_REFRESH_SECRET }}"
+            JWT_EXPIRES_IN=1h
+            REFRESH_TOKEN_EXPIRES_IN=7d
+            BCRYPT_SALT_ROUNDS=12
+            USER_SERVICE_HOST=localhost
+            USER_SERVICE_PORT=3004
+            EMAIL_HOST="${{ secrets.EMAIL_HOST }}"
+            EMAIL_PORT="${{ secrets.EMAIL_PORT }}"
+            EMAIL_SECURE="${{ secrets.EMAIL_SECURE }}"
+            EMAIL_USER="${{ secrets.EMAIL_USER }}"
+            EMAIL_PASSWORD="${{ secrets.EMAIL_PASSWORD }}"
+            EMAIL_FROM="${{ secrets.EMAIL_FROM }}"
+            FRONTEND_URL="${{ env.APP_BASE_URL }}"
+            EOF
+
+            USER_DB_URL=$(echo "${{ secrets.USER_DATABASE_URL }}" | base64 -d)
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/user-service/.env'" << EOF
+            NODE_ENV=production
+            PORT=3004
+            USER_SERVICE_PORT=3004
+            DATABASE_URL="$USER_DB_URL"
+            STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY }}
+            STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}
+            STRIPE_WEBHOOK_SECRET_IDENTITY=${{ secrets.STRIPE_WEBHOOK_SECRET_IDENTITY }}
+            STRIPE_PRICE_MONTHLY=${{ secrets.STRIPE_PRICE_MONTHLY }}
+            STRIPE_PRICE_QUARTERLY=${{ secrets.STRIPE_PRICE_QUARTERLY }}
+            STRIPE_PRICE_YEARLY=${{ secrets.STRIPE_PRICE_YEARLY }}
+            WHEREBY_API_KEY=${{ secrets.WHEREBY_API_KEY }}
+            WHEREBY_API_URL=https://api.whereby.dev/v1
+            FRONTEND_URL=${{ env.APP_BASE_URL }}
+            EOF
+
+            SOCIAL_DB_URL=$(echo "${{ secrets.SOCIAL_DATABASE_URL }}" | base64 -d)
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/social-service/.env'" << EOF
+            NODE_ENV=production
+            PORT=3006
+            SOCIAL_SERVICE_PORT=3006
+            DATABASE_URL="$SOCIAL_DB_URL"
+            USER_SERVICE_HOST=localhost
+            USER_SERVICE_PORT=3004
+            OPENAI_API_KEY="${{ secrets.OPENAI_API_KEY }}"
+            EOF
+
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/socket-service/.env'" << 'EOF'
+            NODE_ENV=production
+            PORT=3007
+            SOCKET_SERVICE_PORT=3007
+            SOCKET_URL=ws://localhost:3007
+            FRONTEND_URL=${{ env.APP_BASE_URL }}
+            REDIS_HOST=localhost
+            REDIS_PORT=6379
+            REDIS_PASSWORD="${{ secrets.REDIS_PASSWORD }}"
+            JWT_SECRET="${{ secrets.JWT_SECRET }}"
+            JWT_REFRESH_SECRET="${{ secrets.JWT_REFRESH_SECRET }}"
+            JWT_EXPIRES_IN=1h
+            REFRESH_TOKEN_EXPIRES_IN=7d
+            AUTH_SERVICE_HOST=localhost
+            AUTH_SERVICE_PORT=3002
+            USER_SERVICE_HOST=localhost
+            USER_SERVICE_PORT=3004
+            SOCIAL_SERVICE_HOST=localhost
+            SOCIAL_SERVICE_PORT=3006
+            EOF
+
+            NOTIFICATION_DB_URL=$(echo "${{ secrets.NOTIFICATION_DATABASE_URL }}" | base64 -d)
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/notification-service/.env'" << EOF
+            NODE_ENV=production
+            PORT=3008
+            NOTIFICATION_SERVICE_PORT=3008
+            DATABASE_URL="$NOTIFICATION_DB_URL"
+            EOF
+
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/upload-service/.env'" << 'EOF'
+            NODE_ENV=production
+            PORT=3005
+            UPLOAD_SERVICE_PORT=3005
+            AWS_REGION=${{ secrets.AWS_REGION }}
+            AWS_ACCESS_KEY_ID=${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}
+            AWS_S3_BUCKET_NAME=${{ secrets.AWS_S3_BUCKET_NAME }}
+            AWS_S3_SIGNED_URL_EXPIRATION=3600
+            CLOUDFRONT_DOMAIN=${{ secrets.CLOUDFRONT_DOMAIN }}
+            EOF
+
+            sudo bash -c "cat > '$DEPLOY_DIR/apps/api-gateway/.env'" << 'EOF'
+            NODE_ENV=production
+            PORT=3003
+            API_GATEWAY_PORT=3003
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            JWT_REFRESH_SECRET=${{ secrets.JWT_REFRESH_SECRET }}
+            JWT_EXPIRES_IN=1h
+            REFRESH_TOKEN_EXPIRES_IN=7d
+            AUTH_SERVICE_HOST=localhost
+            AUTH_SERVICE_PORT=3002
+            USER_SERVICE_HOST=localhost
+            USER_SERVICE_PORT=3004
+            SOCIAL_SERVICE_HOST=localhost
+            SOCIAL_SERVICE_PORT=3006
+            SOCKET_SERVICE_HOST=localhost
+            SOCKET_SERVICE_PORT=3007
+            NOTIFICATION_SERVICE_HOST=localhost
+            NOTIFICATION_SERVICE_PORT=3008
+            UPLOAD_SERVICE_HOST=localhost
+            UPLOAD_SERVICE_PORT=3005
+            FRONTEND_URL=${{ env.APP_BASE_URL }}
+            CORS_ORIGIN=${{ env.APP_BASE_URL }}
+            RATE_LIMIT_WINDOW_MS=900000
+            RATE_LIMIT_MAX_REQUESTS=100
+            LOG_LEVEL=info
+            SERVICE_NAME=api-gateway
+            SERVICE_VERSION=1.0.0
+            HEALTH_CHECK_TIMEOUT=5000
+            STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY }}
+            STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET }}
+            EOF
+
+            sudo bash -c "cat > '$DEPLOY_DIR/front/.env'" << 'EOF'
+            NODE_ENV=production
+            PORT=3000
+            NEXT_TELEMETRY_DISABLED=1
+            NEXT_PUBLIC_API_URL=${{ env.API_BASE_URL }}
+            NEXT_PUBLIC_SOCKET_URL=${{ env.APP_BASE_URL }}
+            NEXT_PUBLIC_APP_NAME="Circle of Friends Plus"
+            NEXT_PUBLIC_APP_VERSION=1.0.0
+            NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}
+            DEPLOYMENT_VERSION=${{ env.DEPLOYMENT_VERSION }}
+            EOF
+
+            echo "🔍 Verifying environment files were created..."
+            for service in auth-service user-service social-service socket-service notification-service upload-service api-gateway; do
+              env_file="$DEPLOY_DIR/apps/$service/.env"
+              if [ -f "$env_file" ]; then
+                echo "✅ $service environment file created"
+                echo "  Variables count: $(grep -c '=' "$env_file" || echo 0)"
+                echo "  DATABASE_URL present: $(grep -q DATABASE_URL "$env_file" && echo 'YES' || echo 'NO')"
+                echo "  JWT_SECRET present: $(grep -q JWT_SECRET "$env_file" && echo 'YES' || echo 'NO')"
+                echo "  AWS_S3_BUCKET_NAME present: $(grep -q AWS_S3_BUCKET_NAME "$env_file" && echo 'YES' || echo 'NO')"
+              else
+                echo "❌ $service environment file missing!"
+                exit 1
+              fi
+            done
+
+            if [ ! -f "$DEPLOY_DIR/front/.env" ]; then
+              echo "❌ Frontend environment file missing!"
+              exit 1
+            fi
+
+            # Set proper ownership and permissions
+            sudo chown -R "$USER:$USER" "$DEPLOY_DIR"
+            sudo chmod -R 755 "$DEPLOY_DIR"
+
+            echo "📁 Verifying extracted files..."
+            ls -la "$DEPLOY_DIR/dist/apps/" || echo "No backend dist found"
+            ls -la "$DEPLOY_DIR/front/.next/" || echo "No frontend .next found"
+
+            # Frontend is built as standalone - keep static files accessible to nginx
+            echo "📦 Configuring frontend for standalone deployment..."
+            if [ -d "$DEPLOY_DIR/front/.next/static" ]; then
+              sudo chmod -R 755 "$DEPLOY_DIR/front/.next/static"
+            fi
+            if [ -d "$DEPLOY_DIR/front/public" ]; then
+              sudo chmod -R 755 "$DEPLOY_DIR/front/public"
+            fi
+
+            # Install Prisma CLI globally. Production migrations still rely on it.
+            echo "🔧 Installing Prisma CLI globally..."
+            sudo npm uninstall -g prisma 2>/dev/null || true
+            sudo rm -rf /usr/lib/node_modules/prisma 2>/dev/null || true
+            sudo npm install -g prisma@^6.0.0
+
+            # Prepare PM2 environment
+            echo "🔧 Setting up PM2 environment..."
+            sudo mkdir -p /var/log/pm2
+            sudo chown -R "$USER:$USER" /var/log/pm2
+            sudo chmod -R 755 /var/log/pm2
+
+            cd "$DEPLOY_DIR"
+            sudo chmod +x scripts/deploy.sh scripts/migrate-databases.sh scripts/install-pm2-logrotate.sh
+
+            # Keep the legacy inline migration pass as a first attempt before the scripted pass
+            echo "🔧 Running inline database migrations..."
+            for service in auth-service user-service social-service notification-service; do
+              echo "Running migrations for $service..."
+              cd "$DEPLOY_DIR/apps/$service"
+              if sudo prisma migrate deploy --schema=prisma/schema.prisma; then
+                echo "✅ Successfully ran migrations for $service"
+              else
+                echo "⚠️ Failed to run migrations for $service"
+              fi
+              cd "$DEPLOY_DIR"
+            done
+
+            # Keep the existing migration script as a second pass for compatibility
+            echo "🔄 Running database migrations..."
+            ./scripts/migrate-databases.sh || echo "⚠️ Database migrations failed, continuing with deployment..."
+
+            # Install log retention policy for local PM2 logs
+            echo "🧾 Installing PM2 logrotate policy..."
+            ./scripts/install-pm2-logrotate.sh
+
+            # Run the post-deployment service startup and checks
+            echo "🚀 Running post-deployment setup..."
+            ./scripts/deploy.sh
+
+            # Reload Nginx
+            echo "🌐 Reloading Nginx..."
+            sudo systemctl reload nginx
+
+            # Clean up temporary build archives
+            rm -f /tmp/backend-build.tar.gz /tmp/frontend-build.tar.gz /tmp/circle-of-friends-plus.conf
+
+            echo "✅ Deployment completed successfully"
+
+      - name: Clean up local build files
+        run: |
+          echo "🧹 Cleaning up local build files..."
+          rm -f backend-build.tar.gz frontend-build.tar.gz
+
+      - name: Wait for services to start
+        run: |
+          echo "⏳ Waiting for services to start..."
+          echo "🔄 Giving API Gateway extra time to initialize..."
+          sleep 60
+
+      - name: Check service ports
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            echo "🔍 Checking if services are listening on their ports..."
+            netstat -tlnp | grep -E ':(3000|3003|3007)' || echo "No services found on expected ports"
+            echo "📊 PM2 process status:"
+            pm2 list
+            echo "🔍 Testing API Gateway directly:"
+            curl -s http://localhost:3003/health || echo "API Gateway not responding on localhost:3003"
+
+      - name: Health check
+        run: |
+          echo "🔍 Checking application health from external..."
+
+          for i in {1..3}; do
+            echo "🩺 Health check attempt $i/3..."
+
+            if curl -f --max-time 30 --retry 3 --retry-delay 5 "${{ env.HEALTHCHECK_URL }}"; then
+              echo "✅ Root health check passed"
+              break
+            else
+              echo "❌ Root health check failed (attempt $i/3)"
+              if [ $i -eq 3 ]; then exit 1; fi
+              sleep 10
+            fi
+          done
+          echo "🎉 All health checks passed!"
+
+      - name: Notify deployment success
+        if: success()
+        run: |
+          echo "✅ Deployment successful to ${{ env.APP_BASE_URL }}"
+
+      - name: Notify deployment failure
+        if: failure()
+        run: |
+          echo "❌ Deployment failed"
