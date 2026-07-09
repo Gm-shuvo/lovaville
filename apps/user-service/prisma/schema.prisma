@@ -1,0 +1,411 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  binaryTargets = ["native", "darwin-arm64", "darwin", "linux-musl-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String     @id @default(uuid())
+  email               String     @unique
+  fullName            String
+  nickname            String
+  isActive            Boolean    @default(true)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  roles               UserRole[]
+  dateOfBirth         DateTime
+  emailVerified       Boolean    @default(false)
+  gender              String?    @default("")
+  isBlocked           Boolean    @default(false)
+  phoneNumber         String?
+  phoneNumberVerified Boolean    @default(false)
+
+  // Identity verification (Stripe Identity, Visio, etc.)
+  identityVerified    Boolean    @default(false)
+  identityVerifiedAt  DateTime?
+  identityVerificationMethod String? // 'stripe_identity' | 'video_call' | 'manual'
+  pronouns            String?    @default("")
+  status              UserStatus @default(PENDING)
+  slug                String     @unique
+  profile             Profile?
+
+  // Subscription fields
+  subscriptionStatus     SubscriptionStatus @default(FREE)
+  subscriptionPlan       SubscriptionPlan?
+  currentPeriodEnd       DateTime?
+  stripeCustomerId       String?           @unique
+  stripeSubscriptionId   String?           @unique
+
+  // Profile Report Relations
+  reportsMade         ProfileReport[] @relation("ReporterRelation")
+  reportsReceived     ProfileReport[] @relation("ReportedUserRelation")
+  reportsProcessed    ProfileReport[] @relation("AdminReportRelation")
+
+  // Private Album Access Relations
+  albumAccessRequests PrivateAlbumAccessRequest[] @relation("PrivateAlbumRequester")
+  albumAccessOwned    PrivateAlbumAccessRequest[] @relation("PrivateAlbumOwner")
+  albumAccessGranted  PrivateAlbumAccess[]        @relation("PrivateAlbumGrantedUser")
+  albumAccessOwner    PrivateAlbumAccess[]        @relation("PrivateAlbumGrantedOwner")
+
+  @@map("users")
+  @@index([stripeCustomerId])
+  @@index([stripeSubscriptionId])
+}
+
+model Profile {
+  id                String            @id @default(uuid())
+  userId            String            @unique
+  profilePictureUrl String?
+  bio               String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  coverPictureUrl   String?
+  lastActiveAt      DateTime?
+  location          String?
+  profileViews      Int               @default(0)
+  searchable        Boolean             @default(true)
+  showAge           Boolean             @default(true)
+  showLocation      Boolean             @default(true)
+  allowMessagesFrom MessagePermission[] @default([EVERYONE])
+  showOnlineStatus  Boolean             @default(true)
+
+  // New profile fields
+  genderIdentity    GenderIdentity?
+  sexualOrientation SexualOrientation?
+  relationshipStatus RelationshipStatus?
+  lookingFor        LookingFor[]
+  libidoLevel       LibidoLevel?
+
+  // Privacy settings for new fields
+  showGenderIdentity    Boolean @default(true)
+  showSexualOrientation Boolean @default(true)
+  showRelationshipStatus Boolean @default(true)
+  showLookingFor        Boolean @default(true)
+  showLibidoLevel       Boolean @default(false)
+
+  // Bio approval system
+  pendingBio          String?
+  bioApprovalStatus   BioApprovalStatus @default(APPROVED)
+
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photos            Photo[]
+
+  @@map("profiles")
+}
+
+model Photo {
+  id        String         @id @default(uuid())
+  userId    String
+  url       String
+  order     Int            @default(0)
+  albumType PhotoAlbumType @default(PUBLIC)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  profile   Profile        @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("photos")
+  @@index([userId])
+  @@index([userId, albumType])
+}
+
+// Relationship tagging (similar to post tags)
+model RelationshipTag {
+  id           String              @id @default(uuid())
+  userId       String              // User who initiated the tag
+  partnerUserId String             // User being tagged as partner
+  status       RelationshipTagStatus @default(PENDING_APPROVAL)
+  createdAt    DateTime            @default(now())
+  respondedAt  DateTime?           // When partner approved/rejected
+
+  @@unique([userId, partnerUserId])
+  @@index([partnerUserId])
+  @@index([status])
+  @@map("relationship_tags")
+}
+
+enum RelationshipTagStatus {
+  PENDING_APPROVAL // Awaiting partner's consent
+  APPROVED         // Partner approved
+  REJECTED         // Partner rejected
+
+  @@map("relationship_tag_statuses")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+  MODERATOR
+
+  @@map("user_roles")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+  PENDING
+  DELETED
+  SUSPENDED
+
+  @@map("user_statuses")
+}
+
+enum MessagePermission {
+  EVERYONE
+  MAN
+  WOMAN
+  TRANS_MAN
+  TRANS_WOMAN
+  NON_BINARY
+  GENDERFLUID
+  AGENDER
+  GENDERQUEER
+  TRAV_MALE_CROSS_DRESSER
+  NONE
+
+  @@map("message_permissions")
+}
+
+enum GenderIdentity {
+  MAN
+  WOMAN
+  TRANS_MAN
+  TRANS_WOMAN
+  NON_BINARY
+  GENDERFLUID
+  AGENDER
+  GENDERQUEER
+  TRAV_MALE_CROSS_DRESSER
+
+  @@map("gender_identities")
+}
+
+enum SexualOrientation {
+  STRAIGHT
+  GAY
+  LESBIAN
+  BISEXUAL
+  PANSEXUAL
+  QUEER
+  DEMISEXUAL
+  ASEXUAL
+
+  @@map("sexual_orientations")
+}
+
+enum RelationshipStatus {
+  SINGLE
+  COUPLE_MARRIED
+  OPEN_RELATIONSHIP
+  POLYAMOROUS
+
+  @@map("relationship_statuses")
+}
+
+enum LookingFor {
+  DONT_KNOW_EXPLORING
+  LOVER_LONG_TERM_RELATIONSHIP
+  EXPLORING_OPTIONS
+  ONE_NIGHT_STAND
+  SWINGERS
+  ADVENTURE_PARTNERS
+  ACTIVITY_HOBBY_PARTNERS
+  CASUAL_DATING
+  FRIENDS
+  FRIENDS_WITH_BENEFITS
+  KINKY_GAMES_BDSM
+  NETWORKING
+  OPEN_RELATIONSHIP
+  POLYAMOROUS_CONNECTIONS
+  SOCIAL_EVENTS
+  TRAVEL_COMPANIONS
+  PREFER_NOT_TO_SAY
+
+  @@map("looking_for")
+}
+
+enum LibidoLevel {
+  ASEXUAL_HUMAN
+  VERY_LOW_PANDA
+  LOW_SLOTH
+  MILD_BARN_OWL
+  MODERATE_GOAT
+  HIGH_WHITE_TAILED_DEER
+  VERY_HIGH_BOTTLENOSE_DOLPHIN
+  DEATH_DRIVE_ANTECHINUS
+
+  @@map("libido_levels")
+}
+
+enum BioApprovalStatus {
+  APPROVED
+  PENDING
+  REJECTED
+
+  @@map("bio_approval_statuses")
+}
+
+enum SubscriptionStatus {
+  FREE
+  ACTIVE
+  EXPIRED
+
+  @@map("subscription_statuses")
+}
+
+enum SubscriptionPlan {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+
+  @@map("subscription_plans")
+}
+
+model ProfileReport {
+  id              String   @id @default(uuid())
+  reporterId      String
+  reportedUserId  String
+  reason          String   @db.Text
+  status          String   @default("PENDING") // PENDING, APPROVED, REJECTED
+
+  // Admin fields
+  adminId         String?
+  adminNotes      String?  @db.Text
+  rejectionReason String?  @db.Text
+  processedAt     DateTime?
+
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  reporter        User     @relation("ReporterRelation", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedUser    User     @relation("ReportedUserRelation", fields: [reportedUserId], references: [id], onDelete: Cascade)
+  admin           User?    @relation("AdminReportRelation", fields: [adminId], references: [id])
+
+  @@unique([reporterId, reportedUserId])
+  @@index([status, createdAt])
+  @@index([reportedUserId])
+  @@map("profile_reports")
+}
+
+// Audit log for user deletions (permanent record for GDPR compliance)
+model UserDeletionLog {
+  id              String   @id @default(uuid())
+  userId          String   // Deleted user ID (for reference)
+  email           String   // Preserved for audit trail
+  deletedBy       String   // "self" or admin user ID
+  deletionReason  String?  @db.Text // Optional reason
+  deletionType    String   @default("user-requested") // "user-requested" | "admin-banned" | "admin-cleanup"
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+  @@index([deletedBy])
+  @@index([createdAt])
+  @@map("user_deletion_logs")
+}
+
+enum PrivateAlbumAccessStatus {
+  PENDING
+  APPROVED
+  REJECTED
+
+  @@map("private_album_access_statuses")
+}
+
+model PrivateAlbumAccessRequest {
+  id           String                    @id @default(uuid())
+  requesterId  String
+  ownerId      String
+  status       PrivateAlbumAccessStatus  @default(PENDING)
+  message      String?                   @db.Text
+  createdAt    DateTime                  @default(now())
+  respondedAt  DateTime?
+
+  requester    User                      @relation("PrivateAlbumRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  owner        User                      @relation("PrivateAlbumOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([requesterId, ownerId])
+  @@index([ownerId, status])
+  @@index([requesterId, status])
+  @@index([status, createdAt])
+  @@map("private_album_access_requests")
+}
+
+enum AccessDuration {
+  HOURS_24
+  HOURS_48
+  WEEK_1
+  MONTH_1
+  PERMANENT
+
+  @@map("access_durations")
+}
+
+model PrivateAlbumAccess {
+  id        String         @id @default(uuid())
+  grantedTo String
+  ownerId   String
+  grantedAt DateTime       @default(now())
+  duration  AccessDuration @default(PERMANENT)
+  expiresAt DateTime?
+
+  user      User           @relation("PrivateAlbumGrantedUser", fields: [grantedTo], references: [id], onDelete: Cascade)
+  owner     User           @relation("PrivateAlbumGrantedOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([grantedTo, ownerId])
+  @@index([ownerId])
+  @@index([grantedTo])
+  @@index([expiresAt])
+  @@map("private_album_accesses")
+}
+
+enum PhotoAlbumType {
+  PUBLIC
+  PRIVATE
+
+  @@map("photo_album_types")
+}
+
+// Validation Queue for profile video validation
+model ValidationQueue {
+  id              String                  @id @default(uuid())
+  userId          String                  @unique
+  status          ValidationQueueStatus   @default(WAITING)
+  wherebyMeetingId String?                @unique
+  wherebyRoomUrl   String?
+  wherebyHostUrl   String?
+  requestedAt     DateTime                @default(now())
+  startedAt       DateTime?
+  completedAt     DateTime?
+  adminId         String?
+  adminNotes      String?                 @db.Text
+
+  @@index([status, requestedAt])
+  @@index([userId])
+  @@map("validation_queue")
+}
+
+enum ValidationQueueStatus {
+  WAITING       // User is waiting for admin
+  IN_PROGRESS   // Admin is currently validating
+  COMPLETED     // Validation completed
+  CANCELLED     // User cancelled request
+
+  @@map("validation_queue_statuses")
+}
+
+// Admin availability status
+model AdminAvailability {
+  id          String   @id @default(uuid())
+  adminId     String   @unique
+  isAvailable Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+
+  @@map("admin_availability")
+}

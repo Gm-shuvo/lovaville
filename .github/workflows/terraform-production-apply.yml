@@ -1,0 +1,96 @@
+name: Terraform production apply
+
+# The manual approval step for production infrastructure. Merging to main only
+# ever PLANS (terraform.yml -> production-plan, which writes the plans to its
+# step summary and saves them in the state bucket under plans/production/<sha>/).
+# Applying is this workflow: a human reads that summary, then dispatches this
+# from `main` (Actions -> Terraform production apply -> Run workflow).
+#
+# `resolve` picks the saved plan straight from S3 — the most recent one under
+# plans/production/, or an explicit commit SHA — and reads that plan's commit
+# out of the object key. It refuses to apply if `terraform/**` changed between
+# that commit and the current tip of main (an unrelated docs/app merge in
+# between is fine; a Terraform change means re-plan first). `apply` then applies
+# that commit's exact saved plan files (terraform-apply.yml). Terraform adds a
+# second guard: applying a saved plan fails if state changed since.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plan_sha:
+        description: 'Commit SHA of the saved plan to apply (blank = the latest plan in S3)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+# Same group as terraform.yml — an apply never runs concurrently with another
+# plan or apply.
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    # Dispatching from any other branch is a mistake. The production
+    # environment's deployment-branch policy (main only) backs this up
+    # server-side in the apply job.
+    if: github.ref == 'refs/heads/main'
+    name: Resolve saved plan
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.find.outputs.sha }}
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      TFSTATE_BUCKET: ${{ vars.TFSTATE_BUCKET }}
+      PLAN_SHA_INPUT: ${{ inputs.plan_sha }}
+    steps:
+      # fetch-depth: 0 so the staleness guard below can diff the plan's commit
+      # against the current tip of main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve the saved plan and verify Terraform is unchanged since it
+        id: find
+        run: |
+          if [ -z "$PLAN_SHA_INPUT" ]; then
+            # "Use the last one": newest object under plans/production/. aws s3 ls
+            # prints `YYYY-MM-DD HH:MM:SS  <size>  <key>`, so a lexical sort is
+            # chronological. The commit SHA is the first path segment of the key.
+            key=$(aws s3 ls --recursive "s3://$TFSTATE_BUCKET/plans/production/" | sort | tail -1 | awk '{print $4}')
+            if [ -z "$key" ]; then
+              echo "::error::No production plan found in S3 (none planned yet, or expired by the bucket lifecycle rule). Merge/re-run the Terraform workflow on main to produce a fresh plan."
+              exit 1
+            fi
+            PLAN_SHA=$(printf '%s\n' "$key" | sed -E 's#plans/production/([^/]+)/.*#\1#')
+          else
+            PLAN_SHA="$PLAN_SHA_INPUT"
+            if [ -z "$(aws s3 ls "s3://$TFSTATE_BUCKET/plans/production/$PLAN_SHA/")" ]; then
+              echo "::error::No saved plan in S3 for commit $PLAN_SHA (never planned, or expired)."
+              exit 1
+            fi
+          fi
+
+          # Staleness guard: an unrelated docs/app merge since the plan is fine,
+          # but any change under terraform/** means the saved plan no longer
+          # reflects main — re-plan first.
+          if ! git diff --quiet "$PLAN_SHA" "$GITHUB_SHA" -- terraform; then
+            echo "::error::terraform/** changed between the saved plan ($PLAN_SHA) and current main ($GITHUB_SHA). Merge/re-run the Terraform workflow on main and apply the fresh plan."
+            exit 1
+          fi
+
+          echo "Applying saved plan for commit $PLAN_SHA."
+          echo "sha=$PLAN_SHA" >> "$GITHUB_OUTPUT"
+
+  apply:
+    needs: resolve
+    name: Production
+    uses: ./.github/workflows/terraform-apply.yml
+    with:
+      environment: production
+      plan-sha: ${{ needs.resolve.outputs.sha }}
+    secrets: inherit

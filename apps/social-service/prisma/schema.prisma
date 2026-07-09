@@ -1,0 +1,874 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  // Binary targets for cross-platform support:
+  // - native: Auto-detect current environment
+  // - darwin-arm64: Apple Silicon Macs (M1/M2/M3/M4)
+  // - darwin: Intel Macs
+  // - linux-musl-arm64-openssl-3.0.x: Docker Alpine Linux ARM64
+  // - linux-musl-openssl-3.0.x: Docker Alpine Linux x64
+  // - debian-openssl-3.0.x: Ubuntu/Debian Linux
+  // - windows: Windows
+  binaryTargets = ["native", "darwin-arm64", "darwin", "linux-musl-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Main relationship table
+model UserRelationship {
+  id         String             @id @default(uuid())
+  fromUserId String // User who initiated the relationship
+  toUserId   String // Target user
+  type       RelationshipType
+  status     RelationshipStatus
+  metadata   Json? // Extra data (e.g., request message)
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  // Prevent duplicate relationships
+  @@unique([fromUserId, toUserId, type])
+  // Performance indexes
+  @@index([fromUserId, type, status])
+  @@index([toUserId, type, status])
+  @@index([fromUserId, toUserId])
+  @@index([status, createdAt])
+  @@map("user_relationships")
+}
+
+model UserSocialStats {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  friendsCount   Int      @default(0)
+  followersCount Int      @default(0)
+  followingCount Int      @default(0)
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@map("user_social_stats")
+}
+
+model MutualFriendsCache {
+  id        String   @id @default(uuid())
+  userId1   String
+  userId2   String
+  mutualIds String[] // Array of mutual friend IDs
+  count     Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([userId1, userId2])
+  @@index([userId1])
+  @@index([userId2])
+  @@index([expiresAt])
+  @@map("mutual_friends_cache")
+}
+
+enum RelationshipType {
+  FOLLOW // One-way follow
+  FRIEND // Two-way friendship
+  BLOCK // User blocked (future)
+}
+
+enum RelationshipStatus {
+  PENDING // Friend request sent, awaiting response
+  ACCEPTED // Active relationship
+  DECLINED // Friend request declined
+  CANCELLED // Request was cancelled by sender
+}
+
+// ============================================================
+// Post/Comment/Reactions domain (Social content)
+// ============================================================
+
+/// Visibility of a post
+enum PostVisibility {
+  PUBLIC
+  FOLLOWERS
+  FRIENDS
+  PRIVATE
+}
+
+/// Type of share
+enum ShareType {
+  RESHARE
+  QUOTE
+}
+
+/// Reaction types for posts and comments
+enum ReactionType {
+  LIKE
+  LOVE
+  HAHA
+  WOW
+  SAD
+  ANGRY
+}
+
+/// Media type for post attachments
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+}
+
+/// Tag approval status for post tags
+enum TagStatus {
+  PENDING_APPROVAL // Awaiting tagged user's consent
+  APPROVED         // Tagged user approved
+  REJECTED         // Tagged user rejected
+}
+
+model Post {
+  id            String         @id @default(uuid())
+  authorId      String
+  content       String?        @db.Text
+  visibility    PostVisibility @default(PUBLIC)
+  allowComments Boolean        @default(true)
+  isEdited      Boolean        @default(false)
+  deletedAt     DateTime?
+
+  // Moderation status
+  moderationStatus ModerationStatus @default(PENDING)
+  moderationId     String? // Reference to ContentModeration record
+
+  // Sharing
+  originalPostId String?
+  shareType      ShareType?
+  originalPost   Post?      @relation("PostOriginal", fields: [originalPostId], references: [id])
+  shares         Post[]     @relation("PostOriginal")
+
+  // Counters (denormalized for performance)
+  commentsCount  Int @default(0)
+  reactionsCount Int @default(0)
+  resharesCount  Int @default(0)
+  quotesCount    Int @default(0)
+
+  // Media
+  media PostMedia[]
+
+  // Associations
+  comments  Comment[]
+  reactions PostReaction[]
+
+  // Tagging / Mentions / Hashtags
+  tags         PostTag[]
+  mentions     PostMention[]
+  postHashtags PostHashtag[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([authorId, createdAt])
+  @@index([visibility, createdAt])
+  @@index([originalPostId, shareType])
+  @@index([createdAt])
+  @@map("posts")
+}
+
+model PostMedia {
+  id           String    @id @default(uuid())
+  postId       String
+  fileKey      String
+  url          String
+  type         MediaType
+  order        Int       @default(0)
+  width        Int?
+  height       Int?
+  durationSec  Int?
+  thumbnailUrl String?
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([postId])
+  @@map("post_media")
+}
+
+model Comment {
+  id              String    @id @default(uuid())
+  postId          String
+  authorId        String
+  content         String    @db.Text
+  parentCommentId String?
+  depth           Int       @default(0) // 0 for top-level, 1 for reply
+  isEdited        Boolean   @default(false)
+  deletedAt       DateTime?
+
+  // Moderation status
+  moderationStatus ModerationStatus @default(PENDING)
+  moderationId     String? // Reference to ContentModeration record
+
+  post    Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent  Comment?  @relation("CommentReplies", fields: [parentCommentId], references: [id])
+  replies Comment[] @relation("CommentReplies")
+
+  // Counters
+  reactionsCount Int @default(0)
+  repliesCount   Int @default(0)
+
+  // Mentions / Hashtags
+  mentions CommentMention[]
+
+  // Associations
+  reactions CommentReaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId, createdAt])
+  @@index([parentCommentId, createdAt])
+  @@map("comments")
+}
+
+// Reactions to posts (one per user per post)
+model PostReaction {
+  id           String       @id @default(uuid())
+  postId       String
+  userId       String
+  reactionType ReactionType @default(LIKE)
+  createdAt    DateTime     @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([postId, reactionType])
+  @@index([userId, createdAt])
+  @@map("post_reactions")
+}
+
+// Reactions to comments (one per user per comment)
+model CommentReaction {
+  id           String       @id @default(uuid())
+  commentId    String
+  userId       String
+  reactionType ReactionType @default(LIKE)
+  createdAt    DateTime     @default(now())
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, commentId])
+  @@index([commentId, reactionType])
+  @@index([userId, createdAt])
+  @@map("comment_reactions")
+}
+
+// People tagging on posts
+model PostTag {
+  id           String    @id @default(uuid())
+  postId       String
+  taggedUserId String
+  status       TagStatus @default(PENDING_APPROVAL)
+  createdAt    DateTime  @default(now())
+  respondedAt  DateTime? // When tagged user approved/rejected
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, taggedUserId])
+  @@index([taggedUserId])
+  @@index([status])
+  @@map("post_tags")
+}
+
+// Mentions in post content
+model PostMention {
+  id              String   @id @default(uuid())
+  postId          String
+  mentionedUserId String
+  startIndex      Int?
+  endIndex        Int?
+  createdAt       DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([mentionedUserId, createdAt])
+  @@index([postId])
+  @@map("post_mentions")
+}
+
+// Mentions in comment content
+model CommentMention {
+  id              String   @id @default(uuid())
+  commentId       String
+  mentionedUserId String
+  startIndex      Int?
+  endIndex        Int?
+  createdAt       DateTime @default(now())
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([mentionedUserId, createdAt])
+  @@index([commentId])
+  @@map("comment_mentions")
+}
+
+// Hashtag catalog
+model Hashtag {
+  id        String   @id @default(uuid())
+  tag       String   @unique // stored lowercase without '#'
+  createdAt DateTime @default(now())
+
+  posts PostHashtag[]
+
+  @@index([tag])
+  @@map("hashtags")
+}
+
+// Many-to-many between posts and hashtags
+model PostHashtag {
+  postId    String
+  hashtagId String
+  createdAt DateTime @default(now())
+
+  post    Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  hashtag Hashtag @relation(fields: [hashtagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, hashtagId])
+  @@index([hashtagId])
+  @@map("post_hashtags")
+}
+
+// Per-user social settings (e.g., max posts per day)
+model UserSocialSettings {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  maxPostsPerDay Int      @default(1)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@map("user_social_settings")
+}
+
+enum AdminVideoStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model AdminVideo {
+  id               String           @id @default(uuid())
+  title            String
+  description      String?          @db.Text
+  videoUrl         String
+  videoFileKey     String
+  thumbnailUrl     String?
+  thumbnailFileKey String?
+  status           AdminVideoStatus @default(DRAFT)
+  publishedAt      DateTime?
+  createdBy        String
+
+  mimeType         String
+  videoDurationSec Int
+  videoWidth       Int
+  videoHeight      Int
+  videoAspectRatio Float
+  videoSizeBytes   Int
+
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([createdBy, createdAt(sort: Desc)])
+  @@map("admin_videos")
+}
+
+// ============================================================
+// Content Moderation
+// ============================================================
+
+/// Moderation decision types
+enum ModerationDecision {
+  APPROVED
+  REJECTED
+  FLAGGED
+  PENDING
+}
+
+/// Moderation status for content
+enum ModerationStatus {
+  PENDING // Awaiting moderation
+  PROCESSING // Currently being moderated
+  COMPLETED // Moderation completed
+  FAILED // Moderation failed due to error
+}
+
+/// Reasons for moderation decisions
+enum ModerationReason {
+  HATE_SPEECH
+  HARASSMENT
+  VIOLENCE
+  SELF_HARM
+  SEXUAL_CONTENT
+  SPAM
+  MISINFORMATION
+  IMPERSONATION
+  PRIVACY_VIOLATION
+  COPYRIGHT
+  INAPPROPRIATE_LANGUAGE
+  OFF_TOPIC
+  OTHER
+}
+
+/// Content moderation results
+model ContentModeration {
+  id          String @id @default(uuid())
+  contentId   String // Post or Comment ID
+  contentType String // 'post' or 'comment'
+  authorId    String
+  content     String @db.Text
+
+  // Moderation status and decision
+  status     ModerationStatus   @default(PENDING)
+  decision   ModerationDecision @default(PENDING)
+  confidence Float? // 0.0 - 1.0
+
+  // Reasons and explanation
+  reasons           ModerationReason[]
+  explanation       String?            @db.Text
+  flaggedCategories String[] // OpenAI categories
+  suggestedAction   String?
+  reviewRequired    Boolean            @default(false)
+
+  // Processing metadata
+  moderatedBy String? // 'ai' or moderator user ID
+  moderatedAt DateTime?
+  reviewedBy  String? // Manual reviewer user ID
+  reviewedAt  DateTime?
+
+  // Audit trail
+  aiProvider     String? // 'openai'
+  aiModel        String? // 'gpt-4o-mini'
+  processingTime Int? // milliseconds
+
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  ModerationAppeal ModerationAppeal[]
+
+  @@index([contentId, contentType])
+  @@index([status, decision])
+  @@index([authorId, createdAt])
+  @@index([reviewRequired])
+  @@map("content_moderation")
+}
+
+/// Moderation appeals
+model ModerationAppeal {
+  id           String @id @default(uuid())
+  moderationId String
+  appealerId   String // User who is appealing
+  reason       String @db.Text
+  status       String @default("PENDING") // PENDING, APPROVED, REJECTED
+
+  // Review details
+  reviewedBy     String?
+  reviewedAt     DateTime?
+  reviewDecision String?
+  reviewNotes    String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  moderation ContentModeration @relation(fields: [moderationId], references: [id], onDelete: Cascade)
+
+  @@index([moderationId])
+  @@index([appealerId, createdAt])
+  @@index([status])
+  @@map("moderation_appeals")
+}
+
+// ============================================================
+// Messaging System
+// ============================================================
+
+/// Message types
+enum MessageType {
+  TEXT
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  SYSTEM // For system messages like "User joined group"
+}
+
+/// Conversation types
+enum ConversationType {
+  DIRECT    // 1-on-1 conversation
+  GROUP     // Group conversation
+}
+
+/// Group member roles
+enum GroupMemberRole {
+  ADMIN
+  MODERATOR
+  MEMBER
+}
+
+/// Group privacy settings
+enum GroupPrivacy {
+  PUBLIC      // Anyone can join
+  PRIVATE     // Invite only
+  SECRET      // Not discoverable, invite only
+}
+
+/// Message delivery status
+enum MessageStatus {
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}
+
+/// Conversations (both direct and group chats)
+model Conversation {
+  id          String           @id @default(uuid())
+  type        ConversationType
+  name        String?          // Group name (null for direct conversations)
+  description String?          // Group description
+  imageUrl    String?          // Group image
+  privacy     GroupPrivacy?    // Only for group conversations
+  category    String?          // Conversation category (e.g., 'admin_support')
+
+  // Group settings
+  maxMembers    Int?           @default(100) // Max group size
+  allowInvites  Boolean        @default(true) // Members can invite others
+
+  // Metadata
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  lastMessageAt DateTime?      // For conversation ordering
+
+  // Relations
+  participants ConversationParticipant[]
+  messages     Message[]
+  adminConversation AdminConversation?
+
+  // Performance indexes
+  @@index([type, updatedAt])
+  @@index([type, lastMessageAt])
+  @@index([privacy, type])
+  @@index([category])
+  @@map("conversations")
+}
+
+/// Conversation participants (users in conversations)
+model ConversationParticipant {
+  id             String           @id @default(uuid())
+  conversationId String
+  userId         String
+  role           GroupMemberRole? // Only for group conversations
+
+  // Participant settings
+  isActive       Boolean          @default(true) // False if user left/was removed
+  canSendMessages Boolean         @default(true) // Can be restricted by admins
+  notifications   Boolean         @default(true) // Receive notifications
+
+  // Read tracking
+  lastReadAt     DateTime?        // Last message read timestamp
+  lastReadMessageId String?       // Last message ID read
+
+  // Metadata
+  joinedAt       DateTime         @default(now())
+  leftAt         DateTime?        // When user left (if applicable)
+  invitedBy      String?          // Who invited this user
+
+  // Relations
+  conversation   Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  // Constraints
+  @@unique([conversationId, userId])
+  @@index([userId, isActive])
+  @@index([conversationId, role])
+  @@index([conversationId, lastReadAt])
+  @@map("conversation_participants")
+}
+
+/// Messages in conversations
+model Message {
+  id             String           @id @default(uuid())
+  conversationId String
+  senderId       String
+
+  // Message content
+  content        String?          @db.Text // Text content (nullable for media-only messages)
+  type           MessageType      @default(TEXT)
+
+  // Message metadata
+  isEdited       Boolean          @default(false)
+  editedAt       DateTime?
+  deletedAt      DateTime?        // Soft delete
+  isSystemMessage Boolean         @default(false) // System messages (user joined, etc.)
+
+  // Reply functionality
+  replyToId      String?          // Message this is replying to
+  replyTo        Message?         @relation("MessageReplies", fields: [replyToId], references: [id])
+  replies        Message[]        @relation("MessageReplies")
+
+  // Forward functionality
+  forwardedFromId String?         // Original message if forwarded
+  forwardedFrom   Message?        @relation("MessageForwards", fields: [forwardedFromId], references: [id])
+  forwards        Message[]       @relation("MessageForwards")
+
+  // Timestamps
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  // Relations
+  conversation   Conversation     @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  media          MessageMedia[]
+  reactions      MessageReaction[]
+  deliveryStatus MessageDeliveryStatus[]
+
+  // Performance indexes
+  @@index([conversationId, createdAt])
+  @@index([senderId, createdAt])
+  @@index([type, createdAt])
+  @@index([replyToId])
+  @@index([deletedAt, createdAt])
+  @@map("messages")
+}
+
+/// Media attachments in messages
+model MessageMedia {
+  id        String    @id @default(uuid())
+  messageId String
+
+  // File information
+  fileKey   String    // S3/storage key
+  url       String    // Public URL
+  filename  String    // Original filename
+  mimeType  String    // MIME type
+  fileSize  Int       // File size in bytes
+
+  // Media metadata
+  width     Int?      // For images/videos
+  height    Int?      // For images/videos
+  duration  Int?      // For audio/videos (in seconds)
+  thumbnail String?   // Thumbnail URL for videos
+
+  // Order in message (for multiple attachments)
+  order     Int       @default(0)
+
+  createdAt DateTime  @default(now())
+
+  // Relations
+  message   Message   @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId, order])
+  @@map("message_media")
+}
+
+/// Message reactions (like posts)
+model MessageReaction {
+  id           String       @id @default(uuid())
+  messageId    String
+  userId       String
+  reactionType ReactionType @default(LIKE) // Reuse existing reaction types
+  createdAt    DateTime     @default(now())
+
+  message      Message      @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId]) // One reaction per user per message
+  @@index([messageId, reactionType])
+  @@index([userId, createdAt])
+  @@map("message_reactions")
+}
+
+/// Message delivery and read status tracking
+model MessageDeliveryStatus {
+  id        String        @id @default(uuid())
+  messageId String
+  userId    String        // Recipient user ID
+  status    MessageStatus @default(SENT)
+
+  // Timestamps for different statuses
+  sentAt      DateTime    @default(now())
+  deliveredAt DateTime?   // When message was delivered to user's device
+  readAt      DateTime?   // When user actually read the message
+
+  message     Message     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId]) // One status per user per message
+  @@index([userId, status])
+  @@index([messageId, status])
+  @@index([readAt])
+  @@map("message_delivery_status")
+}
+
+/// Message threading for organized discussions (future feature)
+model MessageThread {
+  id          String    @id @default(uuid())
+  messageId   String    @unique // Root message of the thread
+  title       String?   // Optional thread title
+  isActive    Boolean   @default(true)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([messageId])
+  @@index([isActive, updatedAt])
+  @@map("message_threads")
+}
+
+/// Typing indicators for real-time chat
+model TypingIndicator {
+  id             String    @id @default(uuid())
+  conversationId String
+  userId         String
+  isTyping       Boolean   @default(true)
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Typing indicators expire after 10 seconds
+  expiresAt      DateTime  @default(dbgenerated("NOW() + INTERVAL '10 seconds'"))
+
+  @@unique([conversationId, userId])
+  @@index([conversationId, isTyping])
+  @@index([expiresAt]) // For cleanup
+  @@map("typing_indicators")
+}
+
+/// Conversation settings and preferences per user
+model ConversationSettings {
+  id             String   @id @default(uuid())
+  conversationId String
+  userId         String
+
+  // Notification settings
+  muteUntil      DateTime? // Mute notifications until this time
+  isMuted        Boolean   @default(false)
+
+  // Display settings
+  customName     String?   // Custom name for this conversation (user-specific)
+  isPinned       Boolean   @default(false)
+  isArchived     Boolean   @default(false)
+
+  // Privacy settings
+  isBlocked      Boolean   @default(false) // Block this conversation
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([conversationId, userId])
+  @@index([userId, isPinned])
+  @@index([userId, isArchived])
+  @@index([userId, isMuted])
+  @@map("conversation_settings")
+}
+
+// ============================================================
+// Winks System (Show Interest)
+// ============================================================
+
+/// Winks - Users showing interest to others
+model Wink {
+  id           String   @id @default(uuid())
+  fromUserId   String   // User who sent the wink
+  toUserId     String   // User who received the wink
+  isRead       Boolean  @default(false) // Track if recipient viewed the wink
+  readAt       DateTime?
+  createdAt    DateTime @default(now())
+
+  // One active wink per user pair
+  @@unique([fromUserId, toUserId])
+  @@index([toUserId, isRead, createdAt])
+  @@index([fromUserId, createdAt])
+  @@index([createdAt])
+  @@map("winks")
+}
+
+// ============================================================
+// Safety & Trust System (Ratings)
+// ============================================================
+
+/// User safety ratings
+model Rating {
+  id            String   @id @default(uuid())
+  ratedUserId   String   // User being rated
+  raterUserId   String   // User giving the rating
+  score         Int      // 1-5 stars
+  comment       String?  @db.Text
+  createdAt     DateTime @default(now())
+
+  // One rating per user pair (unidirectional)
+  @@unique([ratedUserId, raterUserId])
+  @@index([ratedUserId, createdAt])
+  @@index([raterUserId, createdAt])
+  @@map("ratings")
+}
+
+// DEPRECATED: Migrated to Crisp (historical data only)
+model AdminConversation {
+  id              String                      @id @default(uuid())
+  conversationId  String                      @unique
+  adminId         String?
+  userId          String
+  category        AdminConversationCategory
+  status          AdminConversationStatus     @default(OPEN)
+  priority        AdminConversationPriority   @default(MEDIUM)
+  createdAt       DateTime                    @default(now())
+  updatedAt       DateTime                    @updatedAt
+  resolvedAt      DateTime?
+
+  conversation    Conversation                @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([category, status])
+  @@index([adminId, status])
+  @@index([userId])
+  @@map("admin_conversations")
+}
+
+enum AdminConversationCategory {
+  SUPPORT
+  BUG_REPORT
+  SUGGESTION
+  BILLING
+  ACCOUNT
+  CONTENT
+  OTHER
+}
+
+enum AdminConversationStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_USER
+  RESOLVED
+  CLOSED
+}
+
+enum AdminConversationPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// ============================================================
+// Daily Message Quota Tracking (for unverified users)
+// ============================================================
+
+/// Tracks daily message count for unverified users
+model DailyMessageQuota {
+  id            String   @id @default(uuid())
+  userId        String
+  date          DateTime @db.Date  // Store only the date part
+  messageCount  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@index([userId, date])
+  @@index([date]) // For cleanup of old records
+  @@map("daily_message_quotas")
+}

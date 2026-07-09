@@ -1,0 +1,42 @@
+{
+  "recommendations": [
+    // Core development tools
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "ms-vscode.vscode-typescript-next",
+
+    // NestJS specific
+    // "formulahendry.auto-rename-tag",
+    // "bradlc.vscode-tailwindcss",
+    // "christian-kohler.path-intellisense",
+
+    // Git tools
+    // "eamodio.gitlens",
+    // "github.vscode-pull-request-github",
+
+    // Additional productivity tools
+    // "ms-vscode.vscode-json",
+    // "yzhang.markdown-all-in-one",
+    // "streetsidesoftware.code-spell-checker",
+    // "gruntfuggly.todo-tree",
+    // "aaron-bond.better-comments",
+    // "usernamehw.errorlens",
+
+    // Docker (for future containerization)
+    // "ms-azuretools.vscode-docker",
+
+    // REST client for API testing
+    // "humao.rest-client",
+
+    // Documentation
+    // "shd101wyy.markdown-preview-enhanced",
+
+    // Theme (optional but recommended)
+    // "pkief.material-icon-theme",
+    // "github.github-vscode-theme"
+  ],
+  "unwantedRecommendations": [
+    "ms-vscode.vscode-typescript",
+    "hookyqr.beautify"
+  ]
+}

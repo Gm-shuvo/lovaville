@@ -1,0 +1,151 @@
+name: Terraform plan (reusable)
+
+# Reusable (workflow_call) plan job — called by terraform.yml for both the PR
+# preview and the production plan. One job: fmt, then init/validate/plan for
+# every module in `inputs.modules`, with each plan appended to the run's step
+# summary. Optionally comments the plans on the PR (preview) and/or uploads
+# the saved plan files as an artifact for a later, manually dispatched apply
+# (production — see terraform-production-apply.yml).
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: 'Target environment (staging | production): selects the GitHub Environment, the state key and TF_VAR_github_environment'
+        required: true
+        type: string
+      comment-pr:
+        description: 'Post the plan output as one PR comment; a plan failure is surfaced there before the job fails'
+        required: false
+        type: boolean
+        default: false
+      upload-plan:
+        description: 'Upload the saved plan files as the tfplan-<environment> artifact'
+        required: false
+        type: boolean
+        default: false
+      modules:
+        description: 'Space-separated module list. The default is the source of truth — keep in sync with terraform-apply.yml'
+        required: false
+        type: string
+        default: 'stripe'
+
+jobs:
+  plan:
+    name: Plan (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        # Explicit bash => pipefail, so `terraform plan | tee` can't mask a failure.
+        shell: bash
+        working-directory: terraform
+    env:
+      TF_VERSION: '1.10.5'
+      TF_MODULES: ${{ inputs.modules }}
+      # State-bucket access + region (same AWS account for both environments).
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      # Environment-scoped values (resolved against the job's `environment:`).
+      STRIPE_API_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      TF_VAR_app_base_url: ${{ vars.APP_BASE_URL }}
+      # GitHub provider inputs (writes the resulting secrets into the env — github.tf).
+      # TF_GITHUB_TOKEN needs Actions-secrets write access; the default GITHUB_TOKEN can't.
+      TF_VAR_github_owner: ${{ github.repository_owner }}
+      TF_VAR_github_repository: ${{ github.event.repository.name }}
+      TF_VAR_github_token: ${{ secrets.TF_GITHUB_TOKEN }}
+      TF_VAR_github_environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform fmt (whole tree)
+        run: terraform fmt -check -recursive
+
+      - name: Terraform plan (all modules)
+        id: plan
+        # With comment-pr, a failure is surfaced in the PR comment first and the
+        # job is failed by the last step; otherwise fail here immediately.
+        continue-on-error: ${{ inputs.comment-pr }}
+        run: |
+          mkdir -p plans
+          for m in $TF_MODULES; do
+            echo "::group::$m"
+            (
+              cd "$m"
+              terraform init -input=false \
+                -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+                -backend-config="key=$m/${{ inputs.environment }}.tfstate" \
+                -backend-config="region=$AWS_REGION"
+              terraform validate -no-color
+              terraform plan -no-color -input=false -out=tfplan | tee plan.txt
+            )
+            cp "$m/tfplan" "plans/$m.tfplan"
+            {
+              echo "### Terraform Plan — ${{ inputs.environment }} / $m"
+              echo '```terraform'
+              cat "$m/plan.txt"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done
+
+      - name: Upload saved plans to S3
+        if: inputs.upload-plan
+        # Save the plans next to the state (same bucket: SSE + IAM + no public
+        # access), keyed by commit SHA, instead of a GitHub artifact. A saved
+        # plan embeds input variables and sensitive values in cleartext, so it
+        # must NOT be downloadable by everyone with Actions read; the state
+        # bucket is reachable only by AWS-credential holders. The apply workflow
+        # picks the latest object and reads this SHA back out of the key.
+        run: |
+          for m in $TF_MODULES; do
+            aws s3 cp "plans/$m.tfplan" \
+              "s3://${{ vars.TFSTATE_BUCKET }}/plans/${{ inputs.environment }}/${{ github.sha }}/$m.tfplan"
+          done
+
+      - name: Point at the manual apply workflow
+        if: inputs.upload-plan
+        run: |
+          {
+            echo '---'
+            echo "Review the plans above, then run the **Terraform production apply** workflow"
+            echo "(Actions → Terraform production apply → Run workflow, from \`main\`) to apply"
+            echo "the saved plan for commit \`${{ github.sha }}\` (leave the input blank to apply the latest)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment plan on PR
+        if: inputs.comment-pr
+        uses: actions/github-script@v7
+        env:
+          PLAN_OUTCOME: ${{ steps.plan.outcome }}
+          TF_ENVIRONMENT: ${{ inputs.environment }}
+        with:
+          script: |
+            const fs = require('fs');
+            const modules = (process.env.TF_MODULES || '').split(' ').filter(Boolean);
+            let body = `#### Terraform Plan — \`${process.env.TF_ENVIRONMENT}\` \`${process.env.PLAN_OUTCOME}\`\n\n`;
+            for (const m of modules) {
+              let text;
+              try {
+                text = fs.readFileSync(`terraform/${m}/plan.txt`, 'utf8');
+              } catch (e) {
+                text = '(no plan output for this module — see job logs)';
+              }
+              if (text.length > 60000) text = text.slice(0, 60000) + '\n... (truncated)';
+              body += `<details><summary>${m}</summary>\n\n\`\`\`terraform\n${text}\n\`\`\`\n</details>\n\n`;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+      - name: Fail if plan errored
+        if: inputs.comment-pr && steps.plan.outcome == 'failure'
+        run: exit 1

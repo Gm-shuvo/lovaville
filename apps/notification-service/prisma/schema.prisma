@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+  // Binary targets for cross-platform support:
+  // - native: Auto-detect current environment
+  // - darwin-arm64: Apple Silicon Macs (M1/M2/M3/M4)
+  // - darwin: Intel Macs
+  // - linux-musl-arm64-openssl-3.0.x: Docker Alpine Linux ARM64
+  // - linux-musl-openssl-3.0.x: Docker Alpine Linux x64
+  // - debian-openssl-3.0.x: Ubuntu/Debian Linux
+  // - windows: Windows
+  binaryTargets = ["native", "darwin-arm64", "darwin", "linux-musl-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  userId      String    // Recipient
+  type        NotificationType
+  title       String
+  message     String
+  data        Json?     // Additional context data
+  isRead      Boolean   @default(false)
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Optional: Link to entities that triggered notification
+  sourceUserId String?  // Who triggered this notification
+  sourceType   String?  // 'friend_request', 'follow', etc.
+  sourceId     String?  // ID of the source entity
+
+  @@index([userId, isRead, createdAt])
+  @@index([userId, type, createdAt])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  id            String  @id @default(uuid())
+  userId        String
+  type          NotificationType
+  emailEnabled  Boolean @default(true)
+  pushEnabled   Boolean @default(true)
+  socketEnabled Boolean @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, type])
+  @@map("notification_preferences")
+}
+
+enum NotificationType {
+  FRIEND_REQUEST_RECEIVED
+  FRIEND_REQUEST_ACCEPTED
+  FRIEND_REQUEST_DECLINED
+  NEW_FOLLOWER
+  PROFILE_VIEWED
+  WINK_RECEIVED
+  SYSTEM_ANNOUNCEMENT
+  SECURITY_ALERT
+
+  POST_LIKED
+  POST_COMMENTED
+  POST_SHARED
+  POST_QUOTED
+  COMMENT_LIKED
+  USER_TAGGED
+  USER_MENTIONED
+
+  POST_APPROVED
+  POST_REJECTED
+  POST_VISIBLE
+
+  BIO_PENDING_APPROVAL
+  BIO_APPROVED
+  BIO_REJECTED
+
+  PROFILE_REPORT_APPROVED
+  PROFILE_REPORT_REJECTED
+
+  PRIVATE_ALBUM_ACCESS_REQUESTED
+  PRIVATE_ALBUM_ACCESS_GRANTED
+  PRIVATE_ALBUM_ACCESS_REJECTED
+  PRIVATE_ALBUM_ACCESS_REVOKED
+
+  ADMIN_CONVERSATION_NEW_MESSAGE
+  ADMIN_CONVERSATION_STATUS_CHANGED
+  ADMIN_CONVERSATION_CREATED
+
+  IDENTITY_VERIFIED
+  IDENTITY_REJECTED
+  IDENTITY_REQUIRES_INPUT
+  IDENTITY_CANCELED
+}

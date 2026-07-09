@@ -1,0 +1,114 @@
+name: Terraform apply (reusable)
+
+# Reusable (workflow_call) apply job, in one of two modes:
+#
+#   plan-sha empty (staging)     -> fresh plan + apply, unattended, in one pass
+#                                   — merging the PR is the approval.
+#   plan-sha set (production)    -> download the saved plans that commit
+#                                   produced from S3 (plans/<env>/<sha>/) and
+#                                   apply those EXACT plan files, never
+#                                   re-derived ones. plan-sha is also the
+#                                   checkout ref, so the config tree matches the
+#                                   plan.
+#
+# Called by terraform.yml (staging) and terraform-production-apply.yml
+# (production).
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: 'Target environment (staging | production): selects the GitHub Environment, the state key and TF_VAR_github_environment'
+        required: true
+        type: string
+      modules:
+        description: 'Space-separated module list. The default is the source of truth — keep in sync with terraform-plan.yml'
+        required: false
+        type: string
+        default: 'stripe'
+      plan-sha:
+        description: 'Commit SHA whose saved plans to download from S3 (plans/<env>/<sha>/) and apply; also the checkout ref. Empty = plan and apply fresh, unattended'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  apply:
+    name: Apply (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: terraform
+    env:
+      TF_VERSION: '1.10.5'
+      TF_MODULES: ${{ inputs.modules }}
+      # State-bucket access + region (same AWS account for both environments).
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+      # Environment-scoped values (resolved against the job's `environment:`).
+      STRIPE_API_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      TF_VAR_app_base_url: ${{ vars.APP_BASE_URL }}
+      # GitHub provider inputs (writes the resulting secrets into the env — github.tf).
+      # TF_GITHUB_TOKEN needs Actions-secrets write access; the default GITHUB_TOKEN can't.
+      TF_VAR_github_owner: ${{ github.repository_owner }}
+      TF_VAR_github_repository: ${{ github.event.repository.name }}
+      TF_VAR_github_token: ${{ secrets.TF_GITHUB_TOKEN }}
+      TF_VAR_github_environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.plan-sha }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Terraform fmt (whole tree)
+        if: inputs.plan-sha == ''
+        run: terraform fmt -check -recursive
+
+      - name: Terraform plan + apply (all modules)
+        if: inputs.plan-sha == ''
+        run: |
+          for m in $TF_MODULES; do
+            echo "::group::$m"
+            (
+              cd "$m"
+              terraform init -input=false \
+                -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+                -backend-config="key=$m/${{ inputs.environment }}.tfstate" \
+                -backend-config="region=$AWS_REGION"
+              terraform validate -no-color
+              terraform plan -no-color -input=false -out=tfplan
+              terraform apply -input=false tfplan
+            )
+            echo "::endgroup::"
+          done
+
+      - name: Download saved plans from S3
+        if: inputs.plan-sha != ''
+        run: |
+          aws s3 cp --recursive \
+            "s3://${{ vars.TFSTATE_BUCKET }}/plans/${{ inputs.environment }}/${{ inputs.plan-sha }}/" \
+            plans/
+
+      - name: Terraform apply (saved plans)
+        if: inputs.plan-sha != ''
+        # Terraform refuses a stale saved plan: if state moved since the plan
+        # run, this fails instead of applying something unreviewed.
+        run: |
+          for m in $TF_MODULES; do
+            echo "::group::$m"
+            (
+              cd "$m"
+              terraform init -input=false \
+                -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+                -backend-config="key=$m/${{ inputs.environment }}.tfstate" \
+                -backend-config="region=$AWS_REGION"
+              terraform apply -input=false "../plans/$m.tfplan"
+            )
+            echo "::endgroup::"
+          done

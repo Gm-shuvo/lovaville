@@ -1,0 +1,25 @@
+{
+  "watch": ["apps/*/src/**/*.ts", "libs/*/src/**/*.ts", "apps/*/src/**/*.js", "libs/*/src/**/*.js"],
+  "ignore": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/*.test.js",
+    "**/*.spec.js",
+    "node_modules/",
+    "dist/",
+    "build/",
+    "coverage/",
+    "apps/*/node_modules/",
+    "libs/*/node_modules/",
+    "apps/user-service/src/generated/"
+  ],
+  "ext": "ts,js,json",
+  "exec": "nest start --watch",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "delay": 2000,
+  "verbose": true,
+  "signal": "SIGTERM",
+  "restartable": "rs"
+}

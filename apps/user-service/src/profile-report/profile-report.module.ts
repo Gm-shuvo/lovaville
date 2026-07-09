@@ -1,0 +1,34 @@
+import { MICROSERVICE_TOKENS } from '@app/microservices';
+import { Module } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { ClientsModule, Transport } from '@nestjs/microservices';
+import { PrismaService } from '../database/prisma.service';
+import { PaymentModule } from '../payment/payment.module';
+import { ProfileReportController } from './profile-report.controller';
+import { ProfileReportService } from './profile-report.service';
+
+@Module({
+  imports: [
+    PaymentModule,
+    ClientsModule.registerAsync([
+      {
+        name: MICROSERVICE_TOKENS.NOTIFICATION_SERVICE,
+        useFactory: (configService: ConfigService) => ({
+          transport: Transport.TCP,
+          options: {
+            host: configService.get<string>(
+              'NOTIFICATION_SERVICE_HOST',
+              'localhost',
+            ),
+            port: configService.get<number>('NOTIFICATION_SERVICE_PORT', 3008),
+          },
+        }),
+        inject: [ConfigService],
+      },
+    ]),
+  ],
+  controllers: [ProfileReportController],
+  providers: [ProfileReportService, PrismaService],
+  exports: [ProfileReportService],
+})
+export class ProfileReportModule {}

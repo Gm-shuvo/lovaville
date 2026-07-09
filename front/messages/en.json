@@ -1,0 +1,2410 @@
+{
+  "auth": {
+    "branding": {
+      "title": "Lovaville",
+      "subtitle": "Desire, fun, and safety.",
+      "mobileSubtitle": "Your secure libertine space"
+    },
+    "features": {
+      "security": {
+        "title": "Anti-abuse technology",
+        "description": "by moderering"
+      },
+      "freedom": {
+        "title": "Secrets & Photos Protection",
+        "description": "Dating, exploration, libertine lifestyle: do what you love"
+      },
+      "respect": {
+        "title": "Respect & Consent",
+        "description": "Zero tolerance: harassment, racism, and fake profiles banned"
+      }
+    },
+    "tabs": {
+      "login": "Sign In",
+      "register": "Sign Up"
+    },
+    "headers": {
+      "welcomeBack": "Welcome",
+      "getStarted": "Get Started",
+      "loginSubtitle": "Sign in to your account to continue your journey",
+      "registerSubtitle": "Create your account to start exploring"
+    },
+    "login": {
+      "email": "Email",
+      "emailPlaceholder": "Enter your email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "rememberMe": "Remember me",
+      "submit": "Sign In",
+      "signingIn": "Signing in..."
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "description": "Enter your email address and we'll send you a link to reset your password.",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email",
+      "submit": "Send Reset Link",
+      "sending": "Sending...",
+      "successMessage": "If this email address exists in our system, you will receive a reset link.",
+      "backToLogin": "Back to login",
+      "error": "An error occurred while sending the email"
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "description": "Enter your new password below.",
+      "newPassword": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your new password",
+      "submit": "Reset Password",
+      "resetting": "Resetting...",
+      "error": "An error occurred while resetting the password"
+    },
+    "register": {
+      "personalInfo": "Personal Information",
+      "securityInfo": "Security Information",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "fullNameDescription": "Your full name will not be visible to other users but helps prevent identity theft",
+      "nickname": "Nickname / Username",
+      "nicknamePlaceholder": "Enter your nickname",
+      "nicknameDescription": "This is the name that will be displayed on the app",
+      "email": "Email",
+      "emailPlaceholder": "Enter your email",
+      "dateOfBirth": "Date of Birth",
+      "dateOfBirthLabel": "Date of Birth * (18+ only)",
+      "phoneNumber": "Phone Number",
+      "phoneNumberOptional": "(optional)",
+      "phoneNumberPlaceholder": "+1 (555) 123-4567",
+      "password": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "termsPrefix": "I agree to the",
+      "termsService": "Terms of Service",
+      "termsAnd": "and",
+      "privacyPolicy": "Privacy Policy",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "passwordStrength": "Password strength:",
+      "passwordMeetsRequirements": "Password meets all requirements",
+      "strength": {
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      }
+    },
+    "footer": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy",
+      "manageCookies": "Manage my cookies",
+      "createdBy": "Created and moderated by",
+      "copyright": "© {year} Lovaville. All rights reserved"
+    }
+  },
+  "common": {
+    "search": "Search people...",
+    "searching": "Searching...",
+    "noResults": "No users found",
+    "searchAll": "Search all results",
+    "seeAllResults": "See all results for \"{query}\"",
+    "loading": "Loading...",
+    "initializing": "Initializing...",
+    "redirecting": "Redirecting...",
+    "error": "An error occurred",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close"
+  },
+  "navigation": {
+    "home": "Home",
+    "profile": "Profile",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "settings": "Settings"
+  },
+  "profileSetup": {
+    "header": {
+      "title": "Complete Your Profile",
+      "logoutTooltip": "Logout and continue later",
+      "welcomeMessage": "Welcome to Lovaville, {nickname}! Let's set up your profile to help you connect with amazing people."
+    },
+    "progress": {
+      "step": "Step {current} of {total}",
+      "complete": "{percent}% Complete"
+    },
+    "errors": {
+      "createFailed": "Failed to create profile. Please try again."
+    },
+    "navigation": {
+      "previous": "Previous",
+      "nextStep": "Next Step",
+      "completeProfile": "Complete Profile",
+      "creatingProfile": "Creating Profile..."
+    },
+    "step1": {
+      "title": "Tell Us About Yourself",
+      "description": "Share a bit about yourself to help others get to know you.",
+      "bio": {
+        "label": "Your Bio",
+        "placeholder": "Tell everyone about yourself... What do you love? What are your interests? What makes you unique?",
+        "description": "Share your interests, hobbies, or what you're looking for on Lovaville. Minimum 10 characters."
+      }
+    },
+    "step2": {
+      "title": "Location & Photos",
+      "description": "Add your location and profile photos to personalize your profile.",
+      "location": {
+        "label": "Location",
+        "placeholder": "Search for your city...",
+        "description": "This helps connect you with people nearby and travelers in your area.",
+        "noResults": "No city found. Try a different search.",
+        "searching": "Searching cities..."
+      },
+      "profilePhoto": {
+        "label": "Profile Photo",
+        "urlPlaceholder": "Or paste image URL (optional)",
+        "description": "Upload or provide a URL for your profile picture"
+      },
+      "coverBanner": {
+        "label": "Cover Banner",
+        "description": "Choose a banner from our collection"
+      }
+    },
+    "step3": {
+      "title": "Your Identity",
+      "description": "Help others understand who you are and who you're attracted to.",
+      "genderIdentity": {
+        "label": "Gender Identity",
+        "placeholder": "Select your gender identity",
+        "description": "How do you identify your gender?",
+        "options": {
+          "man": "Man",
+          "woman": "Woman",
+          "transMan": "Trans man",
+          "transWoman": "Trans woman",
+          "nonBinary": "Non-binary",
+          "genderfluid": "Genderfluid",
+          "agender": "Agender",
+          "genderqueer": "Genderqueer",
+          "trav": "Trav (Male Cross-Dresser)"
+        }
+      },
+      "sexualOrientation": {
+        "label": "Sexual Orientation",
+        "placeholder": "Select your sexual orientation",
+        "description": "Who are you attracted to?",
+        "options": {
+          "straight": "Straight",
+          "gay": "Gay",
+          "lesbian": "Lesbian",
+          "bisexual": "Bisexual",
+          "pansexual": "Pansexual",
+          "queer": "Queer",
+          "demisexual": "Demisexual",
+          "asexual": "Asexual"
+        }
+      },
+      "relationshipStatus": {
+        "label": "Relationship Status",
+        "placeholder": "Select your relationship status",
+        "description": "What's your current relationship status?",
+        "options": {
+          "single": "Single",
+          "coupleMarried": "Couple / Married",
+          "openRelationship": "Open Relationship",
+          "polyamorous": "Polyamorous"
+        }
+      }
+    },
+    "step4": {
+      "title": "What You're Looking For",
+      "description": "Let others know what kind of connections you're seeking. You can select multiple options.",
+      "lookingFor": {
+        "label": "What are you looking for?",
+        "description": "Select all that apply to help others understand your intentions.",
+        "options": {
+          "dontKnow": "🤷 I don't know - exploring",
+          "loverLongTerm": "💕 A Lover / Long-Term Relationship",
+          "exploring": "🔍 Exploring Options",
+          "oneNight": "🌙 One Night Stand (ONS)",
+          "swingers": "🔄 Swingers",
+          "adventure": "🏔️ Adventure Partners",
+          "hobby": "🎨 Activity / Hobby Partners",
+          "casualDating": "☕ Casual Dating",
+          "friends": "👫 Friends",
+          "friendsBenefits": "😉 Friends with Benefits",
+          "kinky": "🔗 Kinky Games / BDSM",
+          "networking": "🤝 Networking",
+          "openRelationship": "💕 Open Relationship",
+          "polyamorous": "💖 Polyamorous Connections",
+          "socialEvents": "🎉 Social Events",
+          "travel": "✈️ Travel Companions",
+          "preferNotSay": "🤐 Prefer Not to Say"
+        }
+      },
+      "libido": {
+        "label": "Libido Level",
+        "placeholder": "Select your libido level",
+        "description": "This helps match you with people who have similar energy levels.",
+        "options": {
+          "asexual": {
+            "title": "Asexual – Human",
+            "description": "\"Not my thing.\""
+          },
+          "veryLow": {
+            "title": "Very Low Libido – Panda",
+            "description": "\"Once in a blue moon.\""
+          },
+          "low": {
+            "title": "Low Libido – Sloth",
+            "description": "\"Slowly and infrequently.\""
+          },
+          "mild": {
+            "title": "Mild Libido – Barn Owl",
+            "description": "\"Monogamous and seasonal.\""
+          },
+          "moderate": {
+            "title": "Moderate Libido – Goat",
+            "description": "\"Seasonal but active.\""
+          },
+          "high": {
+            "title": "High Libido – White-tailed Deer",
+            "description": "\"All in during the season.\""
+          },
+          "veryHigh": {
+            "title": "Very High Libido – Bottlenose Dolphin",
+            "description": "\"ALL THE TIME\""
+          },
+          "deathDrive": {
+            "title": "Death-Drive Libido – Antechinus",
+            "description": "\"Go out with a bang — literally.\""
+          }
+        }
+      }
+    },
+    "step5": {
+      "title": "Privacy Settings",
+      "description": "Choose how you want to interact with the Lovaville community.",
+      "allowMessagesFrom": {
+        "label": "Who Can Message You",
+        "placeholder": "Select...",
+        "searchPlaceholder": "Search...",
+        "noResults": "No results.",
+        "options": {
+          "everyone": {
+            "title": "Everyone",
+            "description": "All users"
+          },
+          "men": {
+            "title": "Men",
+            "description": "Cisgender men"
+          },
+          "women": {
+            "title": "Women",
+            "description": "Cisgender women"
+          },
+          "transMen": {
+            "title": "Trans Men",
+            "description": "Transgender men"
+          },
+          "transWomen": {
+            "title": "Trans Women",
+            "description": "Transgender women"
+          },
+          "nonBinary": {
+            "title": "Non-Binary",
+            "description": "Non-binary people"
+          },
+          "genderfluid": {
+            "title": "Genderfluid",
+            "description": "Genderfluid people"
+          },
+          "agender": {
+            "title": "Agender",
+            "description": "Agender people"
+          },
+          "genderqueer": {
+            "title": "Genderqueer",
+            "description": "Genderqueer people"
+          },
+          "trav": {
+            "title": "Trav/Cross-Dresser",
+            "description": "Male cross-dressers"
+          },
+          "none": {
+            "title": "Nobody",
+            "description": "Block all messages"
+          }
+        }
+      },
+      "additionalPrivacy": {
+        "label": "Additional Privacy Options",
+        "showLocation": {
+          "label": "Show Location",
+          "description": "Display your location on your profile"
+        },
+        "showAge": {
+          "label": "Show Age",
+          "description": "Display your age on your profile"
+        },
+        "searchable": {
+          "label": "Searchable Profile",
+          "description": "Allow others to find you in search results"
+        },
+        "showOnlineStatus": {
+          "label": "Show Online Status",
+          "description": "Let others see when you're online"
+        }
+      },
+      "profileDisplay": {
+        "label": "Profile Information Display",
+        "description": "Choose what personal information to display on your profile",
+        "showGenderIdentity": {
+          "label": "Show Gender Identity",
+          "description": "Display your gender identity on your profile"
+        },
+        "showSexualOrientation": {
+          "label": "Show Sexual Orientation",
+          "description": "Display your sexual orientation on your profile"
+        },
+        "showRelationshipStatus": {
+          "label": "Show Relationship Status",
+          "description": "Display your relationship status on your profile"
+        },
+        "showLookingFor": {
+          "label": "Show What You're Looking For",
+          "description": "Display your relationship goals and interests"
+        },
+        "showLibidoLevel": {
+          "label": "Show Libido Level",
+          "description": "Display your libido level"
+        }
+      }
+    }
+  },
+  "emailVerificationBanner": {
+    "title": "Verify your email",
+    "message": "A verification email has been sent to {email}. Click the link to activate your account.",
+    "resendSuccess": "✓ Email resent successfully! Check your inbox.",
+    "resend": "Resend",
+    "sending": "Sending..."
+  },
+  "accountBlocked": {
+    "title": "Account Access Restricted",
+    "description": "Your account has been restricted and you cannot access the platform at this time.",
+    "status": {
+      "title": "Account Status: Restricted",
+      "message": "Your account has been blocked, suspended, or deleted. This may be due to:",
+      "reasons": {
+        "guidelines": "Violation of community guidelines",
+        "suspicious": "Suspicious account activity",
+        "verification": "Failure to complete identity verification",
+        "admin": "Administrative decision"
+      }
+    },
+    "nextSteps": {
+      "title": "What can you do?",
+      "contactSupport": {
+        "title": "Contact Support",
+        "description": "If you believe this is an error, please contact our support team for assistance."
+      }
+    },
+    "actions": {
+      "contactSupport": "Contact Support",
+      "backToLogin": "Back to Login"
+    },
+    "support": {
+      "email": "Support Email: contact@moderering.com"
+    }
+  },
+  "unauthorized": {
+    "title": "Access Denied",
+    "description": "You don't have permission to access this resource",
+    "attemptedAccess": "You attempted to access {from}",
+    "authenticated": {
+      "yourAccount": "Your account:",
+      "yourRoles": "Your roles:",
+      "noRoles": "No roles assigned",
+      "requiredRoles": "Required roles:"
+    },
+    "notAuthenticated": {
+      "message": "You need to be logged in to access this resource."
+    },
+    "actions": {
+      "goBack": "Go Back",
+      "goToDashboard": "Go to Dashboard",
+      "switchAccount": "Switch account",
+      "signIn": "Sign In",
+      "goHome": "Go Home"
+    },
+    "redirect": "Redirecting automatically in 10 seconds...",
+    "help": {
+      "title": "💡 Need Help?",
+      "message": "If you believe you should have access to this resource, please:",
+      "steps": {
+        "contactAdmin": "Contact your system administrator",
+        "checkPermissions": "Check if your account has the correct permissions",
+        "tryAgain": "Try refreshing the page or logging in again"
+      }
+    },
+    "loading": "Loading..."
+  },
+  "cookieConsent": {
+    "compact": {
+      "message": "We use cookies to improve your experience. Essential cookies are necessary for the site to function.",
+      "accept": "Accept",
+      "reject": "Reject",
+      "options": "Options"
+    },
+    "detailed": {
+      "title": "Cookie Management",
+      "subtitle": "We respect your privacy",
+      "closeLabel": "Reject all and close",
+      "categories": {
+        "essential": {
+          "title": "Essential cookies",
+          "badge": "Always active",
+          "description": "Necessary for the site to function (authentication, security, sessions). These cookies cannot be disabled.",
+          "toggleLabel": "Essential cookies (always active)"
+        },
+        "analytics": {
+          "title": "Analytics cookies",
+          "description": "Allow us to measure audience and improve our services via Google Analytics. No personal data is shared.",
+          "toggleLabel": "Enable/disable analytics cookies"
+        },
+        "marketing": {
+          "title": "Marketing cookies",
+          "description": "Used for targeted advertising and conversion tracking. Currently not used on this site.",
+          "toggleLabel": "Enable/disable marketing cookies"
+        }
+      },
+      "actions": {
+        "savePreferences": "Save my choices",
+        "back": "Back"
+      },
+      "footer": {
+        "moreInfo": "For more information, see our",
+        "cookiePolicy": "cookie policy",
+        "and": "and our",
+        "privacyPolicy": "privacy policy"
+      }
+    }
+  },
+  "cookiePreferences": {
+    "metadata": {
+      "title": "Cookie Preferences",
+      "description": "Manage your cookie and privacy preferences on Lovaville. Control essential, analytics and marketing cookies according to your needs."
+    },
+    "backToHome": "Back to home",
+    "title": "Cookie preferences",
+    "subtitle": "Manage your cookie and privacy preferences",
+    "successAlert": "Your preferences have been saved successfully!",
+    "infoNoPreferences": "No preferences saved",
+    "infoLastModified": "Last modified: {date}",
+    "infoPreferencesReset": "Preferences reset",
+    "categories": {
+      "essential": {
+        "title": "Essential cookies",
+        "badge": "Always active",
+        "description": "These cookies are strictly necessary for the site to function. They enable authentication, security and session management.",
+        "toggleLabel": "Essential cookies (always active)",
+        "cookies": {
+          "refreshToken": "refreshToken - Secure authentication token (HTTP-only)",
+          "authStore": "auth-store - User session state",
+          "stripe": "__stripe_mid, __stripe_sid - Stripe fraud prevention (secure payments)",
+          "duration": "Duration - Session or up to 2 years"
+        }
+      },
+      "analytics": {
+        "title": "Analytics cookies",
+        "description": "These cookies help us understand how you use our site to improve your experience. We use Google Analytics with IP address anonymization.",
+        "toggleLabel": "Enable/disable analytics cookies",
+        "cookies": {
+          "ga": "_ga - Unique Google Analytics identifier",
+          "gid": "_gid - Google Analytics session identifier",
+          "gat": "_gat - Request rate limiting",
+          "duration": "Duration - Up to 2 years (_ga), 24 hours (_gid)",
+          "ipAnonymization": "IP Anonymization - Enabled by default (GDPR)"
+        }
+      },
+      "marketing": {
+        "title": "Marketing cookies",
+        "description": "These cookies are used to display targeted advertisements and measure the effectiveness of our campaigns. We currently do not use marketing cookies.",
+        "toggleLabel": "Enable/disable marketing cookies",
+        "noCookies": "No marketing cookies are currently used on this site."
+      }
+    },
+    "actions": {
+      "savePreferences": "Save my preferences",
+      "acceptAll": "Accept all",
+      "rejectAll": "Reject all",
+      "reset": "Reset all preferences"
+    },
+    "confirmReset": "Are you sure you want to reset all your preferences?",
+    "footer": {
+      "moreInfo": "For more information, see our",
+      "cookiePolicy": "cookie policy",
+      "and": "and our",
+      "privacyPolicy": "privacy policy"
+    }
+  },
+  "feed": {
+    "title": "Your Feed",
+    "refresh": "Refresh",
+    "tabs": {
+      "global": "Global",
+      "connections": "Connections"
+    },
+    "error": {
+      "title": "Unable to load feed",
+      "message": "There was an error loading your feed. Please try again.",
+      "tryAgain": "Try Again"
+    },
+    "empty": {
+      "global": {
+        "title": "Discover Amazing Content",
+        "message": "Your global feed is waiting! Public posts from the community will appear here. Start by creating your first post or connecting with interesting people."
+      },
+      "connections": {
+        "title": "Connect with People You Care About",
+        "message": "Your connections feed is empty. Start connecting with lovariños, family, or interesting people to see their posts appear here."
+      }
+    },
+    "actions": {
+      "loadMore": "Load More Posts",
+      "findPeople": "Find People",
+      "createPost": "Create Post"
+    }
+  },
+  "postComposer": {
+    "placeholder": "What's on your mind?",
+    "visibility": {
+      "global": {
+        "label": "Global",
+        "description": "Anyone can see this post"
+      },
+      "connections": {
+        "label": "Connections",
+        "description": "Only your connections can see this"
+      },
+      "public": {
+        "label": "Public",
+        "description": "Anyone can see this post"
+      },
+      "followers": {
+        "label": "Followers",
+        "description": "Only your followers can see this"
+      },
+      "friends": {
+        "label": "Lovariños",
+        "description": "Only your lovariños can see this"
+      },
+      "private": {
+        "label": "Only me",
+        "description": "Only you can see this post"
+      }
+    },
+    "preview": "Preview",
+    "media": {
+      "uploading": "Uploading media...",
+      "unsupportedFile": "File \"{fileName}\" is not supported. Please use JPEG, PNG, GIF, WebP images or MP4, MPEG, QuickTime, WebM videos.",
+      "fileTooLarge": "File \"{fileName}\" is too large. {type} must be smaller than {limit}.",
+      "images": "Images",
+      "videos": "Videos"
+    },
+    "tagPeoplePlaceholder": "Tag people in this post...",
+    "characterCount": {
+      "current": "{count}/8000",
+      "remaining": "{count} left"
+    },
+    "buttons": {
+      "photo": "Photo",
+      "tag": "Tag",
+      "travel": "Travel",
+      "comingSoon": "Coming soon",
+      "post": "Post",
+      "posting": "Posting",
+      "uploading": "Uploading",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "submitted": {
+        "title": "Post Submitted",
+        "description": "Your post is awaiting admin approval before becoming visible."
+      },
+      "limitReached": {
+        "title": "Daily Posting Limit Reached"
+      },
+      "reviewFailed": {
+        "title": "Post Review Failed",
+        "description": "Your post could not be reviewed at this time. Please try again with different content.",
+        "guidelines": "Guidelines"
+      },
+      "createFailed": {
+        "title": "Failed to Create Post",
+        "description": "There was a technical issue. Please try again."
+      }
+    }
+  },
+  "postCard": {
+    "confirmDelete": "Are you sure you want to delete this post?",
+    "edited": "edited",
+    "time": {
+      "justNow": "Just now",
+      "minutes": "{count}m",
+      "hours": "{count}h",
+      "days": "{count}d"
+    },
+    "visibility": {
+      "public": "public",
+      "followers": "followers",
+      "friends": "lovariños",
+      "private": "only me"
+    },
+    "actions": {
+      "deletePost": "Delete Post",
+      "copyLink": "Copy Link"
+    },
+    "share": {
+      "reshared": "Reshared a post",
+      "quoted": "Quoted a post",
+      "originalBy": "Original post by",
+      "unavailable": "This post is no longer available",
+      "unknown": "Unknown"
+    },
+    "engagement": {
+      "comments": "Comments",
+      "shares": "Shares"
+    },
+    "reactions": {
+      "liked": "Liked",
+      "like": "Like",
+      "love": "love",
+      "haha": "haha",
+      "wow": "wow",
+      "sad": "sad",
+      "angry": "angry"
+    },
+    "buttons": {
+      "comment": "Comment",
+      "share": "Share"
+    }
+  },
+  "commentSection": {
+    "confirmDelete": "Are you sure you want to delete this comment?",
+    "time": {
+      "justNow": "Just now",
+      "minutes": "{count}m",
+      "hours": "{count}h",
+      "days": "{count}d"
+    },
+    "actions": {
+      "delete": "Delete",
+      "liked": "Liked",
+      "like": "Like",
+      "reply": "Reply",
+      "view": "View",
+      "hide": "Hide",
+      "loadingReplies": "Loading replies..."
+    },
+    "replies": {
+      "single": "reply",
+      "multiple": "replies",
+      "viewCount": "{action} {count} {unit}",
+      "replyingTo": "Replying to comment"
+    },
+    "input": {
+      "placeholder": "Share your thoughts...",
+      "placeholderReply": "Write a thoughtful reply...",
+      "characterCount": "{count}/5000",
+      "hint": "Press Enter to post, Shift+Enter for new line"
+    },
+    "empty": "No comments yet. Be the first to comment!"
+  },
+  "shareDialog": {
+    "title": "Share Post",
+    "reshare": {
+      "title": "Reshare",
+      "description": "Share this post with your followers"
+    },
+    "quote": {
+      "title": "Quote Post",
+      "description": "Add your thoughts to this post",
+      "placeholder": "What do you think about this?",
+      "characterCount": "{count}/5000",
+      "button": "Quote Post",
+      "posting": "Posting..."
+    },
+    "copyLink": {
+      "title": "Copy Link",
+      "description": "Copy link to this post"
+    },
+    "cancel": "Cancel"
+  },
+  "tagApprovalBanner": {
+    "title": "Tag Approval Required",
+    "message": "You have been tagged in this post. Do you approve being tagged?",
+    "approve": "Approve Tag",
+    "decline": "Decline Tag"
+  },
+  "messaging": {
+    "header": {
+      "title": "Messages",
+      "newConversation": "New conversation",
+      "viewAll": "View all",
+      "viewAllConversations": "View all conversations"
+    },
+    "search": {
+      "placeholder": "Search conversations...",
+      "userPlaceholder": "Search for users...",
+      "groupPlaceholder": "Search for users to add...",
+      "hint": "Type at least 2 characters to search"
+    },
+    "empty": {
+      "noConversations": "No conversations yet",
+      "noConversationsSearch": "No conversations found",
+      "startConversation": "Start a conversation",
+      "startMessaging": "Start messaging",
+      "startMessagingDesc": "Start messaging with friends and groups",
+      "selectConversation": "Select a conversation",
+      "selectConversationDesc": "Choose a conversation from the sidebar to start messaging",
+      "noMessages": "No messages yet",
+      "noMessagesDesc": "Start the conversation with a message below",
+      "startConversationWith": "Start the conversation",
+      "sendMessageTo": "Send a message to {name} to get started",
+      "noUsersFound": "No users found",
+      "noLastMessage": "No messages yet"
+    },
+    "conversation": {
+      "unnamedGroup": "Unnamed Group",
+      "members": "{count} members",
+      "member": "{count} member",
+      "directConversation": "Direct conversation",
+      "directMessage": "Direct Message",
+      "fallbackUser": "User {id}...",
+      "fallbackConversation": "Conversation {id}...",
+      "unknownUser": "Unknown User",
+      "unknown": "Unknown"
+    },
+    "time": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "justNow": "Just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "daysAgo": "{count}d ago",
+      "lastSeen": "Last seen {time}",
+      "at": "at {time}"
+    },
+    "status": {
+      "typing": "typing...",
+      "typingIndicator": "Typing",
+      "active": "Active",
+      "activeNow": "Active now",
+      "idle": "Idle",
+      "away": "Away",
+      "offline": "Offline",
+      "unknown": "Unknown"
+    },
+    "composer": {
+      "placeholder": "Type a message...",
+      "placeholderTo": "Message {name}...",
+      "attachFile": "Attach file",
+      "attachImage": "Attach image",
+      "attachVideo": "Attach video",
+      "addEmoji": "Add emoji",
+      "sendMessage": "Send message"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "download": "Download",
+      "moreOptions": "More options",
+      "cancel": "Cancel",
+      "save": "Save Changes",
+      "saving": "Saving...",
+      "noChanges": "No Changes",
+      "loadMore": "Load older messages",
+      "loading": "Loading...",
+      "loadingMore": "Loading more messages...",
+      "loadingOlder": "Loading older messages...",
+      "scrollToLoad": "Scroll up to load more messages"
+    },
+    "message": {
+      "edited": "(edited)",
+      "audioNotSupported": "Your browser does not support the audio element."
+    },
+    "newConversation": {
+      "title": "New Conversation",
+      "description": "Start a new direct message or create a group chat",
+      "directTab": "Direct Message",
+      "directTabShort": "Direct",
+      "groupTab": "Group Chat",
+      "groupTabShort": "Group",
+      "groupName": "Group name",
+      "groupDescription": "Group description (optional)",
+      "selected": "Selected ({count})",
+      "createGroup": "Create Group ({count} members)",
+      "createGroupSingle": "Create Group (1 member)"
+    },
+    "editMessage": {
+      "title": "Edit Message",
+      "placeholder": "Edit your message...",
+      "hint": "Press Enter to save, Escape to cancel"
+    },
+    "emoji": {
+      "search": "Search emojis...",
+      "close": "Close emoji picker",
+      "recentlyUsed": "Recently Used",
+      "smileys": "Smileys & People",
+      "animals": "Animals & Nature",
+      "food": "Food & Drink",
+      "activities": "Activities",
+      "objects": "Objects",
+      "symbols": "Symbols",
+      "flags": "Flags"
+    },
+    "media": {
+      "uploading": "Uploading...",
+      "bytes": "Bytes",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    },
+    "button": {
+      "message": "Message"
+    },
+    "errors": {
+      "friendshipRequired": "You must be friends to send messages",
+      "cannotSendToSelf": "Cannot send message to yourself",
+      "userDoesNotAcceptMessages": "User does not accept messages",
+      "userProfileNotFound": "User profile not found",
+      "genderIdentityRestriction": "This user only accepts messages from specific gender identities",
+      "incompleteProfile": "Unable to verify gender identity. Please complete your profile.",
+      "permissionVerificationFailed": "Unable to verify message permissions",
+      "createConversationFailed": "Failed to create conversation",
+      "dailyLimitReached": "Daily limit reached (5 messages/day). Verify your identity to send unlimited messages!",
+      "sendMessageFailed": "Failed to send message",
+      "editMessageFailed": "Failed to edit message",
+      "deleteMessageFailed": "Failed to delete message",
+      "reactToMessageFailed": "Failed to react to message",
+      "removeReactionFailed": "Failed to remove reaction",
+      "addMembersFailed": "Failed to add members",
+      "removeMemberFailed": "Failed to remove member",
+      "leaveConversationFailed": "Failed to leave conversation"
+    }
+  },
+  "requireEmailVerified": {
+    "title": "Verify your email",
+    "description": "You must verify your email address before continuing",
+    "emailSentTo": "A verification email has been sent to:",
+    "instructions": "Click the link in the email to activate your account. The link expires in 15 minutes.",
+    "resendSuccess": "✓ Email resent successfully! Check your inbox.",
+    "errorEmailNotFound": "Email not found. Please login again.",
+    "actions": {
+      "resendEmail": "Resend verification email",
+      "sending": "Sending...",
+      "backToDashboard": "Back to dashboard"
+    },
+    "helpText": "Can't find the email? Check your spam folder or contact support."
+  },
+  "profile": {
+    "header": {
+      "viewFullSize": "View full size",
+      "changeCoverPhoto": "Change cover photo",
+      "clickToAddCover": "Click to add cover photo",
+      "noCoverPhoto": "No cover photo",
+      "addPhoto": "Add Photo",
+      "yearsOld": "{age} years old",
+      "message": "Message",
+      "sendWink": "Wink",
+      "winkSent": "Wink Sent"
+    },
+    "about": {
+      "title": "About",
+      "pendingApproval": "Pending approval",
+      "hiddenUntilVerified": "Hidden until verified"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "publicProfile": "Public Profile",
+      "privateProfile": "Private Profile",
+      "privateDescription": "This user's profile is private. You need to be friends to see their content.",
+      "discoverableInSearch": "Discoverable in search",
+      "hiddenFromSearch": "Hidden from search"
+    },
+    "identity": {
+      "title": "Identity",
+      "genderIdentity": "Gender Identity",
+      "sexualOrientation": "Sexual Orientation",
+      "gender": "Gender",
+      "libidoLevel": "Libido Level"
+    },
+    "lookingFor": {
+      "title": "Looking For"
+    },
+    "relationshipStatus": {
+      "with": "with"
+    },
+    "verification": {
+      "verifiedTooltip": "Identity verified",
+      "unverifiedTooltip": "Identity not verified",
+      "verified": {
+        "title": "Identity Verified",
+        "description": "Your identity has been successfully verified",
+        "message": "You've earned the blue verified badge and identity verification benefits."
+      },
+      "unverified": {
+        "title": "Identity Verification",
+        "subtitle": "Get the blue verified badge",
+        "benefits": {
+          "title": "Verification benefits:",
+          "badge": "Blue verified badge on your profile",
+          "safety": "Build trust in the community",
+          "unlimited": "Unlimited messaging (no daily restrictions)"
+        },
+        "process": {
+          "title": "How it works?",
+          "step1": "Scan your ID (identity card, passport, or driver's license)",
+          "step2": "Take a selfie to verify authenticity",
+          "step3": "Age verification (18+) is automatically performed",
+          "step4": "Receive your verified badge in seconds"
+        },
+        "button": {
+          "start": "Verify My Identity",
+          "loading": "Redirecting..."
+        },
+        "securityNote": "Secured by Stripe Identity. Your documents are never shared.",
+        "deadline": {
+          "weekReminder": "You have one week to get verified",
+          "normal": "Verify within 7 days",
+          "daysLeft": "{days} days remaining",
+          "warning": "⚠️ Only {days} days left",
+          "critical": "🚨 Last day!",
+          "expired": "🚨 Urgent verification"
+        }
+      },
+      "errorStarting": "Unable to start verification. Please try again.",
+      "processing": {
+        "message": "Your verification is being processed. You will receive confirmation shortly."
+      },
+      "result": {
+        "loading": {
+          "title": "Verification in Progress...",
+          "message": "We're verifying your identity. This will only take a moment."
+        },
+        "success": {
+          "title": "Verification Successful!",
+          "subtitle": "Your identity has been verified",
+          "benefits": {
+            "title": "You now have access to:",
+            "badge": "Blue verified badge on your profile",
+            "trust": "Increased trust from other members",
+            "unlimited": "Unlimited messaging without restrictions"
+          },
+          "profileButton": "View My Profile"
+        },
+        "processing": {
+          "title": "Verification Processing",
+          "subtitle": "Additional information required",
+          "message": "Your verification is being processed. We'll notify you once it's complete.",
+          "profileButton": "Back to Profile"
+        },
+        "failed": {
+          "title": "Verification Failed",
+          "subtitle": "We couldn't verify your identity",
+          "message": "Verification couldn't be completed. Please try again with a valid document.",
+          "help": "Make sure your document is readable and your selfie matches your ID photo.",
+          "tryAgainButton": "Try Verification Again"
+        },
+        "error": {
+          "title": "Verification Error",
+          "subtitle": "An error occurred",
+          "message": "We couldn't load your verification status. Please try again.",
+          "backButton": "Go Back",
+          "profileButton": "View Profile"
+        }
+      }
+    },
+    "tabs": {
+      "posts": "Posts",
+      "photos": "Photos",
+      "connections": "Connections",
+      "safety": "Vouch",
+      "events": "Events"
+    },
+    "posts": {
+      "title": "Posts",
+      "privatePosts": "Private Posts",
+      "privateDescription": "This user's posts are private. You need to be lovariños to see their content.",
+      "failedToLoad": "Failed to load posts",
+      "failedDescription": "There was an error loading the posts. Please try again.",
+      "tryAgain": "Try Again",
+      "noPosts": "No posts yet",
+      "youHaventPosted": "You haven't posted anything yet",
+      "shareFirstPost": "Share your first post to get started!",
+      "userHasNoPosts": "This user hasn't shared any posts yet.",
+      "seeMorePosts": "See More Posts",
+      "seenAllPosts": "You've seen all posts",
+      "postCount": "{count} post",
+      "postCount_other": "{count} posts",
+      "loadingPosts": "Loading posts..."
+    },
+    "photos": {
+      "title": "Photos",
+      "publicAlbum": "Public Album ({count})",
+      "privateAlbum": "Private Album ({count})",
+      "noPhotos": "No photos yet",
+      "uploadFirstPhoto": "Upload your first photo to get started!",
+      "userHasNoPhotos": "This user has no photos yet.",
+      "uploadToPublic": "Upload to Public Album",
+      "uploadToPrivate": "Upload to Private Album",
+      "uploading": "Uploading...",
+      "loadingPhotos": "Loading photos...",
+      "failedToLoad": "Failed to load photos",
+      "failedDescription": "There was an error loading the photos.",
+      "deleteConfirm": "Are you sure you want to delete this photo?",
+      "deleteSuccess": "Photo deleted successfully",
+      "deleteFailed": "Failed to delete photo",
+      "uploadSuccess": "Photo uploaded successfully",
+      "uploadFailed": "Failed to upload photo",
+      "invalidFile": "Please select an image file",
+      "fileTooLarge": "Image size must be less than 5MB",
+      "photoCount": "{count} photo",
+      "photoCount_other": "{count} photos",
+      "privateAlbumTitle": "Private Album",
+      "requestAccess": "Request access to view private photos",
+      "requestPending": "Your access request is pending",
+      "requesting": "Requesting...",
+      "requestPendingButton": "Request Pending...",
+      "accessRequested": "Access request sent",
+      "accessRequestFailed": "Failed to send request",
+      "accessExpiresIn": "Your access to this private album expires in {time}"
+    },
+    "friends": {
+      "title": "Friends",
+      "loadingFriends": "Loading friends...",
+      "failedToLoad": "Failed to load friends",
+      "failedDescription": "There was an error loading the friends list.",
+      "noFriends": "No friends yet",
+      "noFriendsToShow": "No friends to show",
+      "startConnecting": "Start connecting with people!",
+      "userHasNoFriends": "This user has no friends yet.",
+      "friendCount": "{count} friend",
+      "friendCount_other": "{count} friends"
+    },
+    "safety": {
+      "title": "Vouch & Ratings",
+      "loadingRatings": "Loading ratings...",
+      "failedToLoad": "Failed to load ratings",
+      "failedDescription": "There was an error loading the ratings.",
+      "noRatings": "No ratings yet",
+      "youHaveNoRatings": "You have no ratings yet",
+      "beFirstToRate": "Be the first to rate this user",
+      "rateUser": "Rate this user",
+      "commentOptional": "Comment (optional)",
+      "commentPlaceholder": "Share your experience with this user...",
+      "submitRating": "Submit Rating",
+      "submitting": "Submitting...",
+      "alreadyRated": "You have already rated this user",
+      "reportProfile": "Report Profile",
+      "alreadyReported": "Already Reported",
+      "reviews": "Reviews",
+      "ratingCount": "{count} rating",
+      "ratingCount_other": "{count} ratings",
+      "selectRating": "Please select a star rating",
+      "ratingSuccess": "Rating submitted successfully",
+      "ratingFailed": "Failed to submit rating"
+    },
+    "relationships": {
+      "addLovarino": "Add Lovarino",
+      "requestSent": "Request Sent",
+      "lovarinos": "Lovariños",
+      "follow": "Follow",
+      "following": "Following",
+      "youFollowEachOther": "You follow each other",
+      "followsYou": "Follows you",
+      "youFollow": "You follow {name}",
+      "noMutualFollowing": "No mutual following",
+      "lovarinosSince": "Lovariños since {date}",
+      "followingSince": "Following since {date}"
+    },
+    "completion": {
+      "createProfile": "Create Your Profile",
+      "completeProfile": "Complete Your Profile",
+      "profileComplete": "Your profile is {percent}% complete",
+      "getStarted": "Get started by setting up your profile",
+      "complete": "{percent}% Complete",
+      "collapse": "Collapse",
+      "edit": "Edit",
+      "basicInformation": "Basic Information",
+      "bio": "Bio",
+      "bioPlaceholder": "Tell others about yourself...",
+      "characters": "{count}/500 characters",
+      "location": "Location",
+      "locationPlaceholder": "Search for your city...",
+      "noResults": "No city found. Try a different search.",
+      "searching": "Searching cities...",
+      "profilePicture": "Profile Picture",
+      "clickToUpload": "Click to upload or drag and drop",
+      "coverBanner": "Cover Banner",
+      "identity": "Identity",
+      "genderIdentity": "Gender Identity",
+      "genderIdentityPlaceholder": "Select gender identity",
+      "sexualOrientation": "Sexual Orientation",
+      "orientationPlaceholder": "Select orientation",
+      "relationshipStatus": "Relationship Status",
+      "statusPlaceholder": "Select status",
+      "libidoLevel": "Libido Level",
+      "libidoPlaceholder": "Select level",
+      "saving": "Saving...",
+      "updateProfile": "Update Profile",
+      "cancel": "Cancel",
+      "addBio": "Add bio",
+      "addLocation": "Add location",
+      "addIdentity": "Add identity",
+      "addPhotos": "Add photos",
+      "set": "Set",
+      "added": "Added",
+      "editProfile": "Edit Profile",
+      "advancedSettings": "Advanced Settings",
+      "completeToConnect": "Complete your profile to connect with more people!",
+      "createToConnect": "Create your profile to start connecting!"
+    },
+    "photoUpload": {
+      "profilePhoto": "Profile Photo",
+      "coverPhoto": "Cover Photo",
+      "chooseBanner": "Choose a banner from our collection",
+      "uploadImage": "Upload an image as your profile photo. Maximum file size: 10MB.",
+      "currentPhoto": "Current {type} photo:",
+      "newPreview": "New profile photo preview:",
+      "selectDifferent": "Click to select a different image",
+      "dropHere": "Drop your image here",
+      "dropOrClick": "Drop an image here or click to browse",
+      "supportedFormats": "Supports: JPG, PNG, GIF, WebP (max 10MB)",
+      "uploading": "Uploading...",
+      "preparingUpload": "Preparing upload...",
+      "cancel": "Cancel",
+      "select": "Select",
+      "upload": "Upload",
+      "invalidFile": "Please select a valid image file (JPEG, PNG, GIF, or WebP)",
+      "fileTooLarge": "File size must be less than 10MB",
+      "typeNotSupported": "File type not supported. Please use JPEG, PNG, GIF, or WebP images.",
+      "fileTooBig": "File is too large. Please use an image smaller than 10MB.",
+      "uploadFailed": "Upload failed. Please try again."
+    },
+    "bannerSelector": {
+      "chooseBanner": "Choose a banner from our collection"
+    },
+    "reportModal": {
+      "title": "Report Profile",
+      "description": "Report {name} for violating community guidelines",
+      "reasonLabel": "Reason for reporting",
+      "reasonPlaceholder": "Please describe why you are reporting this profile (minimum 10 characters)...",
+      "characters": "{count}/1000 characters",
+      "warningText": "Your report will be reviewed by our moderation team. False reports may result in action against your account.",
+      "cancel": "Cancel",
+      "submit": "Submit Report",
+      "submitting": "Submitting...",
+      "minCharacters": "Please provide a reason (minimum 10 characters)",
+      "success": "Report submitted successfully",
+      "failed": "Failed to submit report"
+    },
+    "albumAccess": {
+      "accessRequests": "Access Requests",
+      "grantedAccess": "Granted Access",
+      "loadingRequests": "Loading requests...",
+      "noPendingRequests": "No pending requests",
+      "noGrantedAccess": "No granted access",
+      "accessRequestFrom": "Access request from",
+      "selectDuration": "Select Access Duration",
+      "chooseDuration": "Choose how long this user can access your private album",
+      "duration24h": "24 hours",
+      "duration48h": "48 hours",
+      "duration1w": "1 week",
+      "duration1m": "1 month",
+      "durationPermanent": "Permanent",
+      "durationHOURS_24": "24 hours",
+      "durationHOURS_48": "48 hours",
+      "durationWEEK_1": "1 week",
+      "durationMONTH_1": "1 month",
+      "durationPERMANENT": "Permanent",
+      "cancel": "Cancel",
+      "grantAccess": "Grant Access",
+      "granting": "Granting...",
+      "revokeConfirm": "Are you sure you want to revoke access?",
+      "revokeSuccess": "Access revoked",
+      "revokeFailed": "Failed to revoke access",
+      "grantedOn": "Granted on {date}",
+      "durationLabel": "Duration: {duration}",
+      "expiresIn": "Expires in {time}",
+      "expired": "Expired",
+      "never": "Never",
+      "grantSuccess": "Access granted",
+      "grantFailed": "Failed to grant access",
+      "rejectSuccess": "Access rejected",
+      "rejectFailed": "Failed to reject request"
+    },
+    "events": {
+      "title": "Events",
+      "comingSoon": "Coming soon"
+    },
+    "timeRemaining": {
+      "days": "{days} day",
+      "days_other": "{days} days",
+      "hours": "{hours} hour",
+      "hours_other": "{hours} hours",
+      "minutes": "{minutes} minute",
+      "minutes_other": "{minutes} minutes",
+      "daysAndHours": "{days}d {hours}h",
+      "expired": "Expired"
+    }
+  },
+  "verifyEmail": {
+    "metadata": {
+      "title": "Email Verification",
+      "description": "Verify your email address to activate your Lovaville account."
+    },
+    "title": "Email Verification",
+    "states": {
+      "verifying": {
+        "description": "Verifying...",
+        "message": "Verifying your email address..."
+      },
+      "success": {
+        "description": "Email verified successfully",
+        "title": "Email verified successfully!",
+        "message": "Redirecting to profile setup..."
+      },
+      "error": {
+        "description": "Verification failed",
+        "title": "Verification failed",
+        "tokenMissing": "Verification token missing"
+      },
+      "expired": {
+        "description": "Token expired",
+        "title": "Token expired",
+        "message": "Your verification link has expired (15 min). Request a new link.",
+        "resendSuccess": "✓ Email resent successfully! Check your inbox.",
+        "resendError": "Email not found. Please login again."
+      }
+    },
+    "actions": {
+      "resendEmail": "Resend verification email",
+      "sending": "Sending...",
+      "backToLogin": "Back to login"
+    }
+  },
+  "pendingApproval": {
+    "metadata": {
+      "title": "Pending Approval | Circle of Friends",
+      "description": "Your account is pending approval. Schedule your identity verification call to complete the registration process."
+    },
+    "mainCard": {
+      "title": "Account Pending Approval",
+      "description": "Your registration is complete! Now we need to verify your identity."
+    },
+    "userInfo": {
+      "registeredEmail": "Registered Email"
+    },
+    "progress": {
+      "title": "Registration Progress",
+      "steps": {
+        "accountCreated": {
+          "title": "Account Created",
+          "description": "Your account has been successfully created"
+        },
+        "profileComplete": {
+          "title": "Profile Setup Complete",
+          "description": "Your profile information has been saved"
+        },
+        "identityVerification": {
+          "title": "Identity Verification",
+          "description": "Schedule a call with our admin team"
+        },
+        "adminApproval": {
+          "title": "Admin Approval",
+          "description": "Waiting for admin to approve your account"
+        }
+      }
+    },
+    "nextSteps": {
+      "title": "Next Steps",
+      "step1": "Schedule an identity verification call using the button below",
+      "step2": "Attend the scheduled call with our admin team",
+      "step3": "Wait for admin approval (usually within 24 hours)",
+      "step4": "You'll receive an email once your account is approved"
+    },
+    "actions": {
+      "requestValidation": "Request validation now",
+      "scheduleCall": "Schedule Identity Verification Call",
+      "backToLogin": "Back to Login"
+    },
+    "contact": {
+      "needHelp": "Need help or have questions?",
+      "contactUs": "Contact us at:"
+    },
+    "whyVerify": {
+      "title": "Why do we verify identities?",
+      "description": "To maintain a safe and trusted community, we verify the identity of all new members. This helps us ensure that our platform remains secure and that all members are real people who are committed to building meaningful connections."
+    },
+    "checkingStatus": "Checking account status..."
+  },
+  "friends": {
+    "title": "Lovariños",
+    "subtitle": "Manage your lovarino connections",
+    "findLovarinos": "Find Lovariños",
+    "stats": {
+      "lovarinos": "Lovariños",
+      "followers": "Followers",
+      "following": "Following"
+    },
+    "tabs": {
+      "lovarinos": "Lovariños",
+      "requests": "Requests",
+      "sent": "Sent"
+    },
+    "search": {
+      "placeholder": "Search lovariños...",
+      "noResults": "No lovariños found",
+      "tryDifferent": "Try a different search term"
+    },
+    "list": {
+      "title": "Lovariños",
+      "count": "{count}",
+      "failedToLoad": "Failed to load lovariños",
+      "lovarinosSince": "Lovariños since {date}"
+    },
+    "empty": {
+      "noLovarinos": "No lovariños yet",
+      "startConnecting": "Start by sending lovarino requests to people you know!",
+      "noRequests": "No lovarino requests",
+      "requestsDescription": "When someone sends you a lovarino request, it will appear here",
+      "noSentRequests": "No sent requests",
+      "sentDescription": "Lovarino requests you send will appear here"
+    },
+    "requests": {
+      "title": "Lovarino Requests",
+      "sentTitle": "Sent Requests",
+      "count": "({count})",
+      "from": "Sent",
+      "to": "Sent to",
+      "date": "{date}"
+    },
+    "actions": {
+      "accept": "Accept",
+      "decline": "Decline",
+      "cancel": "Cancel",
+      "message": "Message {name}",
+      "moreOptions": "More options",
+      "removeFriend": "Remove Lovarino",
+      "confirmRemove": "Are you sure you want to remove {name} from your lovariños?"
+    },
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "sendRequest": {
+      "title": "Send Lovarino Request",
+      "description": "Send a lovarino request to {name}. You can include an optional message.",
+      "messageLabel": "Message (optional)",
+      "messagePlaceholder": "Hi {name}! I'd like to connect with you.",
+      "cancel": "Cancel",
+      "send": "Send Request",
+      "sending": "Sending..."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "live": "Live",
+    "markAllRead": "Mark all read",
+    "viewAll": "View all notifications",
+    "loading": "Loading notifications...",
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "daysAgo": "{count}d ago",
+      "weeksAgo": "{count}w ago",
+      "monthsAgo": "{count}mo ago",
+      "yearsAgo": "{count}y ago"
+    },
+    "actions": {
+      "accept": "Accept",
+      "decline": "Decline",
+      "delete": "Delete",
+      "markRead": "Mark as read",
+      "markAsUnread": "Mark as unread",
+      "view": "View",
+      "tryAgain": "Try Again",
+      "loadMore": "Load more",
+      "moreOptions": "More options"
+    },
+    "navigation": {
+      "viewRequests": "View Requests",
+      "viewLovarinos": "View Lovariños",
+      "viewFollowers": "View Followers",
+      "viewProfile": "View Profile",
+      "viewAnnouncements": "View Announcements",
+      "securitySettings": "Security Settings"
+    },
+    "types": {
+      "friendRequestReceived": "Lovarino Requests",
+      "friendRequestAccepted": "Lovarino Accepted",
+      "friendRequestDeclined": "Lovarino Declined",
+      "newFollower": "New Followers",
+      "profileViewed": "Profile Views",
+      "winkReceived": "Wink Received",
+      "systemAnnouncement": "System",
+      "securityAlert": "Security",
+      "postLiked": "Post Liked",
+      "postCommented": "Post Commented",
+      "postShared": "Post Shared",
+      "postQuoted": "Post Quoted",
+      "commentLiked": "Comment Liked",
+      "userTagged": "Tagged",
+      "userMentioned": "Mentioned",
+      "postApproved": "Post Approved",
+      "postRejected": "Post Rejected",
+      "postVisible": "Post Visible",
+      "bioPending": "Bio Pending",
+      "bioApproved": "Bio Approved",
+      "bioRejected": "Bio Rejected",
+      "reportApproved": "Report Approved",
+      "reportRejected": "Report Rejected",
+      "albumAccessRequested": "Album Access Requested",
+      "albumAccessGranted": "Album Access Granted",
+      "albumAccessRejected": "Album Access Rejected",
+      "albumAccessRevoked": "Album Access Revoked",
+      "adminReply": "Admin Reply",
+      "supportStatusChanged": "Support Status Changed",
+      "newSupportRequest": "New Support Request",
+      "identityVerified": "Identity Verified",
+      "identityRejected": "Identity Rejected",
+      "identityRequiresInput": "Documents Unclear",
+      "identityCanceled": "Verification Canceled",
+      "allTypes": "All Types"
+    },
+    "messages": {
+      "friendRequestReceived": "{name} sent you a Lovarino request",
+      "friendRequestReceivedGeneric": "You received a Lovarino request",
+      "friendRequestAccepted": "{name} accepted your Lovarino request",
+      "friendRequestAcceptedGeneric": "Your Lovarino request was accepted",
+      "friendRequestDeclined": "{name} declined your Lovarino request",
+      "friendRequestDeclinedGeneric": "Your Lovarino request was declined",
+      "newFollower": "{name} started following you",
+      "newFollowerGeneric": "You have a new follower",
+      "profileViewed": "{name} viewed your profile",
+      "profileViewedGeneric": "Someone viewed your profile",
+      "winkReceived": "{name} sent you a wink",
+      "winkReceivedGeneric": "You received a wink",
+      "systemAnnouncement": "System announcement",
+      "systemAnnouncementGeneric": "New system announcement",
+      "securityAlert": "Security alert: {type}",
+      "securityAlertGeneric": "Security alert on your account",
+      "postLiked": "{name} liked your post",
+      "postLikedGeneric": "Someone liked your post",
+      "postCommented": "{name} commented on your post",
+      "postCommentedGeneric": "Someone commented on your post",
+      "postShared": "{name} shared your post",
+      "postSharedGeneric": "Someone shared your post",
+      "postQuoted": "{name} quoted your post",
+      "postQuotedGeneric": "Someone quoted your post",
+      "commentLiked": "{name} liked your comment",
+      "commentLikedGeneric": "Someone liked your comment",
+      "userTagged": "{name} tagged you in a post",
+      "userTaggedGeneric": "You were tagged in a post",
+      "userMentioned": "{name} mentioned you in a post",
+      "userMentionedGeneric": "You were mentioned in a post",
+      "postApproved": "Your post has been approved",
+      "postRejected": "Your post was rejected: {reason}",
+      "postRejectedGeneric": "Your post was rejected",
+      "postVisible": "Your post is now visible",
+      "bioPending": "Your bio is pending review",
+      "bioApproved": "Your bio has been approved",
+      "bioRejected": "Your bio was rejected: {reason}",
+      "bioRejectedGeneric": "Your bio was rejected",
+      "reportApproved": "Your report has been approved",
+      "reportRejected": "Your report was rejected",
+      "albumAccessRequested": "{name} requested access to your album",
+      "albumAccessRequestedGeneric": "Someone requested access to your album",
+      "albumAccessGranted": "{name} granted you access to their album",
+      "albumAccessGrantedGeneric": "You were granted album access",
+      "albumAccessRejected": "{name} rejected your album access request",
+      "albumAccessRejectedGeneric": "Your album access request was rejected",
+      "albumAccessRevoked": "{name} revoked your album access",
+      "albumAccessRevokedGeneric": "Your album access was revoked",
+      "adminReply": "{name} replied to your message",
+      "adminReplyGeneric": "Admin replied to your message",
+      "supportStatusChanged": "Support ticket status changed to: {status}",
+      "supportStatusChangedGeneric": "Your support ticket status changed",
+      "newSupportRequest": "New support request received",
+      "identityVerified": "Your identity has been successfully verified! You can now access all features.",
+      "identityRejected": "Your identity verification was rejected because you must be at least 18 years old to use this platform.",
+      "identityRequiresInput": "Your identity verification documents are not clear. Please submit new, clearer photos to complete your verification.",
+      "identityCanceled": "Your identity verification was canceled. Please try again when you are ready."
+    },
+    "empty": {
+      "title": "No notifications",
+      "noUnread": "You're all caught up! No unread notifications.",
+      "noNotifications": "You don't have any notifications yet."
+    },
+    "filters": {
+      "unreadOnly": "Unread only",
+      "selected": "{count} selected"
+    },
+    "errors": {
+      "loadFailed": "Failed to load notifications: {error}",
+      "createFailed": "Failed to create notification",
+      "sendFailed": "Failed to send notification to user",
+      "markReadFailed": "Failed to mark notification as read",
+      "markUnreadFailed": "Failed to mark notification as unread",
+      "markAllReadFailed": "Failed to mark all notifications as read",
+      "deleteFailed": "Failed to delete notification",
+      "bulkDeleteFailed": "Failed to delete notifications",
+      "bulkUpdateFailed": "Failed to update notifications"
+    },
+    "success": {
+      "created": "Notification created successfully",
+      "sent": "Notification sent to user successfully",
+      "markedRead": "Marked {count} notifications as read",
+      "deleted": "Notification deleted successfully"
+    },
+    "toast": {
+      "view": "View"
+    },
+    "unread": {
+      "singular": "unread",
+      "plural": "unread"
+    }
+  },
+  "errors": {
+    "error": {
+      "title": "Error",
+      "message": "Something went wrong"
+    },
+    "notFound": {
+      "title": "404",
+      "message": "Page not found"
+    }
+  },
+  "upload": {
+    "validation": {
+      "invalidImageType": "Please select a valid image file (JPEG, PNG, GIF, or WebP)",
+      "fileSizeTooLarge": "File size must be less than {size}MB",
+      "typeNotSupported": "File type not supported. Please use JPEG, PNG, GIF, or WebP images",
+      "fileTooBig": "File is too large. Please use an image smaller than {size}MB",
+      "uploadFailed": "Upload failed. Please try again"
+    },
+    "instructions": {
+      "dropImageHere": "Drop the image here",
+      "dragDropOrClick": "Drag & drop an image, or click to browse",
+      "dropCoverOrClick": "Drop cover image or click to browse",
+      "formatInfo": "JPEG, PNG, GIF, WebP up to {size}MB"
+    },
+    "progress": {
+      "uploading": "Uploading...",
+      "uploadedSuccessfully": "Image uploaded successfully"
+    },
+    "labels": {
+      "profilePicture": "Profile picture",
+      "coverPicture": "Cover picture",
+      "profile": "Profile",
+      "cover": "Cover",
+      "uploaded": "Uploaded"
+    }
+  },
+  "media": {
+    "fileSize": {
+      "bytes": "Bytes",
+      "kb": "KB",
+      "mb": "MB",
+      "gb": "GB"
+    },
+    "types": {
+      "audioFile": "Audio File",
+      "document": "Document",
+      "postImage": "Post image"
+    },
+    "errors": {
+      "imageUnavailable": "Image unavailable",
+      "unsupportedMediaType": "Unsupported media type",
+      "browserNotSupport": "Your browser does not support the audio tag"
+    },
+    "actions": {
+      "openDocument": "Open Document"
+    },
+    "accessibility": {
+      "closeImage": "Close image"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your account and preferences",
+    "backToProfile": "Back to Profile",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "tabs": {
+      "profile": "Profile",
+      "identity": "Identity",
+      "privacy": "Privacy",
+      "subscription": "Subscription",
+      "notifications": "Notifications",
+      "appearance": "Appearance"
+    },
+    "profile": {
+      "title": "Basic Information",
+      "description": "Update your personal information and profile details",
+      "bio": {
+        "label": "Bio",
+        "placeholder": "Tell us about yourself...",
+        "charactersCount": "{count}/500 characters",
+        "pendingApproval": "Pending approval"
+      },
+      "location": {
+        "label": "Location",
+        "placeholder": "Enter your location"
+      },
+      "profilePicture": {
+        "title": "Profile Picture",
+        "label": "Profile Picture",
+        "clickToUpload": "Click to upload or drag and drop"
+      },
+      "coverBanner": {
+        "title": "Cover Banner"
+      }
+    },
+    "identity": {
+      "title": "Identity & Preferences",
+      "description": "Share your identity and what you're looking for",
+      "genderIdentity": {
+        "label": "Gender Identity",
+        "placeholder": "Select your gender identity",
+        "options": {
+          "man": "Man",
+          "woman": "Woman",
+          "transMan": "Trans man",
+          "transWoman": "Trans woman",
+          "nonBinary": "Non-binary",
+          "genderfluid": "Genderfluid",
+          "agender": "Agender",
+          "genderqueer": "Genderqueer",
+          "travMale": "Trav (Male Cross-Dresser)"
+        }
+      },
+      "sexualOrientation": {
+        "label": "Sexual Orientation",
+        "placeholder": "Select your orientation",
+        "options": {
+          "straight": "Straight",
+          "gay": "Gay",
+          "lesbian": "Lesbian",
+          "bisexual": "Bisexual",
+          "pansexual": "Pansexual",
+          "queer": "Queer",
+          "demisexual": "Demisexual",
+          "asexual": "Asexual"
+        }
+      },
+      "relationshipStatus": {
+        "label": "Relationship Status",
+        "placeholder": "Select your status",
+        "options": {
+          "single": "💙 Single",
+          "coupleMarried": "💍 Couple / Married",
+          "openRelationship": "💕 Open Relationship",
+          "polyamorous": "💖 Polyamorous"
+        }
+      },
+      "libidoLevel": {
+        "label": "Libido Level",
+        "placeholder": "Select your level",
+        "options": {
+          "asexual": "🚫 Asexual",
+          "veryLowPanda": "🐼 Very Low (Panda)",
+          "lowSloth": "🦥 Low (Sloth)",
+          "mildBarnOwl": "🦉 Mild (Barn Owl)",
+          "moderateGoat": "🐐 Moderate (Goat)",
+          "highDeer": "🦌 High (Deer)",
+          "veryHighDolphin": "🐬 Very High (Dolphin)",
+          "deathDrive": "🐭 Death-Drive (Antechinus)"
+        }
+      },
+      "lookingFor": {
+        "label": "What are you looking for?",
+        "options": {
+          "dontKnow": "🤷 I don't know - exploring",
+          "loverLongTerm": "💕 Long-term relationship",
+          "exploring": "🔍 Exploring options",
+          "oneNight": "🌙 One Night Stand (ONS)",
+          "swingers": "🔄 Swingers",
+          "casualDating": "☕ Casual dating",
+          "friends": "👫 Friends",
+          "friendsBenefits": "😉 Friends with benefits",
+          "travel": "✈️ Travel Companions",
+          "preferNotSay": "🤐 Prefer Not to Say"
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Settings",
+      "description": "Control who can see your information and contact you",
+      "informationVisibility": {
+        "title": "Information Visibility",
+        "showLocation": "Show Location",
+        "showAge": "Show Age",
+        "showGenderIdentity": "Show Gender Identity",
+        "showSexualOrientation": "Show Sexual Orientation",
+        "showRelationshipStatus": "Show Relationship Status",
+        "showLookingFor": "Show Looking For",
+        "showLibidoLevel": "Show Libido Level"
+      },
+      "communication": {
+        "title": "Communication Settings",
+        "allowMessagesFrom": {
+          "label": "Allow Messages From",
+          "description": "Who can send you messages",
+          "options": {
+            "everyone": "Everyone",
+            "man": "Men",
+            "woman": "Women",
+            "transMan": "Trans Men",
+            "transWoman": "Trans Women",
+            "nonBinary": "Non-Binary",
+            "genderfluid": "Genderfluid",
+            "agender": "Agender",
+            "genderqueer": "Genderqueer",
+            "travMale": "Trav/Cross-Dresser",
+            "none": "Nobody"
+          }
+        }
+      },
+      "discoverability": {
+        "title": "Discoverability",
+        "searchable": {
+          "label": "Searchable",
+          "description": "Allow others to find you in search"
+        },
+        "showOnlineStatus": {
+          "label": "Show Online Status",
+          "description": "Let others see when you're online"
+        }
+      }
+    },
+    "appearance": {
+      "title": "Appearance",
+      "description": "Customize how the app looks and feels",
+      "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System",
+        "currentTheme": "Currently using {theme} theme",
+        "systemMatches": "Automatically matches your device settings"
+      }
+    },
+    "dangerZone": {
+      "title": "Danger Zone",
+      "description": "Irreversible actions that will permanently affect your account",
+      "deleteAccount": {
+        "label": "Delete Account",
+        "description": "Permanently delete your account and all associated data"
+      }
+    },
+    "deleteAccount": {
+      "title": "Delete Account Permanently?",
+      "description": "This action cannot be undone. This will permanently delete your account and remove all your data from our servers.",
+      "button": "Delete Account",
+      "password": {
+        "label": "Confirm your password",
+        "placeholder": "Enter your password",
+        "minLength": "Password must be at least 6 characters"
+      },
+      "reason": {
+        "label": "Reason (optional)",
+        "placeholder": "Why are you leaving?"
+      },
+      "cancel": "Cancel",
+      "confirm": "Delete My Account Forever",
+      "deleting": "Deleting...",
+      "successMessage": "Your account has been permanently deleted",
+      "errorMessage": "Failed to delete account"
+    },
+    "subscription": {
+      "title": "Subscription",
+      "description": "Manage your subscription and billing",
+      "status": {
+        "label": "Status",
+        "active": "✅ Active",
+        "inactive": "⚠️ Inactive"
+      },
+      "currentPlan": "Current Plan",
+      "price": "Price",
+      "renewalDate": "Renewal Date",
+      "popular": "Popular",
+      "warning": {
+        "title": "Subscription Required",
+        "message": "You need to subscribe to access all features of the application."
+      },
+      "manageSubscription": "Manage Subscription",
+      "subscribe": "Subscribe",
+      "loading": "Loading...",
+      "manageDescription": "Update your plan, payment method, or cancel your subscription",
+      "subscribeDescription": "Access Stripe's secure payment portal",
+      "features": {
+        "title": "Features Included",
+        "fullAccess": "Full access to all features",
+        "unlimitedMessaging": "Unlimited messaging",
+        "groupCreation": "Group creation",
+        "prioritySupport": "Priority support"
+      }
+    }
+  },
+  "search": {
+    "title": "Search Results",
+    "searching": "Searching...",
+    "resultsFound": "{count} results found",
+    "for": "for \"{query}\"",
+    "filters": "Filters",
+    "searchButton": "Search",
+    "placeholder": "Search for people...",
+    "filtersPanel": {
+      "title": "Search Filters",
+      "location": {
+        "label": "Location",
+        "placeholder": "Filter by location..."
+      },
+      "gender": {
+        "label": "Gender",
+        "any": "Any gender",
+        "male": "Male",
+        "female": "Female",
+        "nonBinary": "Non-binary",
+        "other": "Other"
+      },
+      "sortBy": {
+        "label": "Sort by",
+        "relevance": "Relevance",
+        "alphabetical": "Name (A-Z)",
+        "newest": "Newest members"
+      },
+      "clearFilters": "Clear Filters",
+      "resultsCount": "{count} results"
+    },
+    "empty": {
+      "title": "Start searching for people",
+      "description": "Enter at least 2 characters to search for users on Lovaville"
+    },
+    "error": {
+      "title": "Search Error",
+      "description": "Something went wrong while searching. Please try again.",
+      "retry": "Retry Search"
+    },
+    "noResults": {
+      "title": "No users found",
+      "description": "Try adjusting your search terms or filters"
+    },
+    "user": {
+      "joined": "Joined {date}",
+      "verified": "Verified"
+    },
+    "loadMore": "Load More Results",
+    "loading": "Loading...",
+    "loadingPage": "Loading search page..."
+  },
+  "findFriends": {
+    "title": "Find Lovariños",
+    "description": "Discover and connect with people who match your preferences",
+    "search": {
+      "namePlaceholder": "Search by name...",
+      "locationPlaceholder": "Search by city or location..."
+    },
+    "filters": {
+      "gender": "Gender",
+      "genderOptions": {
+        "man": "Man",
+        "woman": "Woman",
+        "transMale": "Trans man",
+        "transFemale": "Trans woman",
+        "nonBinary": "Non-binary",
+        "genderfluid": "Genderfluid",
+        "agender": "Agender",
+        "genderqueer": "Genderqueer",
+        "travMale": "Trav (Male Cross-Dresser)"
+      },
+      "relationship": "Relationship Status",
+      "relationshipOptions": {
+        "single": "Single",
+        "couple": "Couple / Married",
+        "open": "Open Relationship",
+        "polyamorous": "Polyamorous"
+      },
+      "ageRange": "Age Range: {min} - {max}",
+      "ageLabel": "{years} years",
+      "verifiedOnly": "Show verified profiles only"
+    },
+    "results": {
+      "title": "Search Results",
+      "count": "{count} {count, plural, one {Result} other {Results}}",
+      "noResults": "No Results"
+    },
+    "loading": "Loading...",
+    "error": {
+      "title": "Failed to search users",
+      "description": "Please try again later"
+    },
+    "empty": {
+      "noFilters": {
+        "title": "Start Your Search",
+        "description": "Use the filters above to find Lovariños that match your preferences"
+      },
+      "noResults": {
+        "title": "No users found",
+        "description": "Try adjusting your search filters"
+      }
+    },
+    "unknown": "Unknown"
+  },
+  "explore": {
+    "hashtags": {
+      "title": "Explore Hashtags",
+      "description": "Discover trending topics and conversations",
+      "searchPlaceholder": "Search hashtags...",
+      "trendingNow": "Trending Now",
+      "postCount": "{count} {count, plural, one {post} other {posts}}",
+      "hot": "Hot",
+      "noHashtagsFound": {
+        "title": "No hashtags found",
+        "description": "No hashtags match \"{term}\". Try a different search term."
+      },
+      "noTrending": {
+        "title": "No trending hashtags",
+        "description": "There are no trending hashtags yet. Start creating posts with hashtags!",
+        "cta": "Create a Post"
+      },
+      "howItWorks": {
+        "title": "How Hashtags Work",
+        "create": {
+          "title": "Create with Hashtags",
+          "description": "Add hashtags to your posts using #hashtag format to categorize your content."
+        },
+        "discover": {
+          "title": "Discover Content",
+          "description": "Click on any hashtag to explore all posts tagged with that topic."
+        },
+        "trends": {
+          "title": "Find Trends",
+          "description": "See what's trending and join conversations happening right now."
+        },
+        "connect": {
+          "title": "Connect People",
+          "description": "Hashtags help you connect with others who share similar interests."
+        }
+      }
+    },
+    "hashtag": {
+      "title": "#{hashtag}",
+      "postCount": "{count} {count, plural, one {post} other {posts}}",
+      "showingRecent": "(showing recent)",
+      "about": "About #{hashtag}",
+      "stats": {
+        "posts": "Posts",
+        "status": "Status",
+        "active": "Active",
+        "recent": "Recent"
+      },
+      "exploreMore": "Explore More",
+      "loadMore": "Load More Posts",
+      "error": {
+        "title": "Error Loading Posts",
+        "description": "We couldn't load posts for #{hashtag}. Please try again later.",
+        "retry": "Try Again"
+      },
+      "empty": {
+        "title": "No Posts Found",
+        "description": "There are no posts with #{hashtag} yet. Be the first to create one!",
+        "cta": "Create a Post"
+      }
+    }
+  },
+  "ui": {
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "previousPage": "Go to previous page",
+      "nextPage": "Go to next page",
+      "morePages": "More pages"
+    },
+    "carousel": {
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide"
+    },
+    "breadcrumb": {
+      "navigation": "breadcrumb",
+      "more": "More"
+    },
+    "loading": {
+      "label": "Loading...",
+      "pleaseWait": "Loading, please wait..."
+    },
+    "sidebar": {
+      "title": "Sidebar",
+      "description": "Displays the mobile sidebar.",
+      "toggle": "Toggle Sidebar"
+    },
+    "dialog": {
+      "close": "Close"
+    },
+    "sheet": {
+      "close": "Close"
+    }
+  },
+  "legal": {
+    "backToHome": "Back to Home",
+    "lastUpdated": "Last updated: {date}",
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms of Use of the Lovaville social network. Rules, rights and obligations of platform users.",
+      "keywords": "terms, conditions, rules, legal, Lovaville"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Lovaville's privacy policy and personal data protection. GDPR, user rights, data processing.",
+      "keywords": "privacy, GDPR, personal data, protection, Lovaville"
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "Lovaville's cookie policy. Types of cookies used, preference management, Google Analytics, GDPR compliance.",
+      "keywords": "cookies, cookie policy, Google Analytics, GDPR, consent, Lovaville"
+    }
+  },
+  "social": {
+    "relationships": {
+      "addLovarino": "Add Lovarino",
+      "requestSent": "Request Sent",
+      "lovarinos": "Lovariños",
+      "follow": "Follow",
+      "unfollow": "Unfollow",
+      "youFollowEachOther": "You follow each other",
+      "followsYou": "Follows you",
+      "youFollow": "You follow {userName}",
+      "lovarinosSince": "• Lovariños since {date}"
+    },
+    "mentions": {
+      "searchingUsers": "Searching users...",
+      "unknownUser": "Unknown User",
+      "noUsersFound": "No users found"
+    },
+    "richText": {
+      "seeMore": "See more",
+      "seeLess": "See less"
+    },
+    "reactions": {
+      "title": "Reactions ({count})",
+      "all": "All ({count})",
+      "loading": "Loading reactions...",
+      "failed": "Failed to load reactions",
+      "noReactions": "No reactions yet",
+      "you": "You",
+      "unknown": "Unknown"
+    },
+    "moderation": {
+      "pending": "Pending review",
+      "pendingTooltip": "Content pending manual admin review",
+      "underReview": "Under review",
+      "reviewingTooltip": "Your content is being reviewed",
+      "rejected": "Rejected by admin",
+      "rejectedTooltip": "Your content was rejected and will not be published",
+      "flagged": "Flagged for review",
+      "flaggedTooltip": "Content flagged for manual review",
+      "approved": "Approved",
+      "approvedTooltip": "Your content has been approved",
+      "failed": "Review failed",
+      "failedTooltip": "Moderation failed. Please contact support",
+      "unknown": "Unknown",
+      "unknownTooltip": "Status unknown"
+    },
+    "taggedUsers": {
+      "with": "with",
+      "other": "other",
+      "others": "others",
+      "showMore": "+{count} {type}",
+      "showLess": "Show less",
+      "pending": "Pending",
+      "approved": "Consented",
+      "rejected": "Rejected"
+    },
+    "tagPicker": {
+      "placeholder": "Search people to tag...",
+      "maxReached": "Maximum {max} users reached",
+      "searching": "Searching...",
+      "noUsersFound": "No users found",
+      "remove": "Remove {name}",
+      "counter": "{count} / {max} users tagged",
+      "user": "User"
+    }
+  },
+  "metadata": {
+    "login": {
+      "title": "Login",
+      "description": "Log in to Lovaville to connect with your friends and share your life moments. French social network for adults.",
+      "keywords": [
+        "login",
+        "sign in",
+        "social network",
+        "Lovaville",
+        "France"
+      ]
+    }
+  },
+  "admin": {
+    "toast": {
+      "userStatusApproved": "User status approved successfully",
+      "userStatusUpdated": "User status updated successfully",
+      "userApproved": "User approved successfully! They can now access the platform.",
+      "userRejected": "User rejected and blocked.",
+      "userBlocked": "User blocked successfully",
+      "userUnblocked": "User unblocked successfully",
+      "userSuspended": "User suspended successfully",
+      "userDeleted": "User account deleted successfully",
+      "emailVerified": "User email verified successfully",
+      "identityVerificationUpdated": "Identity verification status updated successfully",
+      "identityVerificationFailed": "Failed to update identity verification status",
+      "bulkActionSuccess": "Successfully performed {action} on {count} users",
+      "bulkActionPartial": "{action} completed: {successful}/{total} successful, {failed} failed",
+      "postApprovedTitle": "Post Approved",
+      "postApprovedDesc": "The post has been approved and is now visible to users.",
+      "postRejectedTitle": "Post Rejected",
+      "postRejectedDesc": "The post has been rejected and will not be visible to users.",
+      "approvalFailedTitle": "Approval Failed",
+      "approvalFailedDesc": "Failed to approve the post. Please try again.",
+      "rejectionFailedTitle": "Rejection Failed",
+      "rejectionFailedDesc": "Failed to reject the post. Please try again.",
+      "updateStatusFailed": "Failed to update user status",
+      "approveFailed": "Failed to approve user",
+      "rejectFailed": "Failed to reject user",
+      "blockFailed": "Failed to block user",
+      "unblockFailed": "Failed to unblock user",
+      "suspendFailed": "Failed to suspend user",
+      "deleteFailed": "Failed to delete user account",
+      "verifyEmailFailed": "Failed to verify user email",
+      "bulkActionFailed": "Failed to perform bulk action",
+      "searchFailed": "Failed to search users"
+    }
+  },
+  "rightSidebar": {
+    "activityStatus": {
+      "active": "Active",
+      "idle": "Idle",
+      "typing": "Typing",
+      "away": "Away",
+      "unknown": "Unknown"
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{minutes}m ago",
+      "hoursAgo": "{hours}h ago",
+      "daysAgo": "{days}d ago"
+    },
+    "socketStatus": {
+      "title": "Socket Status",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "friendsTracked": "{count} friends tracked"
+    },
+    "online": {
+      "title": "Online",
+      "liveBadge": "Live",
+      "offline": "Offline",
+      "lastSeen": "Last seen {time}"
+    },
+    "friends": {
+      "messageTooltip": "Message {name}",
+      "seeAll": "See all friends ({count})",
+      "noFriendsTitle": "No friends yet",
+      "noFriendsDesc": "Start connecting with people!",
+      "unknownUser": "Unknown"
+    }
+  },
+  "appSidebar": {
+    "navigation": {
+      "label": "Navigation",
+      "home": "Home",
+      "lovarinos": "Lovariños",
+      "findLovarinos": "Find Lovariños",
+      "messages": "Messages",
+      "groups": "Groups",
+      "travels": "Travels",
+      "events": "Events",
+      "news": "News",
+      "liveSessions": "Live Sessions",
+      "videoStudio": "Video Studio",
+      "settings": "Settings"
+    },
+    "admin": {
+      "label": "Administration",
+      "dashboard": "Admin Dashboard",
+      "userManagement": "User Management",
+      "validations": "Live Validations",
+      "bioApprovals": "Bio Approvals",
+      "pendingPosts": "Pending Posts",
+      "profileReports": "Profile Reports",
+      "support": "Support"
+    },
+    "badges": {
+      "soon": "Soon"
+    },
+    "tooltips": {
+      "comingSoon": "{title} - Coming Soon"
+    },
+    "user": {
+      "unknownName": "Unknown",
+      "avatarAlt": "User",
+      "logoAlt": "Lovaville Logo"
+    },
+    "footer": {
+      "logout": "Log out"
+    }
+  },
+  "notificationPreferences": {
+    "toast": {
+      "updateSuccess": "Notification preferences updated successfully!",
+      "updateFailed": "Failed to update notification preferences"
+    },
+    "types": {
+      "friendRequestReceived": "Friend Requests",
+      "friendRequestAccepted": "Friend Request Accepted",
+      "friendRequestDeclined": "Friend Request Declined",
+      "newFollower": "New Followers",
+      "profileViewed": "Profile Views",
+      "systemAnnouncement": "System Announcements",
+      "securityAlert": "Security Alerts",
+      "postLiked": "Post Likes",
+      "postCommented": "Post Comments",
+      "postShared": "Post Shares",
+      "postQuoted": "Post Quotes",
+      "commentLiked": "Comment Likes",
+      "userTagged": "Tags",
+      "userMentioned": "Mentions",
+      "postApproved": "Post Approved",
+      "postRejected": "Post Rejected",
+      "postVisible": "Post Visible",
+      "bioPendingApproval": "Bio Pending Approval",
+      "bioApproved": "Bio Approved",
+      "bioRejected": "Bio Rejected",
+      "profileReportApproved": "Report Approved",
+      "profileReportRejected": "Report Rejected",
+      "privateAlbumAccessRequested": "Album Access Requested",
+      "privateAlbumAccessGranted": "Album Access Granted",
+      "privateAlbumAccessRejected": "Album Access Rejected",
+      "privateAlbumAccessRevoked": "Album Access Revoked",
+      "adminConversationNewMessage": "Admin Reply",
+      "adminConversationStatusChanged": "Support Status Changed",
+      "adminConversationCreated": "New Support Request"
+    },
+    "descriptions": {
+      "friendRequestReceived": "When someone sends you a friend request",
+      "friendRequestAccepted": "When someone accepts your friend request",
+      "friendRequestDeclined": "When someone declines your friend request",
+      "newFollower": "When someone follows you",
+      "profileViewed": "When someone views your profile",
+      "systemAnnouncement": "Important system updates and announcements",
+      "securityAlert": "Security-related notifications",
+      "postLiked": "When someone likes your posts",
+      "postCommented": "When someone comments on your posts",
+      "postShared": "When someone shares your posts",
+      "postQuoted": "When someone quotes your posts",
+      "commentLiked": "When someone likes your comments",
+      "userTagged": "When someone tags you in a post",
+      "userMentioned": "When someone mentions you",
+      "postApproved": "When your post is approved by moderation",
+      "postRejected": "When your post is rejected by moderation",
+      "postVisible": "When your post becomes visible",
+      "bioPendingApproval": "When your bio change is pending approval",
+      "bioApproved": "When your bio change is approved",
+      "bioRejected": "When your bio change is rejected",
+      "profileReportApproved": "When your profile report is approved",
+      "profileReportRejected": "When your profile report is rejected",
+      "privateAlbumAccessRequested": "When someone requests access to your private album",
+      "privateAlbumAccessGranted": "When you are granted access to a private album",
+      "privateAlbumAccessRejected": "When your private album access request is rejected",
+      "privateAlbumAccessRevoked": "When your private album access is revoked",
+      "adminConversationNewMessage": "When an admin replies to your support conversation",
+      "adminConversationStatusChanged": "When your support conversation status changes",
+      "adminConversationCreated": "When a new support request is created",
+      "default": "Notification preference"
+    },
+    "categories": {
+      "social": "Social",
+      "postsInteractions": "Posts & Interactions",
+      "systemSecurity": "System & Security",
+      "albums": "Albums",
+      "support": "Support"
+    }
+  },
+  "validation": {
+    "loading": "Loading...",
+    "completed": {
+      "title": "Validation completed!",
+      "description": "Your profile has been successfully validated. You can now access all platform features.",
+      "accessPlatform": "Access the platform"
+    },
+    "inProgress": {
+      "title": "Validation ready!",
+      "alertDescription": "An administrator is ready to validate you. Click the button below to join the video session.",
+      "reminders": {
+        "title": "Reminder:",
+        "goodConnection": "Make sure you have a good connection",
+        "allowAccess": "Allow access to your camera and microphone",
+        "haveId": "Have your ID ready"
+      },
+      "joinButton": "Join validation now",
+      "cancelButton": "Cancel",
+      "cancelling": "Cancelling..."
+    },
+    "waiting": {
+      "title": "Validation queue",
+      "position": "Position: #{position}",
+      "inQueue": "in the queue",
+      "estimatedWait": "Estimated wait time:",
+      "minutes": "{time} minutes",
+      "whileWaiting": {
+        "title": "While you wait:",
+        "checkCamera": "Make sure your camera is working",
+        "findQuietPlace": "Find a quiet and well-lit place",
+        "prepareId": "Prepare your ID",
+        "duration": "Validation takes about 5-10 minutes"
+      },
+      "cancelAndReturn": "Cancel and come back later"
+    },
+    "initial": {
+      "title": "Profile validation",
+      "header": "Last step before accessing the platform",
+      "description": "A short video validation is required to activate your account. This usually takes 5-10 minutes.",
+      "adminAvailableAlert": "An administrator is available now to validate your profile",
+      "adminUnavailableAlert": "No administrator is currently available. You can join the queue and will be notified as soon as an administrator is available.",
+      "beforeStarting": {
+        "title": "Before starting:",
+        "goodConnection": "Make sure you have a good internet connection",
+        "allowAccess": "Allow access to your camera and microphone",
+        "prepareId": "Prepare a valid ID",
+        "findQuietPlace": "Find a quiet and well-lit place"
+      },
+      "startButton": "Start validation now",
+      "connecting": "Connecting...",
+      "noAdminButton": "No admin available",
+      "returnLater": "I'll come back later"
+    },
+    "whereby": {
+      "liveValidation": "Live validation",
+      "exitButton": "Exit"
+    }
+  }
+}

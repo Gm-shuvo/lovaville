@@ -1,0 +1,78 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug API Gateway",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/@nestjs/cli/bin/nest.js",
+      "args": ["start", "api-gateway", "--debug", "--watch"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "restart": true,
+      "outputCapture": "std"
+    },
+    {
+      "name": "Debug Auth Service",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/@nestjs/cli/bin/nest.js",
+      "args": ["start", "auth-service", "--debug", "--watch"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "restart": true,
+      "outputCapture": "std"
+    },
+    {
+      "name": "Debug User Service",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/@nestjs/cli/bin/nest.js",
+      "args": ["start", "user-service", "--debug", "--watch"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "restart": true,
+      "outputCapture": "std"
+    },
+    {
+      "name": "Debug All Services",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/.bin/concurrently",
+      "args": [
+        "--names", "API,AUTH,USER",
+        "--prefix", "name",
+        "--kill-others-on-fail",
+        "\"nest start api-gateway --debug=9229 --watch\"",
+        "\"nest start auth-service --debug=9230 --watch\"",
+        "\"nest start user-service --debug=9231 --watch\""
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "outputCapture": "std"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug All Microservices",
+      "configurations": [
+        "Debug API Gateway",
+        "Debug Auth Service",
+        "Debug User Service"
+      ],
+      "stopAll": true
+    }
+  ]
+}
